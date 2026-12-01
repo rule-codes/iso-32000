@@ -1,0 +1,297 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+    name: "iso-32000",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "ISO 32000", targets: ["ISO 32000"]),
+        .library(name: "ISO 32000 Flate", targets: ["ISO 32000 Flate"]),
+        .library(name: "ISO 32000 Shared", targets: ["ISO 32000 Shared"]),
+        .library(
+            name: "ISO 32000 3 Terms and definitions",
+            targets: ["ISO 32000 3 Terms and definitions"]
+        ),
+        .library(name: "ISO 32000 7 Syntax", targets: ["ISO 32000 7 Syntax"]),
+        .library(name: "ISO 32000 8 Graphics", targets: ["ISO 32000 8 Graphics"]),
+        .library(name: "ISO 32000 9 Text", targets: ["ISO 32000 9 Text"]),
+        .library(name: "ISO 32000 10 Rendering", targets: ["ISO 32000 10 Rendering"]),
+        .library(name: "ISO 32000 11 Transparency", targets: ["ISO 32000 11 Transparency"]),
+        .library(
+            name: "ISO 32000 12 Interactive features",
+            targets: ["ISO 32000 12 Interactive features"]
+        ),
+        .library(
+            name: "ISO 32000 13 Multimedia features",
+            targets: ["ISO 32000 13 Multimedia features"]
+        ),
+        .library(
+            name: "ISO 32000 14 Document interchange",
+            targets: ["ISO 32000 14 Document interchange"]
+        ),
+        .library(name: "ISO 32000 Annex D", targets: ["ISO 32000 Annex D"]),
+    ],
+    dependencies: [
+
+        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
+
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/geometry",
+            branch: "main",
+            traits: ["Affine"]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/formatter",
+            branch: "main",
+            traits: ["Conversions"]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/space",
+            branch: "main",
+            traits: ["Quantizer", "Scale"]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/quantizer",
+            branch: "main"
+        ),
+        .package(
+            url: "https://github.com/rule-codes/binary",
+            branch: "main",
+            traits: ["Serializer"]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/byte",
+            branch: "main"
+        ),
+        .package(
+            url: "https://github.com/rule-codes/standard-library-extensions",
+            branch: "main"
+        ),
+        .package(
+            url: "https://github.com/rule-codes/witness",
+            branch: "main"
+        ),
+        .package(
+            url: "https://github.com/rule-codes/ownership",
+            branch: "main"
+        ),
+
+        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ieee-754", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/ascii",
+            branch: "main"
+        ),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-1950", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-png", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
+        .package(url: "https://github.com/rule-codes/angle", branch: "main"),
+        .package(url: "https://github.com/rule-codes/linear", branch: "main"),
+        .package(url: "https://github.com/rule-codes/scale", branch: "main"),
+        .package(url: "https://github.com/rule-codes/trigonometry", branch: "main"),
+        .package(url: "https://github.com/rule-codes/interval", branch: "main"),
+        .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
+        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
+    ],
+    targets: [
+
+        .target(
+            name: "ISO 32000 Shared",
+            dependencies: [
+                .product(name: "ISO", package: "iso"),
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "Quantizer", package: "quantizer"),
+                .product(name: "Linear", package: "linear"),
+            ]
+        ),
+
+        .target(
+            name: "ISO 32000 3 Terms and definitions",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .product(name: "Byte", package: "byte"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 7 Syntax",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
+                .target(name: "ISO 32000 Annex D"),
+                .product(name: "ASCII", package: "ascii"),
+                .product(name: "Formatter", package: "formatter"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "IEEE 754", package: "ieee-754"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 8 Graphics",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 7 Syntax"),
+                .product(
+                    name: "Binary",
+                    package: "binary"
+                ),
+                .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "Space", package: "space"),
+                .product(name: "Linear", package: "linear"),
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "Angle", package: "angle"),
+                .product(name: "Trigonometry", package: "trigonometry"),
+                .product(name: "Tagged", package: "tagged"), .product(name: "Interval", package: "interval"),
+                .product(name: "Numeric", package: "numeric"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 9 Text",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 7 Syntax"),
+                .target(name: "ISO 32000 8 Graphics"),
+                .target(name: "ISO 32000 Annex D"),
+                .product(name: "ISO 14496-22", package: "iso-14496-22"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Byte", package: "byte"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 10 Rendering",
+            dependencies: [.target(name: "ISO 32000 Shared"), .target(name: "ISO 32000 7 Syntax"), .target(name: "ISO 32000 8 Graphics")]
+        ),
+        .target(
+            name: "ISO 32000 11 Transparency",
+            dependencies: [.target(name: "ISO 32000 Shared"), .target(name: "ISO 32000 7 Syntax"), .target(name: "ISO 32000 8 Graphics")]
+        ),
+        .target(
+            name: "ISO 32000 12 Interactive features",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 7 Syntax"),
+                .target(name: "ISO 32000 8 Graphics"),
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 13 Multimedia features",
+            dependencies: [.target(name: "ISO 32000 Shared"), .target(name: "ISO 32000 7 Syntax")]
+        ),
+        .target(
+            name: "ISO 32000 14 Document interchange",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 7 Syntax"),
+                .product(
+                    name: "Standard Library Extensions",
+                    package: "standard-library-extensions"
+                ),
+                .product(name: "Binary", package: "binary"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 Annex D",
+            dependencies: [
+                .target(name: "ISO 32000 Shared"),
+                .product(name: "Byte", package: "byte"),
+            ]
+        ),
+
+        .target(
+            name: "ISO 32000",
+            dependencies: [
+                .target(name: "ISO 32000 3 Terms and definitions"),
+                .target(name: "ISO 32000 7 Syntax"),
+                .target(name: "ISO 32000 8 Graphics"),
+                .target(name: "ISO 32000 9 Text"),
+                .target(name: "ISO 32000 10 Rendering"),
+                .target(name: "ISO 32000 11 Transparency"),
+                .target(name: "ISO 32000 12 Interactive features"),
+                .target(name: "ISO 32000 13 Multimedia features"),
+                .target(name: "ISO 32000 14 Document interchange"),
+                .target(name: "ISO 32000 Annex D"),
+                .product(
+                    name: "Standard Library Extensions",
+                    package: "standard-library-extensions"
+                ),
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "Formatter", package: "formatter"),
+                .product(name: "Binary", package: "binary"),
+                .product(
+                    name: "Byte",
+                    package: "byte"
+                ),
+                .product(name: "ISO 9899", package: "iso-9899"),
+                .product(name: "ASCII", package: "ascii"),
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "Witness", package: "witness"),
+                .product(name: "Linear", package: "linear"),
+                .product(name: "Scale", package: "scale"),
+                .product(name: "IEC 61966", package: "iec-61966"),
+            ]
+        ),
+        .target(
+            name: "ISO 32000 Flate",
+            dependencies: [
+                .target(name: "ISO 32000"),
+                .target(name: "ISO 32000 Shared"),
+                .product(name: "RFC 1950", package: "ietf-rfc-1950"),
+                .product(name: "W3C PNG", package: "w3c-png"),
+            ]
+        ),
+        .testTarget(
+            name: "ISO 32000 Annex D Tests",
+            dependencies: [
+                .target(name: "ISO 32000"),
+                .product(name: "Byte", package: "byte"),
+            ]
+        ),
+        .testTarget(
+            name: "ISO 32000 Tests",
+            dependencies: [
+                .target(name: "ISO 32000"),
+                .target(name: "ISO 32000 9 Text"),
+                .target(name: "ISO 32000 Flate"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "RFC 1950", package: "ietf-rfc-1950"),
+                .product(name: "Formatter", package: "formatter"),
+                .product(name: "ISO 14496-22", package: "iso-14496-22"),
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IEC 61966", package: "iec-61966"),
+            ],
+            resources: [
+                .copy("Fixtures")
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}
