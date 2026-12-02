@@ -122,8 +122,8 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
         var result = self
 
         result.halfExtents = Geometry.Size(
-            width: halfExtents.height.retag(Extent.X<UserSpace>.self),
-            height: halfExtents.width.retag(Extent.Y<UserSpace>.self)
+            width: halfExtents.height.retag(Space::Space.Extent.X<UserSpace>.self),
+            height: halfExtents.width.retag(Space::Space.Extent.Y<UserSpace>.self)
         )
         return result
     }
@@ -132,8 +132,8 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
         if height >= width { return self }
         var result = self
         result.halfExtents = Geometry.Size(
-            width: halfExtents.height.retag(Extent.X<UserSpace>.self),
-            height: halfExtents.width.retag(Extent.Y<UserSpace>.self)
+            width: halfExtents.height.retag(Space::Space.Extent.X<UserSpace>.self),
+            height: halfExtents.width.retag(Space::Space.Extent.Y<UserSpace>.self)
         )
         return result
     }
@@ -168,7 +168,7 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
 
         let topLeftY: ISO.`32000`.UserSpace.Y = pageTop - topY
         let bottomLeftY: ISO.`32000`.UserSpace.Y =
-            topLeftY - height.retag(Displacement.Y<UserSpace>.self)
+            topLeftY - height.retag(Space::Space.Displacement.Y<UserSpace>.self)
         return Self(
             x: x,
             y: bottomLeftY,
