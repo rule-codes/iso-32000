@@ -273,9 +273,6 @@ let package = Package(
                 .product(name: "ISO 14496-22", package: "iso-14496-22"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IEC 61966", package: "iec-61966"),
-            ],
-            resources: [
-                .copy("Fixtures")
             ]
         ),
     ],

@@ -265,12 +265,9 @@ struct `ISO.32000.Writer Tests` {
     }
 
     static func latoRegular() throws -> [Byte] {
-        let url = try #require(
-            Bundle.module.url(forResource: "Lato-Regular", withExtension: "ttf", subdirectory: "Fixtures"),
-            "Packaged font fixture Fixtures/Lato-Regular.ttf is missing from the test bundle"
-        )
-        let bytes = try Data(contentsOf: url).map(Byte.init(bitPattern:))
-        #expect(bytes.count == 96184, "Fixture is not the recorded Lato-Regular.ttf (see Fixtures/PROVENANCE.md)")
+        let data = try #require(`Lato Regular`.bytes, "The Lato Regular fixture is not valid base64")
+        let bytes = data.map(Byte.init(bitPattern:))
+        #expect(bytes.count == 96184, "Fixture is not the recorded Lato-Regular.ttf (see `Lato Regular`.provenance)")
         return bytes
     }
 
