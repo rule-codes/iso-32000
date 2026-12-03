@@ -8,7 +8,7 @@ extension ISO.`32000`.`9`.`8` {
 
         public let fontName: ISO.`32000`.`7`.`3`.COS.Name
 
-        public let flags: Flags
+        public let flags: Options
 
         public let fontBBox: BoundingBox
 
@@ -32,7 +32,6 @@ extension ISO.`32000`.`9`.`8` {
 
         public init(
             fontName: ISO.`32000`.`7`.`3`.COS.Name,
-            flags: Flags,
             fontBBox: BoundingBox,
             italicAngle: Double,
             ascent: ISO.`32000`.FontDesign.Height,
@@ -42,7 +41,8 @@ extension ISO.`32000`.`9`.`8` {
             xHeight: ISO.`32000`.FontDesign.Height,
             stemV: ISO.`32000`.FontDesign.Width,
             stemH: ISO.`32000`.FontDesign.Width? = nil,
-            missingWidth: ISO.`32000`.FontDesign.Width = .init(0)
+            missingWidth: ISO.`32000`.FontDesign.Width = .init(0),
+            flags: Options
         ) {
             self.fontName = fontName
             self.flags = flags
@@ -83,7 +83,7 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
 
 extension ISO.`32000`.`9`.`8`.Descriptor {
 
-    public struct Flags: OptionSet, Sendable, Equatable {
+    public struct Options: OptionSet, Sendable, Equatable {
         public let rawValue: UInt32
 
         public init(rawValue: UInt32) {
@@ -92,7 +92,7 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
     }
 }
 
-extension ISO.`32000`.`9`.`8`.Descriptor.Flags {
+extension ISO.`32000`.`9`.`8`.Descriptor.Options {
 
     public static let fixedPitch = Self(rawValue: 1 << 0)
 
@@ -120,7 +120,7 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
         fontName: ISO.`32000`.`7`.`3`.COS.Name
     ) {
 
-        var flags: Flags = []
+        var flags: Options = []
 
         if fontFile.post.isFixedPitch {
             flags.insert(.fixedPitch)
@@ -159,7 +159,6 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
 
         self.init(
             fontName: fontName,
-            flags: flags,
             fontBBox: fontBBox,
             italicAngle: fontFile.post.italicAngle,
             ascent: ascent,
@@ -168,7 +167,8 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
             capHeight: capHeight,
             xHeight: xHeight,
             stemV: stemV,
-            missingWidth: missingWidth
+            missingWidth: missingWidth,
+            flags: flags
         )
     }
 }

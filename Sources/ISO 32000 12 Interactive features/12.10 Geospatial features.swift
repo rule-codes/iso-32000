@@ -148,11 +148,11 @@ extension ISO.`32000`.Geospatial {
 
     public struct PointData: Sendable, Hashable {
 
-        public var names: [PointDataName]
+        public var names: [Name]
 
-        public var xpts: [[PointDataValue]]
+        public var xpts: [[Value]]
 
-        public init(names: [PointDataName], xpts: [[PointDataValue]]) {
+        public init(names: [Name], xpts: [[Value]]) {
             self.names = names
             self.xpts = xpts
         }
@@ -161,7 +161,7 @@ extension ISO.`32000`.Geospatial {
 
 extension ISO.`32000`.Geospatial.PointData {
 
-    public enum PointDataName: Sendable, Hashable {
+    public enum Name: Sendable, Hashable {
 
         case lat
 
@@ -172,7 +172,7 @@ extension ISO.`32000`.Geospatial.PointData {
         case custom(String)
     }
 
-    public enum PointDataValue: Sendable, Hashable {
+    public enum Value: Sendable, Hashable {
         case number(Double)
         case string(String)
     }

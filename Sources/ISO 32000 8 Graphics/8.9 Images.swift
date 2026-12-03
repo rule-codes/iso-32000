@@ -172,7 +172,7 @@ extension ISO.`32000`.`8`.`9`.Image {
     ) throws(Parse.Error) -> (width: Int, height: Int, components: Int) {
         var offset = 2
 
-        while offset < data.count - 1 {
+        while offset < data.index(before: data.endIndex) {
             guard data[offset] == Byte(bitPattern: 0xFF) else {
                 offset += 1
                 continue
@@ -225,7 +225,7 @@ extension ISO.`32000`.`8`.`9`.Image {
 
     public var resourceName: ISO.`32000`.`7`.`3`.COS.Name {
 
-        do {
+        do throws(ISO.`32000`.`7`.`3`.COS.Name.Error) {
             return try .init("Im\(id)")
         } catch {
             preconditionFailure("An image resource name is a valid PDF name: \(error)")

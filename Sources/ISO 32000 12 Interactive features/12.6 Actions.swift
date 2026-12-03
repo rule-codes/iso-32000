@@ -203,20 +203,23 @@ extension ISO.`32000`.Action {
         }
     }
 
-    public final class Box<T: Sendable & Hashable>: @unchecked Sendable, Hashable {
+    public final class Box<T: Sendable & Hashable>: Sendable {
         public let value: T
 
         public init(_ value: T) {
             self.value = value
         }
+    }
+}
 
-        public static func == (lhs: Box<T>, rhs: Box<T>) -> Bool {
-            lhs.value == rhs.value
-        }
+extension ISO.`32000`.Action.Box: Hashable {
 
-        public func hash(into hasher: inout Hasher) {
-            hasher.combine(value)
-        }
+    public static func == (lhs: ISO.`32000`.Action.Box<T>, rhs: ISO.`32000`.Action.Box<T>) -> Bool {
+        lhs.value == rhs.value
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(value)
     }
 }
 
@@ -350,16 +353,16 @@ extension ISO.`32000`.Action {
         // REASON: A PDF file specification string (ISO 32000 7.11.2), in PDF's own platform-independent syntax, whatever machine reads the document; looked at Path and File.Path, which hold this platform's paths, and RFC_3986.URI, which it isn't; ISO 32000 has no file specification type of its own.
         public var file: String?
 
-        public var thread: ThreadSpec
+        public var thread: Target
 
-        public var bead: BeadSpec?
+        public var bead: Bead?
 
         public init(
-            thread: ThreadSpec,
+            thread: Target,
             // swift-linter:disable:next raw concept
             // REASON: A PDF file specification string (ISO 32000 7.11.2), in PDF's own platform-independent syntax, whatever machine reads the document; looked at Path and File.Path, which hold this platform's paths, and RFC_3986.URI, which it isn't; ISO 32000 has no file specification type of its own.
             file: String? = nil,
-            bead: BeadSpec? = nil
+            bead: Bead? = nil
         ) {
             self.thread = thread
             self.file = file
@@ -370,7 +373,7 @@ extension ISO.`32000`.Action {
 
 extension ISO.`32000`.Action.Thread {
 
-    public enum ThreadSpec: Sendable, Hashable {
+    public enum Target: Sendable, Hashable {
 
         case index(Int)
 
@@ -379,7 +382,7 @@ extension ISO.`32000`.Action.Thread {
         case reference(Int)
     }
 
-    public enum BeadSpec: Sendable, Hashable {
+    public enum Bead: Sendable, Hashable {
 
         case index(Int)
 
@@ -472,9 +475,9 @@ extension ISO.`32000`.Action {
 
     public struct Transition: Sendable, Hashable {
 
-        public var trans: TransitionDict
+        public var trans: Parameters
 
-        public init(trans: TransitionDict) {
+        public init(trans: Parameters) {
             self.trans = trans
         }
     }
@@ -482,7 +485,7 @@ extension ISO.`32000`.Action {
 
 extension ISO.`32000`.Action.Transition {
 
-    public struct TransitionDict: Sendable, Hashable {
+    public struct Parameters: Sendable, Hashable {
 
         public var style: Style
 
@@ -495,7 +498,7 @@ extension ISO.`32000`.Action.Transition {
     }
 }
 
-extension ISO.`32000`.Action.Transition.TransitionDict {
+extension ISO.`32000`.Action.Transition.Parameters {
 
     public enum Style: String, Sendable, Hashable, Codable, CaseIterable {
 
@@ -544,13 +547,13 @@ extension ISO.`32000`.Action.RichMediaExecute {
 
     public struct Command: Sendable, Hashable {
 
-        public var type: CommandType
+        public var type: Kind
 
         public var name: String?
 
         public var argument: String?
 
-        public init(type: CommandType, name: String? = nil, argument: String? = nil) {
+        public init(type: Kind, name: String? = nil, argument: String? = nil) {
             self.type = type
             self.name = name
             self.argument = argument
@@ -560,7 +563,7 @@ extension ISO.`32000`.Action.RichMediaExecute {
 
 extension ISO.`32000`.Action.RichMediaExecute.Command {
 
-    public enum CommandType: String, Sendable, Hashable, Codable, CaseIterable {
+    public enum Kind: String, Sendable, Hashable, Codable, CaseIterable {
 
         case javaScript = "cycscript"
     }

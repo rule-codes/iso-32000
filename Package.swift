@@ -22,15 +22,9 @@ let package = Package(
         .library(name: "ISO 32000 7 Syntax", targets: ["ISO 32000 7 Syntax"]),
         .library(name: "ISO 32000 8 Graphics", targets: ["ISO 32000 8 Graphics"]),
         .library(name: "ISO 32000 9 Text", targets: ["ISO 32000 9 Text"]),
-        .library(name: "ISO 32000 10 Rendering", targets: ["ISO 32000 10 Rendering"]),
-        .library(name: "ISO 32000 11 Transparency", targets: ["ISO 32000 11 Transparency"]),
         .library(
             name: "ISO 32000 12 Interactive features",
             targets: ["ISO 32000 12 Interactive features"]
-        ),
-        .library(
-            name: "ISO 32000 13 Multimedia features",
-            targets: ["ISO 32000 13 Multimedia features"]
         ),
         .library(
             name: "ISO 32000 14 Document interchange",
@@ -168,14 +162,6 @@ let package = Package(
             ]
         ),
         .target(
-            name: "ISO 32000 10 Rendering",
-            dependencies: [.target(name: "ISO 32000 Shared"), .target(name: "ISO 32000 7 Syntax"), .target(name: "ISO 32000 8 Graphics")]
-        ),
-        .target(
-            name: "ISO 32000 11 Transparency",
-            dependencies: [.target(name: "ISO 32000 Shared"), .target(name: "ISO 32000 7 Syntax"), .target(name: "ISO 32000 8 Graphics")]
-        ),
-        .target(
             name: "ISO 32000 12 Interactive features",
             dependencies: [
                 .target(name: "ISO 32000 Shared"),
@@ -184,10 +170,6 @@ let package = Package(
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
             ]
-        ),
-        .target(
-            name: "ISO 32000 13 Multimedia features",
-            dependencies: [.target(name: "ISO 32000 Shared"), .target(name: "ISO 32000 7 Syntax")]
         ),
         .target(
             name: "ISO 32000 14 Document interchange",
@@ -216,10 +198,7 @@ let package = Package(
                 .target(name: "ISO 32000 7 Syntax"),
                 .target(name: "ISO 32000 8 Graphics"),
                 .target(name: "ISO 32000 9 Text"),
-                .target(name: "ISO 32000 10 Rendering"),
-                .target(name: "ISO 32000 11 Transparency"),
                 .target(name: "ISO 32000 12 Interactive features"),
-                .target(name: "ISO 32000 13 Multimedia features"),
                 .target(name: "ISO 32000 14 Document interchange"),
                 .target(name: "ISO 32000 Annex D"),
                 .product(

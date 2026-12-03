@@ -7,14 +7,14 @@ import Testing
 enum `ISO.32000.7.3.3.PDFNumber Tests` {}
 
 extension `ISO.32000.7.3.3.PDFNumber Tests` {
-    @Suite struct Tests {
+    @Suite struct Test {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 }
 
-extension `ISO.32000.7.3.3.PDFNumber Tests`.Tests.Unit {
+extension `ISO.32000.7.3.3.PDFNumber Tests`.Test.Unit {
     @Test
     func `serializes a plain integer without a decimal point`() {
         #expect(String(42.0.pdf) == "42")
@@ -31,7 +31,7 @@ extension `ISO.32000.7.3.3.PDFNumber Tests`.Tests.Unit {
     }
 }
 
-extension `ISO.32000.7.3.3.PDFNumber Tests`.Tests.`Edge Case` {
+extension `ISO.32000.7.3.3.PDFNumber Tests`.Test.`Edge Case` {
 
     @Test
     func `fractional rounding carries into the integer part (0-point-999995)`() {
@@ -79,7 +79,7 @@ extension `ISO.32000.7.3.3.PDFNumber Tests`.Tests.`Edge Case` {
     }
 }
 
-extension `ISO.32000.7.3.3.PDFNumber Tests`.Tests.Integration {
+extension `ISO.32000.7.3.3.PDFNumber Tests`.Test.Integration {
 
     @Test(
         arguments: [

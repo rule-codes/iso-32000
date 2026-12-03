@@ -187,9 +187,11 @@ extension ISO.`32000`.Writer {
                     annotDict[.nm] = .string(ISO.`32000`.COS.StringValue(name))
                 }
                 if let modificationDate = annotation.modificationDate {
-                    annotDict[.m] = .string(ISO.`32000`.COS.StringValue(modificationDate))
+                    annotDict[.m] = .string(ISO.`32000`.COS.StringValue(modificationDate.description))
                 }
                 if !annotation.flags.isEmpty {
+                    // swift-linter:disable:next raw value access
+                    // REASON: The PDF entry holds this option set's bits as an integer (ISO 32000 table entry /F or /Flags); the bits are the option set's own representation.
                     annotDict[.f] = .integer(Int64(annotation.flags.rawValue))
                 }
 
@@ -528,7 +530,7 @@ extension ISO.`32000`.Writer {
                 currentIndex += 1
 
                 let prevObjNum = i > 0 ? siblingObjNums[i - 1] : nil
-                let nextObjNum = i < items.count - 1 ? siblingObjNums[i + 1] : nil
+                let nextObjNum = i < items.index(before: items.endIndex) ? siblingObjNums[i + 1] : nil
 
                 var firstChildObjNum: Int? = nil
                 var lastChildObjNum: Int? = nil
@@ -537,7 +539,7 @@ extension ISO.`32000`.Writer {
 
                     var lastChildIndex = currentIndex
                     for (j, child) in item.children.enumerated() {
-                        if j == item.children.count - 1 {
+                        if j == item.children.index(before: item.children.endIndex) {
                             lastChildObjNum = itemObjNums[lastChildIndex]
                         }
                         lastChildIndex += 1
@@ -584,7 +586,7 @@ extension ISO.`32000`.Writer {
 
             var lastTopLevelIndex = 0
             for (i, item) in outline.items.enumerated() {
-                if i == outline.items.count - 1 {
+                if i == outline.items.index(before: outline.items.endIndex) {
                     break
                 }
                 lastTopLevelIndex += 1
@@ -659,6 +661,8 @@ extension ISO.`32000`.Writer {
             }
 
             if !fi.item.flags.isEmpty {
+                // swift-linter:disable:next raw value access
+                // REASON: The PDF entry holds this option set's bits as an integer (ISO 32000 table entry /F or /Flags); the bits are the option set's own representation.
                 itemDict[.f] = .integer(Int64(fi.item.flags.rawValue))
             }
 
@@ -834,6 +838,8 @@ extension ISO.`32000`.Writer {
 
     private static func name<Value: RawRepresentable>(_ value: Value) -> ISO.`32000`.COS.Name
     where Value.RawValue == String {
+        // swift-linter:disable:next raw value access
+        // REASON: Every enum this helper takes is a PDF name table whose raw value is the name as ISO 32000 spells it; the helper is where that spelling becomes a COS name.
         name(value.rawValue)
     }
 
@@ -974,6 +980,8 @@ extension ISO.`32000`.Writer {
         var descriptorDict = ISO.`32000`.COS.Dictionary()
         descriptorDict[.type] = .name(.fontDescriptor)
         descriptorDict[.fontName] = .name(font.baseFontName)
+        // swift-linter:disable:next raw value access
+        // REASON: The PDF entry holds this option set's bits as an integer (ISO 32000 table entry /F or /Flags); the bits are the option set's own representation.
         descriptorDict[.fontFlags] = .integer(Int64(descriptor.flags.rawValue))
         descriptorDict[.fontBBox] = .array([
             .integer(Int64(descriptor.fontBBox.llx)),

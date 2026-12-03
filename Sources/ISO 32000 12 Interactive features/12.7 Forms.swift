@@ -32,11 +32,11 @@ extension ISO.`32000`.Form {
         public init(
             fields: [Int],
             needAppearances: Bool = false,
-            sigFlags: SigOptions = [],
             calculationOrder: [Int]? = nil,
             defaultResources: Int? = nil,
             defaultAppearance: String? = nil,
-            defaultQuadding: Quadding? = nil
+            defaultQuadding: Quadding? = nil,
+            sigFlags: SigOptions = []
         ) {
             self.fields = fields
             self.needAppearances = needAppearances
@@ -87,7 +87,7 @@ extension ISO.`32000`.Form {
 
         public var kids: [Int]?
 
-        public var fieldType: FieldType?
+        public var fieldType: Kind?
 
         public var partialName: String?
 
@@ -95,11 +95,11 @@ extension ISO.`32000`.Form {
 
         public var mappingName: String?
 
-        public var flags: FieldOptions
+        public var flags: Options
 
-        public var value: FieldValue?
+        public var value: Value?
 
-        public var defaultValue: FieldValue?
+        public var defaultValue: Value?
 
         public var additionalActions: Int?
 
@@ -108,15 +108,15 @@ extension ISO.`32000`.Form {
         public init(
             parent: Int? = nil,
             kids: [Int]? = nil,
-            fieldType: FieldType? = nil,
+            fieldType: Kind? = nil,
             partialName: String? = nil,
             alternateName: String? = nil,
             mappingName: String? = nil,
-            flags: FieldOptions = [],
-            value: FieldValue? = nil,
-            defaultValue: FieldValue? = nil,
+            value: Value? = nil,
+            defaultValue: Value? = nil,
             additionalActions: Int? = nil,
-            content: Content
+            content: Content,
+            flags: Options = []
         ) {
             self.parent = parent
             self.kids = kids
@@ -135,7 +135,7 @@ extension ISO.`32000`.Form {
 
 extension ISO.`32000`.Form.Field {
 
-    public enum FieldType: String, Sendable, Hashable, Codable, CaseIterable {
+    public enum Kind: String, Sendable, Hashable, Codable, CaseIterable {
 
         case button = "Btn"
 
@@ -149,7 +149,7 @@ extension ISO.`32000`.Form.Field {
 
 extension ISO.`32000`.Form.Field {
 
-    public enum FieldValue: Sendable, Hashable {
+    public enum Value: Sendable, Hashable {
 
         case text(String)
 
@@ -179,7 +179,7 @@ extension ISO.`32000`.Form.Field {
 
 extension ISO.`32000`.Form.Field {
 
-    public struct FieldOptions: OptionSet, Sendable, Hashable {
+    public struct Options: OptionSet, Sendable, Hashable {
         public let rawValue: Int
 
         public init(rawValue: Int) {
@@ -188,20 +188,20 @@ extension ISO.`32000`.Form.Field {
     }
 }
 
-extension ISO.`32000`.Form.Field.FieldOptions {
+extension ISO.`32000`.Form.Field.Options {
 
-    public static let readOnly = ISO.`32000`.Form.Field.FieldOptions(rawValue: 1 << 0)
+    public static let readOnly = ISO.`32000`.Form.Field.Options(rawValue: 1 << 0)
 
-    public static let required = ISO.`32000`.Form.Field.FieldOptions(rawValue: 1 << 1)
+    public static let required = ISO.`32000`.Form.Field.Options(rawValue: 1 << 1)
 
-    public static let noExport = ISO.`32000`.Form.Field.FieldOptions(rawValue: 1 << 2)
+    public static let noExport = ISO.`32000`.Form.Field.Options(rawValue: 1 << 2)
 }
 
 extension ISO.`32000`.Form.Field {
 
     public struct Button: Sendable, Hashable {
 
-        public var flags: ButtonOptions
+        public var flags: Options
 
         public var normalCaption: String?
 
@@ -222,7 +222,7 @@ extension ISO.`32000`.Form.Field {
         public var options: [String]?
 
         public init(
-            flags: ButtonOptions = [],
+            flags: Options = [],
             normalCaption: String? = nil,
             rolloverCaption: String? = nil,
             downCaption: String? = nil,
@@ -249,7 +249,7 @@ extension ISO.`32000`.Form.Field {
 
 extension ISO.`32000`.Form.Field.Button {
 
-    public struct ButtonOptions: OptionSet, Sendable, Hashable {
+    public struct Options: OptionSet, Sendable, Hashable {
         public let rawValue: Int
 
         public init(rawValue: Int) {
@@ -258,15 +258,15 @@ extension ISO.`32000`.Form.Field.Button {
     }
 }
 
-extension ISO.`32000`.Form.Field.Button.ButtonOptions {
+extension ISO.`32000`.Form.Field.Button.Options {
 
-    public static let noToggleToOff = ISO.`32000`.Form.Field.Button.ButtonOptions(rawValue: 1 << 14)
+    public static let noToggleToOff = ISO.`32000`.Form.Field.Button.Options(rawValue: 1 << 14)
 
-    public static let radio = ISO.`32000`.Form.Field.Button.ButtonOptions(rawValue: 1 << 15)
+    public static let radio = ISO.`32000`.Form.Field.Button.Options(rawValue: 1 << 15)
 
-    public static let pushbutton = ISO.`32000`.Form.Field.Button.ButtonOptions(rawValue: 1 << 16)
+    public static let pushbutton = ISO.`32000`.Form.Field.Button.Options(rawValue: 1 << 16)
 
-    public static let radiosInUnison = ISO.`32000`.Form.Field.Button.ButtonOptions(rawValue: 1 << 25)
+    public static let radiosInUnison = ISO.`32000`.Form.Field.Button.Options(rawValue: 1 << 25)
 }
 
 extension ISO.`32000`.Form.Field.Button {
@@ -337,7 +337,7 @@ extension ISO.`32000`.Form.Field {
 
     public struct Text: Sendable, Hashable {
 
-        public var flags: TextOptions
+        public var flags: Options
 
         public var maxLength: Int?
 
@@ -350,7 +350,7 @@ extension ISO.`32000`.Form.Field {
         public var defaultStyle: String?
 
         public init(
-            flags: TextOptions = [],
+            flags: Options = [],
             maxLength: Int? = nil,
             defaultAppearance: String? = nil,
             quadding: ISO.`32000`.Form.Quadding = .left,
@@ -369,7 +369,7 @@ extension ISO.`32000`.Form.Field {
 
 extension ISO.`32000`.Form.Field.Text {
 
-    public struct TextOptions: OptionSet, Sendable, Hashable {
+    public struct Options: OptionSet, Sendable, Hashable {
         public let rawValue: Int
 
         public init(rawValue: Int) {
@@ -378,28 +378,28 @@ extension ISO.`32000`.Form.Field.Text {
     }
 }
 
-extension ISO.`32000`.Form.Field.Text.TextOptions {
+extension ISO.`32000`.Form.Field.Text.Options {
 
-    public static let multiline = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 12)
+    public static let multiline = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 12)
 
-    public static let password = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 13)
+    public static let password = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 13)
 
-    public static let fileSelect = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 20)
+    public static let fileSelect = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 20)
 
-    public static let doNotSpellCheck = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 22)
+    public static let doNotSpellCheck = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 22)
 
-    public static let doNotScroll = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 23)
+    public static let doNotScroll = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 23)
 
-    public static let comb = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 24)
+    public static let comb = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 24)
 
-    public static let richText = ISO.`32000`.Form.Field.Text.TextOptions(rawValue: 1 << 25)
+    public static let richText = ISO.`32000`.Form.Field.Text.Options(rawValue: 1 << 25)
 }
 
 extension ISO.`32000`.Form.Field {
 
     public struct Choice: Sendable, Hashable {
 
-        public var flags: ChoiceOptions
+        public var flags: Options
 
         public var options: [Option]
 
@@ -410,7 +410,7 @@ extension ISO.`32000`.Form.Field {
         public var quadding: ISO.`32000`.Form.Quadding
 
         public init(
-            flags: ChoiceOptions = [],
+            flags: Options = [],
             options: [Option] = [],
             topIndex: Int? = nil,
             defaultAppearance: String? = nil,
@@ -442,7 +442,7 @@ extension ISO.`32000`.Form.Field.Choice {
 
 extension ISO.`32000`.Form.Field.Choice {
 
-    public struct ChoiceOptions: OptionSet, Sendable, Hashable {
+    public struct Options: OptionSet, Sendable, Hashable {
         public let rawValue: Int
 
         public init(rawValue: Int) {
@@ -451,19 +451,19 @@ extension ISO.`32000`.Form.Field.Choice {
     }
 }
 
-extension ISO.`32000`.Form.Field.Choice.ChoiceOptions {
+extension ISO.`32000`.Form.Field.Choice.Options {
 
-    public static let combo = ISO.`32000`.Form.Field.Choice.ChoiceOptions(rawValue: 1 << 17)
+    public static let combo = ISO.`32000`.Form.Field.Choice.Options(rawValue: 1 << 17)
 
-    public static let edit = ISO.`32000`.Form.Field.Choice.ChoiceOptions(rawValue: 1 << 18)
+    public static let edit = ISO.`32000`.Form.Field.Choice.Options(rawValue: 1 << 18)
 
-    public static let sort = ISO.`32000`.Form.Field.Choice.ChoiceOptions(rawValue: 1 << 19)
+    public static let sort = ISO.`32000`.Form.Field.Choice.Options(rawValue: 1 << 19)
 
-    public static let multiSelect = ISO.`32000`.Form.Field.Choice.ChoiceOptions(rawValue: 1 << 21)
+    public static let multiSelect = ISO.`32000`.Form.Field.Choice.Options(rawValue: 1 << 21)
 
-    public static let doNotSpellCheck = ISO.`32000`.Form.Field.Choice.ChoiceOptions(rawValue: 1 << 22)
+    public static let doNotSpellCheck = ISO.`32000`.Form.Field.Choice.Options(rawValue: 1 << 22)
 
-    public static let commitOnSelChange = ISO.`32000`.Form.Field.Choice.ChoiceOptions(
+    public static let commitOnSelChange = ISO.`32000`.Form.Field.Choice.Options(
         rawValue: 1 << 26
     )
 }

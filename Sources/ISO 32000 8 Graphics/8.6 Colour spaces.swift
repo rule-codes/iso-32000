@@ -47,21 +47,21 @@ extension ISO.`32000`.`8`.`6`.Color {
             hexString.removeFirst()
         }
 
-        let scanner = hexString.unicodeScalars
+        let scanner = hexString.utf8
         guard scanner.count == 3 || scanner.count == 6 else { return nil }
         var value: UInt32 = 0
 
-        for scalar in scanner {
+        for byte in scanner {
             value *= 16
-            switch scalar {
-            case "0"..."9":
-                value += UInt32(scalar.value - UnicodeScalar("0").value)
+            switch byte {
+            case UInt8(ascii: "0")...UInt8(ascii: "9"):
+                value += UInt32(byte - UInt8(ascii: "0"))
 
-            case "a"..."f":
-                value += UInt32(scalar.value - UnicodeScalar("a").value + 10)
+            case UInt8(ascii: "a")...UInt8(ascii: "f"):
+                value += UInt32(byte - UInt8(ascii: "a") + 10)
 
-            case "A"..."F":
-                value += UInt32(scalar.value - UnicodeScalar("A").value + 10)
+            case UInt8(ascii: "A")...UInt8(ascii: "F"):
+                value += UInt32(byte - UInt8(ascii: "A") + 10)
 
             default:
                 return nil

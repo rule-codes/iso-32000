@@ -12,6 +12,8 @@ extension `ISO.32000.Font Tests` {
             let text: String
             let designUnits: Double
 
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: WinAnsi encodes one Unicode scalar to one byte, so the test counts and encodes scalars, not UTF-8 bytes.
             var testDescription: String { "\(text.unicodeScalars.count) scalars" }
         }
 
@@ -32,8 +34,11 @@ extension `ISO.32000.Font Tests` {
 
         @Test(arguments: cases)
         func `Helvetica WinAnsi byte width equals the string width of the same text`(_ c: Case) throws {
-            let bytes = c.text.unicodeScalars.compactMap(ISO.`32000`.WinAnsiEncoding.encode)
-            #expect(bytes.count == c.text.unicodeScalars.count)
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: WinAnsi encodes one Unicode scalar to one byte, so the test encodes scalars, not UTF-8 bytes.
+            let scalars = c.text.unicodeScalars
+            let bytes = scalars.compactMap(ISO.`32000`.WinAnsiEncoding.encode)
+            #expect(bytes.count == scalars.count)
             #expect(ISO.`32000`.Font.helvetica.winAnsi.width(of: bytes, atSize: 1000).underlying == c.designUnits)
         }
 

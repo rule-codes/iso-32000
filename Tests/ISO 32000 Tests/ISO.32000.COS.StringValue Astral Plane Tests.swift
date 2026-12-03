@@ -4,14 +4,14 @@ import Testing
 @testable import ISO_32000
 
 extension `ISO.32000.COS.StringValue Tests` {
-    @Suite struct Tests {
+    @Suite struct Test {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 }
 
-extension `ISO.32000.COS.StringValue Tests`.Tests.Unit {
+extension `ISO.32000.COS.StringValue Tests`.Test.Unit {
     @Test
     func `asHexadecimal on a PDFDocEncoding-only payload`() {
         let str = ISO.`32000`.COS.StringValue("Hi")
@@ -20,7 +20,7 @@ extension `ISO.32000.COS.StringValue Tests`.Tests.Unit {
     }
 }
 
-extension `ISO.32000.COS.StringValue Tests`.Tests.`Edge Case` {
+extension `ISO.32000.COS.StringValue Tests`.Test.`Edge Case` {
 
     @Test
     func `asHexadecimal does not trap on an astral-plane scalar`() {
@@ -58,7 +58,7 @@ extension `ISO.32000.COS.StringValue Tests`.Tests.`Edge Case` {
     }
 }
 
-extension `ISO.32000.COS.StringValue Tests`.Tests.Integration {
+extension `ISO.32000.COS.StringValue Tests`.Test.Integration {
 
     @Test(
         arguments: [

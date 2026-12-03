@@ -147,6 +147,8 @@ extension ISO.`32000`.`7`.`3`.`5` {
                 }
             }
 
+            // swift-linter:disable:next unchecked call site
+            // REASON: This is the validating init: every check above has passed, and it is the one place that builds a name from its spelling.
             self.init(__unchecked: (), rawValue: rawValue)
         }
     }
@@ -618,6 +620,8 @@ extension ISO.`32000`.`7`.`3`.COS.Dictionary {
     }
 
     public var sortedEntries: [(key: ISO.`32000`.`7`.`3`.COS.Name, value: ISO.`32000`.`7`.`3`.COS.Object)] {
+        // swift-linter:disable:next raw value access
+        // REASON: Names sort by their spelling, so the dictionary's entries come out in one stable order; a name is its spelling.
         storage.sorted { $0.key.rawValue < $1.key.rawValue }
     }
 }
@@ -815,6 +819,8 @@ extension ISO.`32000`.`7`.`3`.`5`.Name: Binary.Serializable {
     ) where Buffer.Element == Byte {
         buffer.append(.ascii.solidus)
 
+        // swift-linter:disable:next chained rawvalue access
+        // REASON: A name serializes byte by byte from its spelling (ISO 32000 7.3.5); the receiver is the name being serialized, of this type.
         for byte in name.rawValue.utf8.map(Byte.init(bitPattern:)) {
             let raw = byte.underlying
             if shouldEscapeNameByte(raw) {
@@ -851,10 +857,14 @@ extension ISO.`32000`.`7`.`3`.COS.StringValue: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
         buffer.append(.ascii.leftParenthesis)
+        // swift-linter:disable:next string utf8 scanning
+        // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
         let useDocEnc = str.value.unicodeScalars.allSatisfy {
             ISO.`32000`.PDFDocEncoding.canEncode($0)
         }
         if useDocEnc {
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
             for scalar in str.value.unicodeScalars {
                 guard let byte = ISO.`32000`.PDFDocEncoding.encode(scalar) else { continue }
                 if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
@@ -992,8 +1002,8 @@ extension ISO.`32000`.`7`.`3`.`3`.PDFNumber {
                 count -= 1
             }
 
-            for i in 0..<count {
-                buffer.append(digits[i].byte)
+            for index in digits.indices where index < count {
+                buffer.append(digits[index].byte)
             }
         }
     }

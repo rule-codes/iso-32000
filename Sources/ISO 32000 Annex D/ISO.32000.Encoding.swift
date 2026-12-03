@@ -128,6 +128,8 @@ extension Array where Element == Byte {
         encoding: E.Type
     ) {
         var result: [Byte] = []
+        // swift-linter:disable:next string utf8 scanning
+        // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
         for scalar in string.unicodeScalars {
             guard let byte = E.encode(scalar) else { return nil }
             result.append(byte)
@@ -163,6 +165,8 @@ extension Array where Element == Byte {
         preservingControlChars: Bool
     ) -> (bytes: [Byte], unencodable: [Unicode.Scalar]) {
         encoded(
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
             string.unicodeScalars,
             encoding: encoding,
             withFallback: withFallback,

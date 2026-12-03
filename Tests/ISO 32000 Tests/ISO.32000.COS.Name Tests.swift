@@ -28,7 +28,7 @@ struct `ISO.32000.COS.Name Tests` {
     func `Creates name at maximum length`() throws {
         let maxName = String(repeating: "A", count: 127)
         let name = try ISO.`32000`.COS.Name(maxName)
-        #expect(name.rawValue.utf8.count == 127)
+        #expect(name.rawValue == maxName)
     }
 
     @Test

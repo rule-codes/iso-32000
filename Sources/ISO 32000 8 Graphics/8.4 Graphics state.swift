@@ -392,8 +392,8 @@ extension ISO.`32000`.`8`.`4`.Graphics.State {
 
 extension ISO.`32000`.`8`.`4`.Graphics.State.Stack {
     public var current: State {
-        get { states[states.count - 1] }
-        set { states[states.count - 1] = newValue }
+        get { states[states.index(before: states.endIndex)] }
+        set { states[states.index(before: states.endIndex)] = newValue }
     }
 
     public var depth: Int {

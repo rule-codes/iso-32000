@@ -332,10 +332,14 @@ extension ISO.`32000`.ContentStream.Operator {
             buffer.append(contentsOf: [.ascii.space, .ascii.w])
 
         case .setLineCap(let cap):
+            // swift-linter:disable:next raw value access
+            // REASON: The J operator takes the line cap style's number from ISO 32000 table 53, which is this enum's raw value.
             ASCII.Decimal.serialize(cap.rawValue, into: &buffer)
             buffer.append(contentsOf: [.ascii.space, .ascii.J])
 
         case .setLineJoin(let join):
+            // swift-linter:disable:next raw value access
+            // REASON: The j operator takes the line join style's number from ISO 32000 table 54, which is this enum's raw value.
             ASCII.Decimal.serialize(join.rawValue, into: &buffer)
             buffer.append(contentsOf: [.ascii.space, .ascii.j])
 

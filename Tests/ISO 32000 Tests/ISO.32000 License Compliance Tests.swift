@@ -52,7 +52,7 @@ extension ISO.`32000`.License.`Edge Case` {
         var offending: [String] = []
         for case let fileURL as URL in enumerator {
             guard fileURL.pathExtension == "swift" else { continue }
-            guard let contents = try? String(contentsOf: fileURL, encoding: .utf8) else { continue }
+            let contents = try String(contentsOf: fileURL, encoding: .utf8)
             if contents.contains(needle) {
                 offending.append(fileURL.path)
             }

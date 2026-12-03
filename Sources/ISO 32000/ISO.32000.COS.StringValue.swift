@@ -6,8 +6,15 @@ public import ISO_32000_Annex_D
 
 extension ISO.`32000`.COS.StringValue {
 
+    /// The string's Unicode scalars, the units the PDF encodings map to bytes.
+    private var scalars: Swift.String.UnicodeScalarView {
+        // swift-linter:disable:next string utf8 scanning
+        // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
+        value.unicodeScalars
+    }
+
     public var canUsePDFDocEncoding: Bool {
-        value.unicodeScalars.allSatisfy { ISO.`32000`.PDFDocEncoding.canEncode($0) }
+        scalars.allSatisfy { ISO.`32000`.PDFDocEncoding.canEncode($0) }
     }
 }
 
@@ -18,7 +25,7 @@ extension ISO.`32000`.COS.StringValue {
 
         if canUsePDFDocEncoding {
 
-            for scalar in value.unicodeScalars {
+            for scalar in scalars {
                 if let byte = ISO.`32000`.PDFDocEncoding.encode(scalar) {
                     if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
                         result.append(contentsOf: escaped)
@@ -60,7 +67,7 @@ extension ISO.`32000`.COS.StringValue {
 
         if canUsePDFDocEncoding {
 
-            for scalar in value.unicodeScalars {
+            for scalar in scalars {
                 if let byte = ISO.`32000`.PDFDocEncoding.encode(scalar) {
 
                     result.append(Self.hexChar(byte.underlying >> 4).byte)
@@ -102,7 +109,7 @@ extension ISO.`32000`.COS.StringValue {
         }
 
         var escapeCount = 0
-        for scalar in value.unicodeScalars {
+        for scalar in scalars {
             if let byte = ISO.`32000`.PDFDocEncoding.encode(scalar),
                 ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] != nil
             {
@@ -110,7 +117,7 @@ extension ISO.`32000`.COS.StringValue {
             }
         }
 
-        let total = value.unicodeScalars.count
+        let total = scalars.count
         if total > 0 && Double(escapeCount) / Double(total) > 0.25 {
             return .hexadecimal
         }

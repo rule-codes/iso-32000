@@ -20,9 +20,9 @@ extension ISO.`32000`.`12`.`5` {
 
         public var name: String?
 
-        public var modificationDate: String?
+        public var modificationDate: ISO.`32000`.`7`.`9`.`4`.Date?
 
-        public var flags: Flags
+        public var flags: Options
 
         public var border: Border?
 
@@ -49,8 +49,7 @@ extension ISO.`32000`.`12`.`5` {
             content: Content,
             contents: String? = nil,
             name: String? = nil,
-            modificationDate: String? = nil,
-            flags: Flags = [],
+            modificationDate: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
             border: Border? = nil,
             color: Color? = nil,
             structParent: Int? = nil,
@@ -59,7 +58,8 @@ extension ISO.`32000`.`12`.`5` {
             blendMode: ISO.`32000`.`8`.`4`.Graphics.State.Blend.Mode? = nil,
             language: IETF.RFC.`5646`.Tag? = nil,
             appearance: ISO.`32000`.`12`.`5`.Appearance? = nil,
-            appearanceState: String? = nil
+            appearanceState: String? = nil,
+            flags: Options = []
         ) {
             self.rect = rect
             self.content = content
@@ -239,7 +239,7 @@ extension ISO.`32000`.`12`.`5`.Annotation.Subtype {
 
     public var name: ISO.`32000`.`7`.`3`.COS.Name {
 
-        do {
+        do throws(ISO.`32000`.`7`.`3`.COS.Name.Error) {
             return try ISO.`32000`.`7`.`3`.COS.Name(rawValue)
         } catch {
             preconditionFailure("An annotation subtype raw value is a valid PDF name: \(error)")
@@ -249,7 +249,7 @@ extension ISO.`32000`.`12`.`5`.Annotation.Subtype {
 
 extension ISO.`32000`.`12`.`5`.Annotation {
 
-    public struct Flags: OptionSet, Sendable, Hashable, Codable {
+    public struct Options: OptionSet, Sendable, Hashable, Codable {
         public let rawValue: Int
 
         public init(rawValue: Int) {
@@ -258,27 +258,27 @@ extension ISO.`32000`.`12`.`5`.Annotation {
     }
 }
 
-extension ISO.`32000`.`12`.`5`.Annotation.Flags {
+extension ISO.`32000`.`12`.`5`.Annotation.Options {
 
-    public static let invisible = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 0)
+    public static let invisible = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 0)
 
-    public static let hidden = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 1)
+    public static let hidden = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 1)
 
-    public static let print = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 2)
+    public static let print = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 2)
 
-    public static let noZoom = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 3)
+    public static let noZoom = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 3)
 
-    public static let noRotate = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 4)
+    public static let noRotate = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 4)
 
-    public static let noView = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 5)
+    public static let noView = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 5)
 
-    public static let readOnly = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 6)
+    public static let readOnly = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 6)
 
-    public static let locked = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 7)
+    public static let locked = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 7)
 
-    public static let toggleNoView = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 8)
+    public static let toggleNoView = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 8)
 
-    public static let lockedContents = ISO.`32000`.`12`.`5`.Annotation.Flags(rawValue: 1 << 9)
+    public static let lockedContents = ISO.`32000`.`12`.`5`.Annotation.Options(rawValue: 1 << 9)
 }
 
 extension ISO.`32000`.`12`.`5`.Annotation {
@@ -460,7 +460,7 @@ extension ISO.`32000`.`12`.`5` {
 
         public var richContents: String?
 
-        public var creationDate: String?
+        public var creationDate: ISO.`32000`.`7`.`9`.`4`.Date?
 
         public var inReplyTo: String?
 
@@ -473,7 +473,7 @@ extension ISO.`32000`.`12`.`5` {
         public init(
             title: String? = nil,
             richContents: String? = nil,
-            creationDate: String? = nil,
+            creationDate: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
             inReplyTo: String? = nil,
             subject: String? = nil,
             replyType: ReplyType? = nil,
