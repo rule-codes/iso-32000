@@ -8,17 +8,17 @@ extension ISO.`32000`.Measurement.Measure {
 
         public var scaleRatio: String
 
-        public var x: [ISO.`32000`.Measurement.NumberFormat]
+        public var x: [ISO.`32000`.Measurement.Format]
 
-        public var y: [ISO.`32000`.Measurement.NumberFormat]?
+        public var y: [ISO.`32000`.Measurement.Format]?
 
-        public var distance: [ISO.`32000`.Measurement.NumberFormat]
+        public var distance: [ISO.`32000`.Measurement.Format]
 
-        public var area: [ISO.`32000`.Measurement.NumberFormat]
+        public var area: [ISO.`32000`.Measurement.Format]
 
-        public var angle: [ISO.`32000`.Measurement.NumberFormat]?
+        public var angle: [ISO.`32000`.Measurement.Format]?
 
-        public var slope: [ISO.`32000`.Measurement.NumberFormat]?
+        public var slope: [ISO.`32000`.Measurement.Format]?
 
         public var origin: Origin?
 
@@ -26,12 +26,12 @@ extension ISO.`32000`.Measurement.Measure {
 
         public init(
             scaleRatio: String,
-            x: [ISO.`32000`.Measurement.NumberFormat],
-            y: [ISO.`32000`.Measurement.NumberFormat]? = nil,
-            distance: [ISO.`32000`.Measurement.NumberFormat],
-            area: [ISO.`32000`.Measurement.NumberFormat],
-            angle: [ISO.`32000`.Measurement.NumberFormat]? = nil,
-            slope: [ISO.`32000`.Measurement.NumberFormat]? = nil,
+            x: [ISO.`32000`.Measurement.Format],
+            y: [ISO.`32000`.Measurement.Format]? = nil,
+            distance: [ISO.`32000`.Measurement.Format],
+            area: [ISO.`32000`.Measurement.Format],
+            angle: [ISO.`32000`.Measurement.Format]? = nil,
+            slope: [ISO.`32000`.Measurement.Format]? = nil,
             origin: Origin? = nil,
             cyx: Double? = nil
         ) {

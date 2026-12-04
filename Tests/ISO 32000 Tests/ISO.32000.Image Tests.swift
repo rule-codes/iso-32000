@@ -48,7 +48,7 @@ struct `ISO.32000.Image Tests` {
         let image = try ISO.`32000`.Image(png: Self.rgba)
         let page = ISO.`32000`.Page(
             mediaBox: .letter,
-            content: ISO.`32000`.ContentStream { _ in },
+            content: ISO.`32000`.Content.Stream { _ in },
             resources: ISO.`32000`.Resources(fonts: [:], xObjects: [image.resourceName: image])
         )
         var writer = ISO.`32000`.Writer()

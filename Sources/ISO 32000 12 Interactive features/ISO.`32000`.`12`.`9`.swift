@@ -13,5 +13,4 @@ extension ISO.`32000`.`12`.`9` {
 
     public typealias Measure = ISO.`32000`.Measurement.Measure
 
-    public typealias NumberFormat = ISO.`32000`.Measurement.NumberFormat
 }

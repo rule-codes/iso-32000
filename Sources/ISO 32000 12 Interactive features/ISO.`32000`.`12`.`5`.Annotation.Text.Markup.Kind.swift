@@ -1,0 +1,20 @@
+import Geometry
+import ISO_32000_7_Syntax
+import ISO_32000_8_Graphics
+public import ISO_32000_Shared
+import RFC_3986
+import RFC_5646
+
+extension ISO.`32000`.`12`.`5`.Annotation.Text.Markup {
+
+    public enum Kind: Sendable, Hashable {
+
+        case highlight(ISO.`32000`.`12`.`5`.Annotation.Color)
+
+        case underline
+
+        case strikeOut
+
+        case squiggly
+    }
+}

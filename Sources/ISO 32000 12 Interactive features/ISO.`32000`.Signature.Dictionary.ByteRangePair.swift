@@ -1,0 +1,16 @@
+import Byte
+import ISO_32000_7_Syntax
+public import ISO_32000_Shared
+
+extension ISO.`32000`.Signature.Dictionary {
+
+    public struct ByteRangePair: Sendable, Hashable {
+        public var offset: Int
+        public var length: Int
+
+        public init(offset: Int, length: Int) {
+            self.offset = offset
+            self.length = length
+        }
+    }
+}

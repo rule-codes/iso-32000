@@ -1,0 +1,12 @@
+public import ISO_32000_Shared
+import RFC_3986
+
+extension ISO.`32000`.Action.GoTo.Embedded.Target {
+
+    public enum Relation: String, Sendable, Hashable, Codable, CaseIterable {
+
+        case parent = "P"
+
+        case child = "C"
+    }
+}

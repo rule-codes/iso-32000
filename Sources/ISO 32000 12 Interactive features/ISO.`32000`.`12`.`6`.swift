@@ -14,8 +14,6 @@ extension ISO.`32000`.`12`.`6` {
 
     public typealias GoToR = ISO.`32000`.Action.GoToR
 
-    public typealias GoToE = ISO.`32000`.Action.GoToE
-
     public typealias GoToDp = ISO.`32000`.Action.GoToDp
 
     public typealias Launch = ISO.`32000`.Action.Launch
@@ -28,15 +26,11 @@ extension ISO.`32000`.`12`.`6` {
 
     public typealias Named = ISO.`32000`.Action.Named
 
-    public typealias SetOCGState = ISO.`32000`.Action.SetOCGState
-
     public typealias Rendition = ISO.`32000`.Action.Rendition
 
     public typealias Transition = ISO.`32000`.Action.Transition
 
     public typealias JavaScript = ISO.`32000`.Action.JavaScript
-
-    public typealias RichMediaExecute = ISO.`32000`.Action.RichMediaExecute
 
     public typealias FormFieldTriggers = ISO.`32000`.Action.FormFieldTriggers
 

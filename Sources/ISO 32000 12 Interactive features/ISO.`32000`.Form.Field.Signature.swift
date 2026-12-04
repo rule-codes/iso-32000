@@ -7,13 +7,13 @@ extension ISO.`32000`.Form.Field {
 
         public var signatureValue: Int?
 
-        public var seedValue: SeedValue?
+        public var seedValue: ISO.`32000`.Form.Field.Signature.Seed?
 
         public var lock: Lock?
 
         public init(
             signatureValue: Int? = nil,
-            seedValue: SeedValue? = nil,
+            seedValue: ISO.`32000`.Form.Field.Signature.Seed? = nil,
             lock: Lock? = nil
         ) {
             self.signatureValue = signatureValue

@@ -1,0 +1,17 @@
+import Byte
+import ISO_32000_7_Syntax
+public import ISO_32000_Shared
+
+extension ISO.`32000`.Signature.Reference.Rights {
+
+    public struct DocumentRights: OptionSet, Sendable, Hashable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+    }
+}
+
+extension ISO.`32000`.Signature.Reference.Rights.DocumentRights {
+
+    public static let fullSave = ISO.`32000`.Signature.Reference.Rights
+        .DocumentRights(rawValue: 1 << 0)
+}

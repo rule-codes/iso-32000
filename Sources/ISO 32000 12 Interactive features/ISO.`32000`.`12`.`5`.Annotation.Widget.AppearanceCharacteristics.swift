@@ -23,7 +23,7 @@ extension ISO.`32000`.`12`.`5`.Annotation.Widget {
 
         public var alternateIcon: Int?
 
-        public var iconFit: ISO.`32000`.Form.Field.Button.IconFit?
+        public var iconFit: ISO.`32000`.Form.Field.Button.Fit?
 
         public var textPosition: ISO.`32000`.Form.Field.Button.TextPosition
 
@@ -37,7 +37,7 @@ extension ISO.`32000`.`12`.`5`.Annotation.Widget {
             normalIcon: Int? = nil,
             rolloverIcon: Int? = nil,
             alternateIcon: Int? = nil,
-            iconFit: ISO.`32000`.Form.Field.Button.IconFit? = nil,
+            iconFit: ISO.`32000`.Form.Field.Button.Fit? = nil,
             textPosition: ISO.`32000`.Form.Field.Button.TextPosition = .captionOnly
         ) {
             self.rotation = rotation

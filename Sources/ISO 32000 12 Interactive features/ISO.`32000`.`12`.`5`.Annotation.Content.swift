@@ -13,7 +13,7 @@ extension ISO.`32000`.`12`.`5`.Annotation {
 
         case text(Text)
 
-        case freeText(FreeText)
+        case freeText(ISO.`32000`.`12`.`5`.Annotation.Text.Free)
 
         case line(Line)
 
@@ -21,7 +21,7 @@ extension ISO.`32000`.`12`.`5`.Annotation {
 
         case poly(Poly)
 
-        case textMarkup(TextMarkup)
+        case textMarkup(ISO.`32000`.`12`.`5`.Annotation.Text.Markup)
 
         case caret(Caret)
 
@@ -31,7 +31,7 @@ extension ISO.`32000`.`12`.`5`.Annotation {
 
         case popup(Popup)
 
-        case fileAttachment(FileAttachment)
+        case fileAttachment(ISO.`32000`.`12`.`5`.Annotation.Attachment)
 
         case redaction(Redaction)
 

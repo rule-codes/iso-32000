@@ -17,14 +17,14 @@ extension ISO.`32000`.`12`.`5`.Annotation {
 
         public var repeatText: Bool
 
-        public var quadding: FreeText.Quadding
+        public var quadding: ISO.`32000`.`12`.`5`.Annotation.Text.Free.Quadding
 
         public init(
             quadPoints: [Geometry<Double, ISO.`32000`.UserSpace>.Quadrilateral]? = nil,
             interiorColor: Color? = nil,
             overlayText: String? = nil,
             repeatText: Bool = false,
-            quadding: FreeText.Quadding = .leftJustified
+            quadding: ISO.`32000`.`12`.`5`.Annotation.Text.Free.Quadding = .leftJustified
         ) {
             self.quadPoints = quadPoints
             self.interiorColor = interiorColor

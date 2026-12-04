@@ -9,15 +9,11 @@ extension ISO.`32000`.`12` {
 
 extension ISO.`32000`.`12`.`8` {
 
-    public typealias SignatureDictionary = ISO.`32000`.DigitalSignature.SignatureDictionary
+    public typealias DSS = ISO.`32000`.Signature.DSS
 
-    public typealias SignatureReference = ISO.`32000`.DigitalSignature.SignatureReference
+    public typealias VRI = ISO.`32000`.Signature.VRI
 
-    public typealias DSS = ISO.`32000`.DigitalSignature.DSS
+    public typealias Permissions = ISO.`32000`.Signature.Permissions
 
-    public typealias VRI = ISO.`32000`.DigitalSignature.VRI
-
-    public typealias Permissions = ISO.`32000`.DigitalSignature.Permissions
-
-    public typealias LegalAttestation = ISO.`32000`.DigitalSignature.LegalAttestation
+    public typealias LegalAttestation = ISO.`32000`.Signature.LegalAttestation
 }

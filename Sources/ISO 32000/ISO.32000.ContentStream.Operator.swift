@@ -4,7 +4,7 @@ import Formatter
 import Geometry
 import ISO_32000_7_Syntax
 
-extension ISO.`32000`.ContentStream {
+extension ISO.`32000`.Content.Stream {
 
     package enum Operator: Sendable, Equatable {
 
@@ -127,7 +127,7 @@ extension ISO.`32000`.ContentStream {
     }
 }
 
-extension ISO.`32000`.ContentStream.Operator {
+extension ISO.`32000`.Content.Stream.Operator {
 
     package func serialize<Buffer: RangeReplaceableCollection>(
         into buffer: inout Buffer

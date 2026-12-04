@@ -15,5 +15,4 @@ extension ISO.`32000`.`12`.`10` {
 
     public typealias Projected = ISO.`32000`.Geospatial.Projected
 
-    public typealias PointData = ISO.`32000`.Geospatial.PointData
 }

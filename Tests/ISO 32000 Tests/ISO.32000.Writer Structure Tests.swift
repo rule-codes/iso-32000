@@ -269,7 +269,7 @@ extension `ISO.32000.Writer Tests` {
         func `a font set in the content stream but absent from the resources is still written`() throws {
             let page = ISO.`32000`.Page(
                 mediaBox: .letter,
-                content: try ISO.`32000`.ContentStream { builder in
+                content: try ISO.`32000`.Content.Stream { builder in
                     builder.beginText()
                     builder.setFont(ISO.`32000`.Font.courier, size: 12)
                     try builder.showText("Courier")
@@ -288,7 +288,7 @@ extension `ISO.32000.Writer Tests` {
             let font = try ISO.`32000`.Font(embedded: embedded, resourceName: try ISO.`32000`.COS.Name("CF1"))
             let page = ISO.`32000`.Page(
                 mediaBox: .letter,
-                content: try ISO.`32000`.ContentStream { builder in
+                content: try ISO.`32000`.Content.Stream { builder in
                     builder.beginText()
                     builder.setFont(font, size: 12)
                     try builder.showText("\u{20AC}")

@@ -19,7 +19,7 @@ extension ISO.`32000`.Form.Field {
 
         public var downIcon: Int?
 
-        public var iconFit: IconFit?
+        public var iconFit: ISO.`32000`.Form.Field.Button.Fit?
 
         public var textPosition: TextPosition
 
@@ -33,7 +33,7 @@ extension ISO.`32000`.Form.Field {
             normalIcon: Int? = nil,
             rolloverIcon: Int? = nil,
             downIcon: Int? = nil,
-            iconFit: IconFit? = nil,
+            iconFit: ISO.`32000`.Form.Field.Button.Fit? = nil,
             textPosition: TextPosition = .captionOnly,
             options: [String]? = nil
         ) {

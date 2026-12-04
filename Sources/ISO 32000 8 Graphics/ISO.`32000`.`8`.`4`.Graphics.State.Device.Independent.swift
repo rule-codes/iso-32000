@@ -43,7 +43,7 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
 
         public var alphaSource: Bool
 
-        public var blackPointCompensation: ISO.`32000`.`8`.`4`.Graphics.State.BlackPoint.Compensation
+        public var blackPointCompensation: ISO.`32000`.`8`.`4`.Graphics.State.Compensation
 
         public init(
             ctm: ISO.`32000`.Transform<ISO_32000_Shared::UserSpace> = .identity,
@@ -65,7 +65,7 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
             strokingAlphaConstant: Opacity<Double> = .one,
             nonstrokingAlphaConstant: Opacity<Double> = .one,
             alphaSource: Bool = false,
-            blackPointCompensation: ISO.`32000`.`8`.`4`.Graphics.State.BlackPoint.Compensation =
+            blackPointCompensation: ISO.`32000`.`8`.`4`.Graphics.State.Compensation =
                 .default
         ) {
             self.ctm = ctm

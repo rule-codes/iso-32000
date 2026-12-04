@@ -302,7 +302,7 @@ extension ISO.`32000`.PDFDocEncoding {
 
 extension ISO.`32000`.PDFDocEncoding {
 
-    public static func detectEncoding<C: Swift::Collection>(_ bytes: C) -> TextStringEncoding
+    public static func detectEncoding<C: Swift::Collection>(_ bytes: C) -> ISO.`32000`.TextStringEncoding
     where C.Element == Byte {
         var iterator = bytes.makeIterator()
 

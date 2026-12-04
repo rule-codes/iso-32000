@@ -1,0 +1,10 @@
+public import ISO_32000_Shared
+import RFC_3986
+
+extension ISO.`32000`.Action.Execute.Command {
+
+    public enum Kind: String, Sendable, Hashable, Codable, CaseIterable {
+
+        case javaScript = "cycscript"
+    }
+}

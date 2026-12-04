@@ -9,7 +9,7 @@ extension ISO.`32000`.`12` {
 
 extension ISO.`32000`.`12`.`4` {
 
-    public typealias Label = ISO.`32000`.PageLabel.Entry
+    public typealias Label = ISO.`32000`.Label.Entry
 
     public typealias Thread = ISO.`32000`.Article.Thread
 

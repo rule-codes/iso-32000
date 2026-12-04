@@ -142,7 +142,7 @@ struct `ISO.32000.COS.Name Tests` {
     func `ISO 32000-2 §7.3.5 setFont writes the font name with #xx escapes`() throws {
         let name = try ISO.`32000`.COS.Name("F#1(A)")
         var buffer: [Byte] = []
-        ISO.`32000`.ContentStream.Operator.setFont(name: name, size: 12).serialize(into: &buffer)
+        ISO.`32000`.Content.Stream.Operator.setFont(name: name, size: 12).serialize(into: &buffer)
         #expect(String(decoding: buffer, as: UTF8.self) == "/F#231#28A#29 12 Tf")
     }
 
@@ -150,8 +150,8 @@ struct `ISO.32000.COS.Name Tests` {
     func `ISO 32000-2 §7.3.5 content-stream operators escape names outside the regular characters`() throws {
         let name = try ISO.`32000`.COS.Name("Caf\u{E9}/1")
         var buffer: [Byte] = []
-        ISO.`32000`.ContentStream.Operator.paintXObject(name: name).serialize(into: &buffer)
-        ISO.`32000`.ContentStream.Operator.beginMarkedContent(tag: name).serialize(into: &buffer)
+        ISO.`32000`.Content.Stream.Operator.paintXObject(name: name).serialize(into: &buffer)
+        ISO.`32000`.Content.Stream.Operator.beginMarkedContent(tag: name).serialize(into: &buffer)
         #expect(
             String(decoding: buffer, as: UTF8.self)
                 == "/Caf#C3#A9#2F1 Do/Caf#C3#A9#2F1 BMC"

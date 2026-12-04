@@ -143,7 +143,7 @@ struct `ISO.32000.Writer Tests` {
 
     @Test
     func `Writes compressed content with FlateDecode`() throws {
-        let content = try ISO.`32000`.ContentStream { builder in
+        let content = try ISO.`32000`.Content.Stream { builder in
             builder.beginText()
             builder.setFont(ISO.`32000`.Font.helvetica, size: 12)
             for i in 0..<20 {
@@ -201,7 +201,7 @@ struct `ISO.32000.Writer Tests` {
             pages: [
                 ISO.`32000`.Page(
                     mediaBox: .letter,
-                    content: try ISO.`32000`.ContentStream { builder in
+                    content: try ISO.`32000`.Content.Stream { builder in
                         builder.beginText()
                         builder.setFont(ISO.`32000`.Font.helvetica, size: 24)
                         builder.moveText(dx: .init(72), dy: .init(700))
@@ -227,7 +227,7 @@ struct `ISO.32000.Writer Tests` {
 
     @Test
     func `Outputs all Standard 14 fonts for inspection`() throws {
-        var contentBuilder = ISO.`32000`.ContentStream.Builder()
+        var contentBuilder = ISO.`32000`.Content.Stream.Builder()
         contentBuilder.beginText()
 
         var dy: ISO.`32000`.UserSpace.Dy = .init(700)
@@ -252,7 +252,7 @@ struct `ISO.32000.Writer Tests` {
             pages: [
                 ISO.`32000`.Page(
                     mediaBox: .letter,
-                    content: ISO.`32000`.ContentStream(data: contentBuilder.data),
+                    content: ISO.`32000`.Content.Stream(data: contentBuilder.data),
                     resources: ISO.`32000`.Resources(fonts: fonts)
                 )
             ]
@@ -289,7 +289,7 @@ struct `ISO.32000.Writer Tests` {
             pages: [
                 ISO.`32000`.Page(
                     mediaBox: .letter,
-                    content: try ISO.`32000`.ContentStream { builder in
+                    content: try ISO.`32000`.Content.Stream { builder in
                         builder.beginText()
                         builder.setFont(customFont, size: 24)
                         builder.moveText(dx: .init(72), dy: .init(700))
@@ -374,7 +374,7 @@ struct `ISO.32000.Writer Tests` {
             pages: [
                 ISO.`32000`.Page(
                     mediaBox: .letter,
-                    content: try ISO.`32000`.ContentStream { builder in
+                    content: try ISO.`32000`.Content.Stream { builder in
                         builder.beginText()
                         builder.setFont(customFont, size: 14)
                         builder.moveText(dx: .init(72), dy: .init(700))
@@ -411,7 +411,7 @@ struct `ISO.32000.Writer Tests` {
             pages: [
                 ISO.`32000`.Page(
                     mediaBox: .letter,
-                    content: try ISO.`32000`.ContentStream { builder in
+                    content: try ISO.`32000`.Content.Stream { builder in
                         builder.beginText()
                         builder.setFont(customFont, size: 12)
                         try builder.showText("ToUnicode")

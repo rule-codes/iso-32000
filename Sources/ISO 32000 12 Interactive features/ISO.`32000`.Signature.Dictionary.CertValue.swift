@@ -1,0 +1,13 @@
+public import Byte
+import ISO_32000_7_Syntax
+public import ISO_32000_Shared
+
+extension ISO.`32000`.Signature.Dictionary {
+
+    public enum CertValue: Sendable, Hashable {
+
+        case single([Byte])
+
+        case chain([[Byte]])
+    }
+}

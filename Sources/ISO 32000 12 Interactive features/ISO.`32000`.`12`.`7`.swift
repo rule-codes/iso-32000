@@ -14,8 +14,6 @@ extension ISO.`32000`.`12`.`7` {
 
     public typealias Field = ISO.`32000`.Form.Field
 
-    public typealias SubmitForm = ISO.`32000`.Form.SubmitForm
-
     public typealias ResetForm = ISO.`32000`.Form.ResetForm
 
     public typealias ImportData = ISO.`32000`.Form.ImportData

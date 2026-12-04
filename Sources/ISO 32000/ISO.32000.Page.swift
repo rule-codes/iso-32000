@@ -17,7 +17,7 @@ extension ISO.`32000` {
 
         public var rotation: Degree<Double>?
 
-        public var contents: [ISO.`32000`.ContentStream]
+        public var contents: [ISO.`32000`.Content.Stream]
 
         public var resources: ISO.`32000`.Resources
 
@@ -30,7 +30,7 @@ extension ISO.`32000` {
             trimBox: ISO.`32000`.UserSpace.Rectangle? = nil,
             artBox: ISO.`32000`.UserSpace.Rectangle? = nil,
             rotation: Degree<Double>? = nil,
-            contents: [ISO.`32000`.ContentStream] = [],
+            contents: [ISO.`32000`.Content.Stream] = [],
             resources: ISO.`32000`.Resources = ISO.`32000`.Resources(),
             annotations: [ISO.`32000`.Annotation] = []
         ) {
@@ -47,7 +47,7 @@ extension ISO.`32000` {
 
         public init(
             mediaBox: ISO.`32000`.UserSpace.Rectangle = .a4,
-            content: ISO.`32000`.ContentStream,
+            content: ISO.`32000`.Content.Stream,
             resources: ISO.`32000`.Resources = ISO.`32000`.Resources(),
             annotations: [ISO.`32000`.Annotation] = []
         ) {

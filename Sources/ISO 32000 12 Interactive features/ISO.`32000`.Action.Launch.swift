@@ -9,7 +9,7 @@ extension ISO.`32000`.Action {
         // REASON: A PDF file specification string (ISO 32000 7.11.2), in PDF's own platform-independent syntax, whatever machine reads the document; looked at Path and File.Path, which hold this platform's paths, and RFC_3986.URI, which it isn't; ISO 32000 has no file specification type of its own.
         public var file: String?
 
-        public var win: WindowsLaunch?
+        public var win: ISO.`32000`.Action.Launch.Windows?
 
         public var newWindow: Bool?
 
@@ -17,7 +17,7 @@ extension ISO.`32000`.Action {
             // swift-linter:disable:next raw concept
             // REASON: A PDF file specification string (ISO 32000 7.11.2), in PDF's own platform-independent syntax, whatever machine reads the document; looked at Path and File.Path, which hold this platform's paths, and RFC_3986.URI, which it isn't; ISO 32000 has no file specification type of its own.
             file: String? = nil,
-            win: WindowsLaunch? = nil,
+            win: ISO.`32000`.Action.Launch.Windows? = nil,
             newWindow: Bool? = nil
         ) {
             self.file = file
