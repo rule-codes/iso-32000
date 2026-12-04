@@ -1,7 +1,6 @@
-public import Byte
-import ISO_32000_Shared
+public import ISO_32000_Shared
 
-extension Byte.MacRoman {
+extension ISO.`32000`.MacRomanEncoding.Code {
 
     public protocol RawRepresentable: Serializable, Swift::RawRepresentable {}
 }

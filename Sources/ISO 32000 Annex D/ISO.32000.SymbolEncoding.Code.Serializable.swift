@@ -1,7 +1,7 @@
 public import Byte
-import ISO_32000_Shared
+public import ISO_32000_Shared
 
-extension Byte.Symbol {
+extension ISO.`32000`.SymbolEncoding.Code {
 
     public protocol Serializable: Sendable {
         associatedtype Error: Swift::Error
@@ -19,7 +19,7 @@ extension Byte.Symbol {
     }
 }
 
-extension Byte.Symbol.Serializable where Context == Void {
+extension ISO.`32000`.SymbolEncoding.Code.Serializable where Context == Void {
     @inlinable
     public init<Bytes: Swift::Collection>(symbol bytes: Bytes) throws(Error) where Bytes.Element == Byte {
         try self.init(symbol: bytes, in: ())

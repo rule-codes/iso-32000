@@ -1,0 +1,39 @@
+public import Byte
+public import ISO_32000_Shared
+
+extension ISO.`32000`.MacRomanEncoding {
+
+    @frozen
+    public struct Code: Sendable {
+        public let byte: Byte
+
+        @inlinable
+        public init(_ byte: Byte) {
+            self.byte = byte
+        }
+    }
+}
+
+extension ISO.`32000`.MacRomanEncoding.Code {
+
+    @inlinable
+    public var decoded: Unicode.Scalar? {
+        ISO.`32000`.MacRomanEncoding.decode(byte)
+    }
+
+    @inlinable
+    public var isDefined: Bool {
+        ISO.`32000`.MacRomanEncoding.decode(byte) != nil
+    }
+}
+
+extension ISO.`32000`.MacRomanEncoding.Code {
+
+    public static let currency: Byte = Byte(bitPattern: 0xDB)
+
+    public static let nbsp: Byte = Byte(bitPattern: 0xCA)
+
+    public static let fi: Byte = Byte(bitPattern: 0xDE)
+
+    public static let fl: Byte = Byte(bitPattern: 0xDF)
+}

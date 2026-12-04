@@ -1,28 +1,28 @@
 public import Byte
-import ISO_32000_Shared
+public import ISO_32000_Shared
 
-extension Byte.ZapfDingbats {
+extension ISO.`32000`.MacRomanEncoding.Code {
 
     public protocol Serializable: Sendable {
         associatedtype Error: Swift::Error
         associatedtype Context: Sendable = Void
 
         init<Bytes: Swift::Collection>(
-            zapfDingbats bytes: Bytes,
+            macRoman bytes: Bytes,
             in context: Context
         ) throws(Error) where Bytes.Element == Byte
 
         static func serialize<Buffer: RangeReplaceableCollection>(
-            zapfDingbats serializable: Self,
+            macRoman serializable: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte
     }
 }
 
-extension Byte.ZapfDingbats.Serializable where Context == Void {
+extension ISO.`32000`.MacRomanEncoding.Code.Serializable where Context == Void {
     @inlinable
-    public init<Bytes: Swift::Collection>(zapfDingbats bytes: Bytes) throws(Error)
+    public init<Bytes: Swift::Collection>(macRoman bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
-        try self.init(zapfDingbats: bytes, in: ())
+        try self.init(macRoman: bytes, in: ())
     }
 }

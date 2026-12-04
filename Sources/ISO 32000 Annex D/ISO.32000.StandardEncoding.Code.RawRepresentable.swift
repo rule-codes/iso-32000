@@ -1,7 +1,6 @@
-public import Byte
-import ISO_32000_Shared
+public import ISO_32000_Shared
 
-extension Byte.PDFDoc {
+extension ISO.`32000`.StandardEncoding.Code {
 
     public protocol RawRepresentable: Serializable, Swift::RawRepresentable {}
 }

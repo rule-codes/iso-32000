@@ -1,28 +1,27 @@
 public import Byte
-import ISO_32000_Shared
+public import ISO_32000_Shared
 
-extension Byte.MacRoman {
+extension ISO.`32000`.PDFDocEncoding.Code {
 
     public protocol Serializable: Sendable {
         associatedtype Error: Swift::Error
         associatedtype Context: Sendable = Void
 
         init<Bytes: Swift::Collection>(
-            macRoman bytes: Bytes,
+            pdfDoc bytes: Bytes,
             in context: Context
         ) throws(Error) where Bytes.Element == Byte
 
         static func serialize<Buffer: RangeReplaceableCollection>(
-            macRoman serializable: Self,
+            pdfDoc serializable: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte
     }
 }
 
-extension Byte.MacRoman.Serializable where Context == Void {
+extension ISO.`32000`.PDFDocEncoding.Code.Serializable where Context == Void {
     @inlinable
-    public init<Bytes: Swift::Collection>(macRoman bytes: Bytes) throws(Error)
-    where Bytes.Element == Byte {
-        try self.init(macRoman: bytes, in: ())
+    public init<Bytes: Swift::Collection>(pdfDoc bytes: Bytes) throws(Error) where Bytes.Element == Byte {
+        try self.init(pdfDoc: bytes, in: ())
     }
 }

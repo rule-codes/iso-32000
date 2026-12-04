@@ -1,7 +1,6 @@
-public import Byte
-import ISO_32000_Shared
+public import ISO_32000_Shared
 
-extension Byte.WinAnsi {
+extension ISO.`32000`.SymbolEncoding.Code {
 
     public protocol RawRepresentable: Serializable, Swift::RawRepresentable {}
 }

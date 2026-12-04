@@ -4,8 +4,8 @@ public import ISO_32000_Shared
 extension Byte {
 
     @inlinable
-    public var winAnsi: WinAnsi {
-        WinAnsi(self)
+    public var winAnsi: ISO.`32000`.WinAnsiEncoding.Code {
+        ISO.`32000`.WinAnsiEncoding.Code(self)
     }
 }
 
@@ -76,8 +76,8 @@ extension String {
 extension Byte {
 
     @inlinable
-    public var pdfDoc: PDFDoc {
-        PDFDoc(self)
+    public var pdfDoc: ISO.`32000`.PDFDocEncoding.Code {
+        ISO.`32000`.PDFDocEncoding.Code(self)
     }
 }
 
@@ -115,8 +115,8 @@ extension String {
 extension Byte {
 
     @inlinable
-    public var standard: Standard {
-        Standard(self)
+    public var standard: ISO.`32000`.StandardEncoding.Code {
+        ISO.`32000`.StandardEncoding.Code(self)
     }
 }
 
@@ -162,8 +162,8 @@ extension String {
 extension Byte {
 
     @inlinable
-    public var macRoman: MacRoman {
-        MacRoman(self)
+    public var macRoman: ISO.`32000`.MacRomanEncoding.Code {
+        ISO.`32000`.MacRomanEncoding.Code(self)
     }
 }
 
@@ -209,8 +209,8 @@ extension String {
 extension Byte {
 
     @inlinable
-    public var symbol: Symbol {
-        Symbol(self)
+    public var symbol: ISO.`32000`.SymbolEncoding.Code {
+        ISO.`32000`.SymbolEncoding.Code(self)
     }
 }
 
@@ -248,8 +248,8 @@ extension String {
 extension Byte {
 
     @inlinable
-    public var zapfDingbats: ZapfDingbats {
-        ZapfDingbats(self)
+    public var zapfDingbats: ISO.`32000`.ZapfDingbatsEncoding.Code {
+        ISO.`32000`.ZapfDingbatsEncoding.Code(self)
     }
 }
 
