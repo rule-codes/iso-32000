@@ -36,7 +36,7 @@ extension ISO.`32000`.`9`.`6` {
             )
         }
 
-        @available(*, deprecated, message: "takes pitch: .fixed or .variable")
+        @available(*, deprecated, message: "takes pitch: .fixed or .varied")
         @_disfavoredOverload
         public init(
             baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
@@ -79,7 +79,7 @@ extension ISO.`32000`.`9`.`6`.Font {
             baseFontName: try ISO.`32000`.`7`.`3`.COS.Name(sanitizedName),
             resourceName: resourceName,
             metrics: embedded.metrics,
-            pitch: embedded.isMonospaced ? .fixed : .variable,
+            pitch: embedded.isMonospaced ? .fixed : .varied,
             weight: weight,
             style: style,
             family: .custom,

@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helvetica,
         resourceName: .f1,
         metrics: .helvetica,
-        pitch: .variable,
+        pitch: .varied,
         weight: .regular,
         style: .normal,
         family: .helvetica
@@ -28,7 +28,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helveticaBold,
         resourceName: .f2,
         metrics: .helveticaBold,
-        pitch: .variable,
+        pitch: .varied,
         weight: .bold,
         style: .normal,
         family: .helvetica
@@ -38,7 +38,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helveticaOblique,
         resourceName: .f3,
         metrics: .helvetica,
-        pitch: .variable,
+        pitch: .varied,
         weight: .regular,
         style: .oblique,
         family: .helvetica
@@ -48,7 +48,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helveticaBoldOblique,
         resourceName: .f4,
         metrics: .helveticaBold,
-        pitch: .variable,
+        pitch: .varied,
         weight: .bold,
         style: .oblique,
         family: .helvetica

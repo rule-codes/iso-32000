@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.ZapfDingbats {
         baseFontName: .zapfDingbats,
         resourceName: .f14,
         metrics: .zapfDingbats,
-        pitch: .variable,
+        pitch: .varied,
         weight: .regular,
         style: .normal,
         family: .zapfDingbats

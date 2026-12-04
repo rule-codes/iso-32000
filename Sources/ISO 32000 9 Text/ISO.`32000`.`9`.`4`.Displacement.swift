@@ -15,14 +15,14 @@ extension ISO.`32000`.`9`.`4`.Displacement {
         characterSpacing: Double,
         wordSpacing: Double,
         horizontalScaling: Double,
-        code: Code
+        spacing: Spacing
     ) -> Double {
         let th = horizontalScaling / 100.0
-        let tw = code == .space ? wordSpacing : 0
+        let tw = spacing == .applied ? wordSpacing : 0
         return ((glyphWidth - adjustment / 1000.0) * fontSize + characterSpacing + tw) * th
     }
 
-    @available(*, deprecated, message: "takes code: .space or .other")
+    @available(*, deprecated, message: "takes spacing: .applied or .omitted")
     @_disfavoredOverload
     public static func horizontal(
         glyphWidth: Double,
@@ -44,13 +44,13 @@ extension ISO.`32000`.`9`.`4`.Displacement {
         fontSize: Double,
         characterSpacing: Double,
         wordSpacing: Double,
-        code: Code
+        spacing: Spacing
     ) -> Double {
-        let tw = code == .space ? wordSpacing : 0
+        let tw = spacing == .applied ? wordSpacing : 0
         return (glyphHeight - adjustment / 1000.0) * fontSize + characterSpacing + tw
     }
 
-    @available(*, deprecated, message: "takes code: .space or .other")
+    @available(*, deprecated, message: "takes spacing: .applied or .omitted")
     @_disfavoredOverload
     public static func vertical(
         glyphHeight: Double,

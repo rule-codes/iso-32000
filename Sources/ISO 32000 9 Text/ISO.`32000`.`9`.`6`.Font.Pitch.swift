@@ -6,6 +6,6 @@ extension ISO.`32000`.`9`.`6`.Font {
     /// FixedPitch).
     public enum Pitch: Sendable, Hashable {
         case fixed
-        case variable
+        case varied
     }
 }
