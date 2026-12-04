@@ -11,5 +11,6 @@ extension ISO.`32000`.`9`.`3` {
 
     public typealias State = ISO.`32000`.Text.State
 
+    @available(*, deprecated, message: "use ISO.`32000`.Text.Rendering.Mode")
     public typealias RenderingMode = ISO.`32000`.Text.Rendering.Mode
 }

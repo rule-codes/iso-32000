@@ -15,7 +15,7 @@ extension ISO.`32000`.Outline {
 
         public var isOpen: Bool
 
-        public var color: ISO.`32000`.DeviceRGB?
+        public var color: IEC.`61966`.SRGB?
 
         public var flags: ItemOptions
 
@@ -24,7 +24,7 @@ extension ISO.`32000`.Outline {
             target: Target? = nil,
             children: [Item] = [],
             isOpen: Bool = true,
-            color: ISO.`32000`.DeviceRGB? = nil,
+            color: IEC.`61966`.SRGB? = nil,
             flags: ItemOptions = []
         ) {
             self.title = title
@@ -39,7 +39,7 @@ extension ISO.`32000`.Outline {
             title: String,
             destination: ISO.`32000`.Destination,
             children: [Item] = [],
-            color: ISO.`32000`.DeviceRGB? = nil,
+            color: IEC.`61966`.SRGB? = nil,
             flags: ItemOptions = []
         ) {
             self.init(
@@ -58,7 +58,7 @@ extension ISO.`32000`.Outline {
             destination: ISO.`32000`.Destination,
             children: [Item] = [],
             isOpen: Bool = true,
-            color: ISO.`32000`.DeviceRGB? = nil,
+            color: IEC.`61966`.SRGB? = nil,
             flags: ItemOptions = []
         ) {
             self.init(

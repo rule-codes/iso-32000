@@ -10,12 +10,16 @@ extension ISO.`32000`.`12` {
 
 extension ISO.`32000`.`12`.`3` {
 
+    @available(*, deprecated, message: "use ISO.`32000`.Outline.Root")
     public typealias OutlineRoot = ISO.`32000`.Outline.Root
 
+    @available(*, deprecated, message: "use ISO.`32000`.Outline.Item")
     public typealias OutlineItem = ISO.`32000`.Outline.Item
 
+    @available(*, deprecated, message: "use ISO.`32000`.Outline.Target")
     public typealias OutlineItemTarget = ISO.`32000`.Outline.Target
 
+    @available(*, deprecated, message: "use ISO.`32000`.Outline.ItemOptions")
     public typealias OutlineItemFlags = ISO.`32000`.Outline.ItemOptions
 
     public typealias Destination = ISO.`32000`.Destination

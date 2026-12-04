@@ -202,7 +202,7 @@ extension `ISO.32000.Writer Tests` {
                 ISO.`32000`.Outline.Item(
                     title: "Site",
                     target: .uri(ISO.`32000`.Action.URI(uri: try IETF.RFC.`3986`.URI("https://example.com"))),
-                    color: ISO.`32000`.DeviceRGB(r: 1, g: 0, b: 0),
+                    color: IEC.`61966`.SRGB(r: 1, g: 0, b: 0),
                     flags: .bold
                 ),
                 ISO.`32000`.Outline.Item(

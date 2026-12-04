@@ -19,7 +19,7 @@ extension ISO.`32000`.Outline {
             yPosition: ISO.`32000`.UserSpace.Y
         )],
         openToLevel: Cardinal = 1,
-        color: ISO.`32000`.DeviceRGB? = nil,
+        color: IEC.`61966`.SRGB? = nil,
         flags: ItemOptions = []
     ) -> Root {
         guard !headings.isEmpty else { return Root() }
@@ -95,7 +95,7 @@ extension ISO.`32000`.Outline {
             yPosition: ISO.`32000`.UserSpace.Y
         )],
         openToLevel: some BinaryInteger = Int(1),
-        color: ISO.`32000`.DeviceRGB? = nil,
+        color: IEC.`61966`.SRGB? = nil,
         flags: ItemOptions = []
     ) -> Root {
         build(
