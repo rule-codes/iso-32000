@@ -1,0 +1,27 @@
+public import Byte
+import ISO_32000_Shared
+
+extension Byte.PDFDoc {
+
+    public protocol Serializable: Sendable {
+        associatedtype Error: Swift::Error
+        associatedtype Context: Sendable = Void
+
+        init<Bytes: Swift::Collection>(
+            pdfDoc bytes: Bytes,
+            in context: Context
+        ) throws(Error) where Bytes.Element == Byte
+
+        static func serialize<Buffer: RangeReplaceableCollection>(
+            pdfDoc serializable: Self,
+            into buffer: inout Buffer
+        ) where Buffer.Element == Byte
+    }
+}
+
+extension Byte.PDFDoc.Serializable where Context == Void {
+    @inlinable
+    public init<Bytes: Swift::Collection>(pdfDoc bytes: Bytes) throws(Error) where Bytes.Element == Byte {
+        try self.init(pdfDoc: bytes, in: ())
+    }
+}

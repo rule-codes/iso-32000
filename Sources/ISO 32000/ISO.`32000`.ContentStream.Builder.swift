@@ -1,0 +1,20 @@
+public import Binary
+import Byte
+import Geometry
+import ISO_32000_Annex_D
+import ISO_9899
+import Standard_Library_Extensions
+
+extension ISO.`32000`.ContentStream {
+
+    public struct Builder: Sendable {
+
+        public var data: [Byte] = []
+
+        public var fontsUsed: Set<ISO.`32000`.Font> = []
+
+        public var imagesUsed: Set<ISO.`32000`.Image> = []
+
+        public init() {}
+    }
+}

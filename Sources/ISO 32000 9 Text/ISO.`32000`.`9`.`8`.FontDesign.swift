@@ -1,0 +1,9 @@
+import Byte
+import ISO_32000_8_Graphics
+import ISO_32000_Annex_D
+public import ISO_32000_Shared
+
+extension ISO.`32000`.`9`.`8` {
+
+    public enum FontDesign {}
+}

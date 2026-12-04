@@ -1,0 +1,56 @@
+public import Geometry
+public import IEC_61966
+import ISO_32000_8_Graphics
+public import ISO_32000_Shared
+
+extension ISO.`32000` {
+
+    public enum Destination: Sendable, Equatable, Hashable {
+
+        case xyz(
+            page: Int,
+            left: ISO.`32000`.UserSpace.X?,
+            top: ISO.`32000`.UserSpace.Y?,
+            zoom: Double?
+        )
+
+        case fit(page: Int)
+
+        case fitH(page: Int, top: ISO.`32000`.UserSpace.Y?)
+
+        case fitV(page: Int, left: ISO.`32000`.UserSpace.X?)
+
+        case fitR(
+            page: Int,
+            left: ISO.`32000`.UserSpace.X,
+            bottom: ISO.`32000`.UserSpace.Y,
+            right: ISO.`32000`.UserSpace.X,
+            top: ISO.`32000`.UserSpace.Y
+        )
+
+        case fitB(page: Int)
+
+        case fitBH(page: Int, top: ISO.`32000`.UserSpace.Y?)
+
+        case fitBV(page: Int, left: ISO.`32000`.UserSpace.X?)
+
+        case named(String)
+    }
+}
+
+extension ISO.`32000`.Destination {
+
+    public var pageIndex: Int? {
+        switch self {
+        case .xyz(let page, _, _, _): return page
+        case .fit(let page): return page
+        case .fitH(let page, _): return page
+        case .fitV(let page, _): return page
+        case .fitR(let page, _, _, _, _): return page
+        case .fitB(let page): return page
+        case .fitBH(let page, _): return page
+        case .fitBV(let page, _): return page
+        case .named: return nil
+        }
+    }
+}

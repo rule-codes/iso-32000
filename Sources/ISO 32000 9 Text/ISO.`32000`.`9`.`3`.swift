@@ -1,0 +1,15 @@
+import ISO_32000_8_Graphics
+public import ISO_32000_Shared
+import Space
+
+extension ISO.`32000`.`9` {
+
+    public enum `3` {}
+}
+
+extension ISO.`32000`.`9`.`3` {
+
+    public typealias State = ISO.`32000`.Text.State
+
+    public typealias RenderingMode = ISO.`32000`.Text.Rendering.Mode
+}

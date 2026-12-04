@@ -1,0 +1,25 @@
+public import Geometry
+public import IEC_61966
+import ISO_32000_8_Graphics
+public import ISO_32000_Shared
+
+extension ISO.`32000`.Outline {
+
+    public struct Root: Sendable {
+
+        public var items: [Item]
+
+        public init(items: [Item] = []) {
+            self.items = items
+        }
+    }
+}
+
+extension ISO.`32000`.Outline.Root {
+
+    public var count: Int {
+        items.reduce(0) { $0 + $1.visibleDescendantCount }
+    }
+
+    public var isEmpty: Bool { items.isEmpty }
+}
