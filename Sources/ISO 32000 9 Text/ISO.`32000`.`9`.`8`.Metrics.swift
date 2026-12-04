@@ -160,7 +160,7 @@ extension ISO.`32000`.`9`.`8`.Metrics {
     /// The width of the bytes `showText(_:)` draws for `text`: WinAnsi, with the
     /// ``ISO_32000/unicodeFallbackMap`` substitute for a character WinAnsi has no byte for.
     public func width(of text: String) throws(ISO.`32000`.Unencodable) -> ISO.`32000`.FontDesign.Width {
-        width(of: try [Byte](winAnsi: text, withFallback: true))
+        width(of: try [Byte](winAnsi: text, fallback: .enabled))
     }
 
     public func width(

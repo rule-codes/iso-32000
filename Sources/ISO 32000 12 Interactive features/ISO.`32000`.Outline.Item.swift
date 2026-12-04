@@ -39,6 +39,24 @@ extension ISO.`32000`.Outline {
             title: String,
             destination: ISO.`32000`.Destination,
             children: [Item] = [],
+            color: ISO.`32000`.DeviceRGB? = nil,
+            flags: ItemOptions = []
+        ) {
+            self.init(
+                title: title,
+                target: .destination(destination),
+                children: children,
+                color: color,
+                flags: flags
+            )
+        }
+
+        @available(*, deprecated, message: "use init(title:target:children:isOpen:color:flags:) with target: .destination(_:) to set isOpen")
+        @_disfavoredOverload
+        public init(
+            title: String,
+            destination: ISO.`32000`.Destination,
+            children: [Item] = [],
             isOpen: Bool = true,
             color: ISO.`32000`.DeviceRGB? = nil,
             flags: ItemOptions = []

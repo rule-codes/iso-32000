@@ -54,7 +54,7 @@ extension `ISO.32000.Font Tests` {
             #expect(try ISO.`32000`.Font.helvetica.width(of: "\u{2713}", atSize: 1000).underlying == 389)
             #expect(try ISO.`32000`.Font.helvetica.metrics.bullet.width.underlying == 350)
 
-            let drawn = try [Byte](winAnsi: "a\u{2192}\u{2713}", withFallback: true)
+            let drawn = try [Byte](winAnsi: "a\u{2192}\u{2713}", fallback: .enabled)
             #expect(drawn == [0x61, 0x2D, 0x3E, 0x2A].map(Byte.init(bitPattern:)))
             #expect(
                 try ISO.`32000`.Font.helvetica.winAnsi.width(of: drawn, atSize: 1000).underlying

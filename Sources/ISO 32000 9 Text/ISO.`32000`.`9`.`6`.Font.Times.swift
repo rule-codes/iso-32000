@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.Times {
         baseFontName: .timesRoman,
         resourceName: .f5,
         metrics: .timesRoman,
-        isMonospaced: false,
+        pitch: .variable,
         weight: .regular,
         style: .normal,
         family: .times
@@ -28,7 +28,7 @@ extension ISO.`32000`.`9`.`6`.Font.Times {
         baseFontName: .timesBold,
         resourceName: .f6,
         metrics: .timesBold,
-        isMonospaced: false,
+        pitch: .variable,
         weight: .bold,
         style: .normal,
         family: .times
@@ -38,7 +38,7 @@ extension ISO.`32000`.`9`.`6`.Font.Times {
         baseFontName: .timesItalic,
         resourceName: .f7,
         metrics: .timesRoman,
-        isMonospaced: false,
+        pitch: .variable,
         weight: .regular,
         style: .italic,
         family: .times
@@ -48,7 +48,7 @@ extension ISO.`32000`.`9`.`6`.Font.Times {
         baseFontName: .timesBoldItalic,
         resourceName: .f8,
         metrics: .timesBold,
-        isMonospaced: false,
+        pitch: .variable,
         weight: .bold,
         style: .italic,
         family: .times

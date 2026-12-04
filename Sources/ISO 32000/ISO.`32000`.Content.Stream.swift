@@ -213,7 +213,7 @@ extension ISO.`32000`.Content.Stream.Builder {
 
     public mutating func showText(_ text: String) throws(ISO.`32000`.Unencodable) {
 
-        let bytes = try [Byte](winAnsi: text, withFallback: true)
+        let bytes = try [Byte](winAnsi: text, fallback: .enabled)
         emit(.showText(bytes))
     }
 

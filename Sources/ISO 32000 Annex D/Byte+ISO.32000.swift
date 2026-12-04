@@ -19,6 +19,24 @@ extension Array where Element == Byte {
     @inlinable
     public init(
         winAnsi string: some StringProtocol,
+        fallback: ISO.`32000`.Fallback,
+        controls: ISO.`32000`.Controls = .encoded
+    ) throws(ISO.`32000`.Unencodable) {
+        let encoded = Self.encoded(
+            string,
+            encoding: ISO.`32000`.WinAnsiEncoding.self,
+            withFallback: fallback == .enabled,
+            preservingControlChars: controls == .preserved
+        )
+        guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
+        self = encoded.bytes
+    }
+
+    @available(*, deprecated, message: "takes fallback: .enabled or .disabled, and controls: .preserved or .encoded")
+    @_disfavoredOverload
+    @inlinable
+    public init(
+        winAnsi string: some StringProtocol,
         withFallback: Bool,
         preservingControlChars: Bool = false
     ) throws(ISO.`32000`.Unencodable) {
@@ -40,6 +58,14 @@ extension String {
         self.init(bytes, encoding: ISO.`32000`.WinAnsiEncoding.self)
     }
 
+    @inlinable
+    public init<Bytes: Swift::Collection>(winAnsi bytes: Bytes, replacement: ISO.`32000`.Replacement)
+    where Bytes.Element == Byte {
+        self.init(bytes, encoding: ISO.`32000`.WinAnsiEncoding.self, replacement: replacement)
+    }
+
+    @available(*, deprecated, message: "rewrite: String(winAnsi: $0, replacement: $1 ? .enabled : .disabled)")
+    @_disfavoredOverload
     @inlinable
     public init<Bytes: Swift::Collection>(winAnsi bytes: Bytes, withReplacement: Bool)
     where Bytes.Element == Byte {
@@ -72,6 +98,14 @@ extension String {
     }
 
     @inlinable
+    public init<Bytes: Swift::Collection>(pdfDoc bytes: Bytes, replacement: ISO.`32000`.Replacement)
+    where Bytes.Element == Byte {
+        self.init(bytes, encoding: ISO.`32000`.PDFDocEncoding.self, replacement: replacement)
+    }
+
+    @available(*, deprecated, message: "rewrite: String(pdfDoc: $0, replacement: $1 ? .enabled : .disabled)")
+    @_disfavoredOverload
+    @inlinable
     public init<Bytes: Swift::Collection>(pdfDoc bytes: Bytes, withReplacement: Bool)
     where Bytes.Element == Byte {
         self.init(bytes, encoding: ISO.`32000`.PDFDocEncoding.self, withReplacement: withReplacement)
@@ -102,6 +136,18 @@ extension String {
         self.init(bytes, encoding: ISO.`32000`.StandardEncoding.self)
     }
 
+    @inlinable
+    public init<Bytes: Swift::Collection>(standard bytes: Bytes, replacement: ISO.`32000`.Replacement)
+    where Bytes.Element == Byte {
+        self.init(
+            bytes,
+            encoding: ISO.`32000`.StandardEncoding.self,
+            replacement: replacement
+        )
+    }
+
+    @available(*, deprecated, message: "rewrite: String(standard: $0, replacement: $1 ? .enabled : .disabled)")
+    @_disfavoredOverload
     @inlinable
     public init<Bytes: Swift::Collection>(standard bytes: Bytes, withReplacement: Bool)
     where Bytes.Element == Byte {
@@ -138,6 +184,18 @@ extension String {
     }
 
     @inlinable
+    public init<Bytes: Swift::Collection>(macRoman bytes: Bytes, replacement: ISO.`32000`.Replacement)
+    where Bytes.Element == Byte {
+        self.init(
+            bytes,
+            encoding: ISO.`32000`.MacRomanEncoding.self,
+            replacement: replacement
+        )
+    }
+
+    @available(*, deprecated, message: "rewrite: String(macRoman: $0, replacement: $1 ? .enabled : .disabled)")
+    @_disfavoredOverload
+    @inlinable
     public init<Bytes: Swift::Collection>(macRoman bytes: Bytes, withReplacement: Bool)
     where Bytes.Element == Byte {
         self.init(
@@ -173,6 +231,14 @@ extension String {
     }
 
     @inlinable
+    public init<Bytes: Swift::Collection>(symbol bytes: Bytes, replacement: ISO.`32000`.Replacement)
+    where Bytes.Element == Byte {
+        self.init(bytes, encoding: ISO.`32000`.SymbolEncoding.self, replacement: replacement)
+    }
+
+    @available(*, deprecated, message: "rewrite: String(symbol: $0, replacement: $1 ? .enabled : .disabled)")
+    @_disfavoredOverload
+    @inlinable
     public init<Bytes: Swift::Collection>(symbol bytes: Bytes, withReplacement: Bool)
     where Bytes.Element == Byte {
         self.init(bytes, encoding: ISO.`32000`.SymbolEncoding.self, withReplacement: withReplacement)
@@ -203,6 +269,18 @@ extension String {
         self.init(bytes, encoding: ISO.`32000`.ZapfDingbatsEncoding.self)
     }
 
+    @inlinable
+    public init<Bytes: Swift::Collection>(zapfDingbats bytes: Bytes, replacement: ISO.`32000`.Replacement)
+    where Bytes.Element == Byte {
+        self.init(
+            bytes,
+            encoding: ISO.`32000`.ZapfDingbatsEncoding.self,
+            replacement: replacement
+        )
+    }
+
+    @available(*, deprecated, message: "rewrite: String(zapfDingbats: $0, replacement: $1 ? .enabled : .disabled)")
+    @_disfavoredOverload
     @inlinable
     public init<Bytes: Swift::Collection>(zapfDingbats bytes: Bytes, withReplacement: Bool)
     where Bytes.Element == Byte {

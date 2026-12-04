@@ -57,7 +57,7 @@ extension ISO.`32000`.COS.StringValue {
 
     public func asLiteralWinAnsi() throws(ISO.`32000`.Unencodable) -> [Byte] {
 
-        let encodedBytes = try [Byte](winAnsi: value, withFallback: true)
+        let encodedBytes = try [Byte](winAnsi: value, fallback: .enabled)
 
         return ISO.`32000`.`7`.`3`.Table.`3`.literalString(from: encodedBytes)
     }
@@ -130,7 +130,7 @@ extension ISO.`32000`.COS.StringValue {
     public init<C: Swift::Collection>(pdfStringBytes bytes: C) where C.Element == Byte {
         switch ISO.`32000`.PDFDocEncoding.detectEncoding(bytes) {
         case .pdfDocEncoding:
-            self.init(String(pdfDoc: [Byte](bytes), withReplacement: true))
+            self.init(String(pdfDoc: [Byte](bytes), replacement: .enabled))
 
         case .utf16BE:
 

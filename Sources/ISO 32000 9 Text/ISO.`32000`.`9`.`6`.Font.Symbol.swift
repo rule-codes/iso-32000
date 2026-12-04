@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.Symbol {
         baseFontName: .symbol,
         resourceName: .f13,
         metrics: .symbol,
-        isMonospaced: false,
+        pitch: .variable,
         weight: .regular,
         style: .normal,
         family: .symbol

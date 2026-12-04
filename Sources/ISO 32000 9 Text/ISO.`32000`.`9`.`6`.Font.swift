@@ -16,6 +16,32 @@ extension ISO.`32000`.`9`.`6` {
             baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
             resourceName: ISO.`32000`.`7`.`3`.COS.Name,
             metrics: ISO.`32000`.`9`.`8`.Metrics,
+            pitch: Pitch,
+            weight: Weight,
+            style: Style,
+            family: Family,
+            embeddedSource: Embedded? = nil
+        ) {
+            self._storage = Ownership.Immutable(
+                Storage(
+                    baseFontName: baseFontName,
+                    resourceName: resourceName,
+                    metrics: metrics,
+                    isMonospaced: pitch == .fixed,
+                    weight: weight,
+                    style: style,
+                    family: family,
+                    embeddedSource: embeddedSource
+                )
+            )
+        }
+
+        @available(*, deprecated, message: "takes pitch: .fixed or .variable")
+        @_disfavoredOverload
+        public init(
+            baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
+            resourceName: ISO.`32000`.`7`.`3`.COS.Name,
+            metrics: ISO.`32000`.`9`.`8`.Metrics,
             isMonospaced: Bool,
             weight: Weight,
             style: Style,
@@ -53,7 +79,7 @@ extension ISO.`32000`.`9`.`6`.Font {
             baseFontName: try ISO.`32000`.`7`.`3`.COS.Name(sanitizedName),
             resourceName: resourceName,
             metrics: embedded.metrics,
-            isMonospaced: embedded.isMonospaced,
+            pitch: embedded.isMonospaced ? .fixed : .variable,
             weight: weight,
             style: style,
             family: .custom,

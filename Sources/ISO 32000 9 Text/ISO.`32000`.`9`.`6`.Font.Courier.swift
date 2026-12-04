@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.Courier {
         baseFontName: .courier,
         resourceName: .f9,
         metrics: .courier,
-        isMonospaced: true,
+        pitch: .fixed,
         weight: .regular,
         style: .normal,
         family: .courier
@@ -28,7 +28,7 @@ extension ISO.`32000`.`9`.`6`.Font.Courier {
         baseFontName: .courierBold,
         resourceName: .f10,
         metrics: .courier,
-        isMonospaced: true,
+        pitch: .fixed,
         weight: .bold,
         style: .normal,
         family: .courier
@@ -38,7 +38,7 @@ extension ISO.`32000`.`9`.`6`.Font.Courier {
         baseFontName: .courierOblique,
         resourceName: .f11,
         metrics: .courier,
-        isMonospaced: true,
+        pitch: .fixed,
         weight: .regular,
         style: .oblique,
         family: .courier
@@ -48,7 +48,7 @@ extension ISO.`32000`.`9`.`6`.Font.Courier {
         baseFontName: .courierBoldOblique,
         resourceName: .f12,
         metrics: .courier,
-        isMonospaced: true,
+        pitch: .fixed,
         weight: .bold,
         style: .oblique,
         family: .courier

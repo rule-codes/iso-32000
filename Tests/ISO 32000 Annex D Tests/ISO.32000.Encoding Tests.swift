@@ -88,26 +88,26 @@ struct `ISO.32000.Encoding Tests` {
         @Test
         func `String init with replacement from bytes`() {
             let bytes: [Byte] = [0x48, 0x65, 0x6C, 0x6C, 0x6F].map(Byte.init(bitPattern:))
-            let decoded = String(winAnsi: bytes, withReplacement: true)
+            let decoded = String(winAnsi: bytes, replacement: .enabled)
             #expect(decoded == "Hello")
         }
 
         @Test
         func `Replacement decodes an undefined byte to U+FFFD, no replacement drops it`() {
             let bytes: [Byte] = [0x41, 0x81, 0x42].map(Byte.init(bitPattern:))
-            #expect(String(winAnsi: bytes, withReplacement: true) == "A\u{FFFD}B")
-            #expect(String(winAnsi: bytes, withReplacement: false) == "AB")
+            #expect(String(winAnsi: bytes, replacement: .enabled) == "A\u{FFFD}B")
+            #expect(String(winAnsi: bytes, replacement: .disabled) == "AB")
         }
 
         @Test
         func `Fallback substitutes a look-alike, and a character neither holds throws`() throws {
             let ascii: (String) -> [Byte] = { $0.utf8.map(Byte.init(bitPattern:)) }
-            #expect(try [Byte](winAnsi: "a\u{2192}b", withFallback: true) == ascii("a->b"))
+            #expect(try [Byte](winAnsi: "a\u{2192}b", fallback: .enabled) == ascii("a->b"))
             #expect(throws: ISO.`32000`.Unencodable(["\u{2192}"])) {
-                try [Byte](winAnsi: "a\u{2192}b", withFallback: false)
+                try [Byte](winAnsi: "a\u{2192}b", fallback: .disabled)
             }
             #expect(throws: ISO.`32000`.Unencodable(["\u{4E00}", "\u{0416}"])) {
-                try [Byte](winAnsi: "\u{4E00}a\u{0416}\u{4E00}", withFallback: true)
+                try [Byte](winAnsi: "\u{4E00}a\u{0416}\u{4E00}", fallback: .enabled)
             }
         }
 
@@ -116,7 +116,7 @@ struct `ISO.32000.Encoding Tests` {
             let text = "x \u{2192} \u{2713}"
             #expect(
                 try ISO.`32000`.WinAnsiEncoding.encodeWithFallback(text.unicodeScalars)
-                    == [Byte](winAnsi: text, withFallback: true)
+                    == [Byte](winAnsi: text, fallback: .enabled)
             )
         }
     }

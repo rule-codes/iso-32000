@@ -160,7 +160,7 @@ extension `ISO.32000.Writer Tests` {
         func `a closed outline item counts its would-be-visible descendants negatively`() throws {
             let closed = ISO.`32000`.Outline.Item(
                 title: "Closed",
-                destination: .fit(page: 0),
+                target: .destination(.fit(page: 0)),
                 children: [
                     ISO.`32000`.Outline.Item(
                         title: "A",
