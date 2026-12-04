@@ -443,9 +443,9 @@ extension `ISO.32000.MacExpertEncoding Tests` {
 
         @Test
         func `Every defined byte round-trips through encode`() {
-            for byte in 0...255 {
+            (0...255).forEach { byte in
                 let b = Byte(bitPattern: UInt8(byte))
-                guard let scalar = ISO.`32000`.MacExpertEncoding.decode(b) else { continue }
+                guard let scalar = ISO.`32000`.MacExpertEncoding.decode(b) else { return }
                 #expect(ISO.`32000`.MacExpertEncoding.encode(scalar) == b)
             }
         }
