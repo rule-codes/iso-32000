@@ -36,7 +36,6 @@ let package = Package(
             name: "Flate",
             description: "ISO 32000 Flate: FlateDecode stream compression and PNG images, from ietf-rfc-1950 and w3c-png."
         ),
-        .default(enabledTraits: ["Flate"]),
     ],
     dependencies: [
 

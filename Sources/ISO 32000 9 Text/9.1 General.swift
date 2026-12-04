@@ -1,6 +1,6 @@
 public import Byte
-import ISO_32000_Annex_D
 public import ISO_32000_3_Terms_and_definitions
+import ISO_32000_Annex_D
 
 extension ISO.`32000` {
 

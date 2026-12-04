@@ -305,8 +305,8 @@ extension `ISO.32000.Writer Tests` {
 
             let metrics = embedded.metrics
             for (code, scalar) in [(0x80, 0x20AC), (0x93, 0x201C), (0x96, 0x2013)] as [(Int, UInt32)] {
-                let expected = metrics.width(forCodePoint: scalar) * 1000 / metrics.unitsPerEm
-                #expect(metrics.width(forCodePoint: scalar) != metrics.missingWidth)
+                let expected = metrics.width(of: scalar).underlying * 1000 / metrics.unitsPerEm
+                #expect(metrics.width(of: scalar).underlying != metrics.missingWidth)
                 #expect(widths[code - 32] == expected, "code \(code)")
             }
         }

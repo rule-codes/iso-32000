@@ -57,7 +57,7 @@ extension ISO.`32000`.`12`.`5`.Annotation.Widget {
         @available(*, deprecated, message: "takes normalIcon: Ordinal, rolloverIcon: Ordinal, alternateIcon: Ordinal")
         @_disfavoredOverload
         public init(
-            rotation: Int = 0,
+            rotation: some BinaryInteger = Int.zero,
             borderColor: ISO.`32000`.`12`.`5`.Annotation.Color? = nil,
             backgroundColor: ISO.`32000`.`12`.`5`.Annotation.Color? = nil,
             normalCaption: String? = nil,
@@ -69,7 +69,7 @@ extension ISO.`32000`.`12`.`5`.Annotation.Widget {
             iconFit: ISO.`32000`.Form.Field.Button.Fit? = nil,
             textPosition: ISO.`32000`.Form.Field.Button.TextPosition = .captionOnly
         ) {
-            self.rotation = rotation
+            self.rotation = Int(clamping: rotation)
             self.borderColor = borderColor
             self.backgroundColor = backgroundColor
             self.normalCaption = normalCaption

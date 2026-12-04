@@ -2,8 +2,8 @@ public import ASCII
 import Binary
 public import Formatter
 import IEEE_754
-import ISO_32000_Annex_D
 public import ISO_32000_3_Terms_and_definitions
+import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
 extension Formatter.`Protocol` where Self == ISO.`32000`.`7`.`3`.`3`.RealFormatStyle {

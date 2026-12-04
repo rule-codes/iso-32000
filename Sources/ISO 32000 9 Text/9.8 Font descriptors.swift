@@ -1,8 +1,8 @@
 public import Byte
 public import Cardinal
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_8_Graphics
 import ISO_32000_Annex_D
-public import ISO_32000_3_Terms_and_definitions
 
 extension Tagged: @retroactive AdditiveArithmetic
 where Tag == ISO.`32000`.`9`.`8`.FontDesign, Underlying: AdditiveArithmetic {

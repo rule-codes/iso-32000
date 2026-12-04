@@ -1034,7 +1034,7 @@ extension ISO.`32000`.Writer {
         (firstChar...lastChar).forEach { charCode in
             let codePoint =
                 ISO.`32000`.WinAnsiEncoding.decode(Byte(UInt8(charCode)))?.value ?? UInt32(charCode)
-            let width = embedded.metrics.width(forCodePoint: codePoint)
+            let width = embedded.metrics.width(of: codePoint).underlying
 
             let scaledWidth = (width * 1000) / unitsPerEm
             widthsArray.append(.integer(Int64(scaledWidth)))

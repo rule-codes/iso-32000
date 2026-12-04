@@ -1,9 +1,9 @@
 public import Byte
 public import Cardinal
 public import ISO_14496_22
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_8_Graphics
 public import ISO_32000_Annex_D
-public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000`.`9`.`8` {
 
@@ -125,8 +125,15 @@ extension ISO.`32000`.`9`.`8`.Metrics {
 
 extension ISO.`32000`.`9`.`8`.Metrics {
 
+    /// The width of the glyph for the Unicode code point `codePoint`, or ``missingWidth`` when the
+    /// font has none.
+    public func width(of codePoint: UInt32) -> ISO.`32000`.FontDesign.Width {
+        widths[codePoint] ?? defaultWidth
+    }
+
+    @available(*, deprecated, message: "use width(of:), which returns ISO.`32000`.FontDesign.Width; its underlying value is this Int")
     public func width(forCodePoint codePoint: UInt32) -> Int {
-        (widths[codePoint] ?? defaultWidth).underlying
+        width(of: codePoint).underlying
     }
 
     public var missingWidth: Int { defaultWidth.underlying }

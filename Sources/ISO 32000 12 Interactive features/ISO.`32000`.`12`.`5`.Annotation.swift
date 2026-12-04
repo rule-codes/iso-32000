@@ -1,7 +1,7 @@
 public import Geometry
+public import ISO_32000_3_Terms_and_definitions
 public import ISO_32000_7_Syntax
 public import ISO_32000_8_Graphics
-public import ISO_32000_3_Terms_and_definitions
 public import Ordinal
 public import RFC_3986
 public import RFC_5646

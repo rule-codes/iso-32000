@@ -1,6 +1,6 @@
 public import Geometry
-import ISO_32000_8_Graphics
 public import ISO_32000_3_Terms_and_definitions
+import ISO_32000_8_Graphics
 public import Ordinal
 
 extension ISO.`32000`.Measurement {
