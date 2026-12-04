@@ -99,7 +99,12 @@ extension ISO.`32000`.Signature {
             self.attestation = attestation
         }
 
-        @available(*, deprecated, message: "takes javaScriptActions: Cardinal, launchActions: Cardinal, uriActions: Cardinal, movieActions: Cardinal, soundActions: Cardinal, hideAnnotationActions: Cardinal, goToRemoteActions: Cardinal, alternateImages: Cardinal, externalStreams: Cardinal, trueTypeFonts: Cardinal, externalRefXobjects: Cardinal, externalOPIdicts: Cardinal, nonEmbeddedFonts: Cardinal, devDepGS_OP: Cardinal, devDepGS_HT: Cardinal, devDepGS_TR: Cardinal, devDepGS_UCR: Cardinal, devDepGS_BG: Cardinal, devDepGS_FL: Cardinal, annotations: Cardinal")
+        @available(
+            *,
+            deprecated,
+            message:
+                "takes javaScriptActions: Cardinal, launchActions: Cardinal, uriActions: Cardinal, movieActions: Cardinal, soundActions: Cardinal, hideAnnotationActions: Cardinal, goToRemoteActions: Cardinal, alternateImages: Cardinal, externalStreams: Cardinal, trueTypeFonts: Cardinal, externalRefXobjects: Cardinal, externalOPIdicts: Cardinal, nonEmbeddedFonts: Cardinal, devDepGS_OP: Cardinal, devDepGS_HT: Cardinal, devDepGS_TR: Cardinal, devDepGS_UCR: Cardinal, devDepGS_BG: Cardinal, devDepGS_FL: Cardinal, annotations: Cardinal"
+        )
         @_disfavoredOverload
         public init(
             javaScriptActions: (some BinaryInteger)? = Int?.none,

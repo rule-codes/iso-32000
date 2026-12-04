@@ -4,6 +4,7 @@ import Testing
 
 @testable import ISO_32000
 @testable import ISO_32000_9_Text
+
 #if Flate
     @testable import ISO_32000_Flate
 #endif
@@ -144,41 +145,41 @@ struct `ISO.32000.Writer Tests` {
     }
 
     #if Flate
-    @Test
-    func `Writes compressed content with FlateDecode`() throws {
-        let content = try ISO.`32000`.Content.Stream { builder in
-            builder.beginText()
-            builder.setFont(ISO.`32000`.Font.helvetica, size: 12)
-            try (0..<20).forEach { i in
-                builder.moveText(
-                    dx: .init(72),
-                    dy: .init(Double(700 - i * 20))
-                )
-                try builder.showText(
-                    "Line \(i): This is test content for compression testing purposes."
-                )
+        @Test
+        func `Writes compressed content with FlateDecode`() throws {
+            let content = try ISO.`32000`.Content.Stream { builder in
+                builder.beginText()
+                builder.setFont(ISO.`32000`.Font.helvetica, size: 12)
+                try (0..<20).forEach { i in
+                    builder.moveText(
+                        dx: .init(72),
+                        dy: .init(Double(700 - i * 20))
+                    )
+                    try builder.showText(
+                        "Line \(i): This is test content for compression testing purposes."
+                    )
+                }
+                builder.endText()
             }
-            builder.endText()
+
+            let document = ISO.`32000`.Document(
+                pages: [
+                    ISO.`32000`.Page(
+                        mediaBox: .letter,
+                        content: content,
+                        resources: ISO.`32000`.Resources(fonts: [
+                            ISO.`32000`.Font.helvetica.resourceName: ISO.`32000`.Font.helvetica
+                        ])
+                    )
+                ]
+            )
+
+            var writer = ISO.`32000`.Writer.flate()
+            let pdf = try writer.write(document)
+            let str = String(decoding: pdf, as: UTF8.self)
+
+            #expect(str.contains("/Filter /FlateDecode"))
         }
-
-        let document = ISO.`32000`.Document(
-            pages: [
-                ISO.`32000`.Page(
-                    mediaBox: .letter,
-                    content: content,
-                    resources: ISO.`32000`.Resources(fonts: [
-                        ISO.`32000`.Font.helvetica.resourceName: ISO.`32000`.Font.helvetica
-                    ])
-                )
-            ]
-        )
-
-        var writer = ISO.`32000`.Writer.flate()
-        let pdf = try writer.write(document)
-        let str = String(decoding: pdf, as: UTF8.self)
-
-        #expect(str.contains("/Filter /FlateDecode"))
-    }
     #endif
 
     @Test
