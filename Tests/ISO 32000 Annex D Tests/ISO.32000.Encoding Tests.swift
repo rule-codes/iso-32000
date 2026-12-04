@@ -62,7 +62,7 @@ struct `ISO.32000.Encoding Tests` {
 
         @Test
         func `Roundtrip encode-decode for WinAnsi ASCII`() {
-            for raw: UInt8 in 0x20...0x7E {
+            (UInt8(0x20)...0x7E).forEach { raw in
                 let byte = Byte(raw)
                 if let scalar = ISO.`32000`.WinAnsiEncoding.decode(byte) {
                     let encoded = ISO.`32000`.WinAnsiEncoding.encode(scalar)

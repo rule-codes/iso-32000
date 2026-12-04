@@ -146,7 +146,7 @@ struct `ISO.32000.Writer Tests` {
         let content = try ISO.`32000`.Content.Stream { builder in
             builder.beginText()
             builder.setFont(ISO.`32000`.Font.helvetica, size: 12)
-            for i in 0..<20 {
+            try (0..<20).forEach { i in
                 builder.moveText(
                     dx: .init(72),
                     dy: .init(Double(700 - i * 20))

@@ -7,7 +7,7 @@ extension ISO.`32000`.Signature {
 
     public struct Dictionary: Sendable, Hashable {
 
-        public var type: DictionaryType
+        public var type: Kind
 
         public var filter: String
 
@@ -44,7 +44,7 @@ extension ISO.`32000`.Signature {
         public var propAuthType: AuthType?
 
         public init(
-            type: DictionaryType = .sig,
+            type: Kind = .sig,
             filter: String,
             subFilter: SubFilter? = nil,
             contents: [Byte],
@@ -86,7 +86,7 @@ extension ISO.`32000`.Signature {
         @available(*, deprecated, message: "takes handlerVersion: Cardinal, formatVersion: Cardinal, propBuild: Ordinal, propAuthTime: Cardinal")
         @_disfavoredOverload
         public init(
-            type: DictionaryType = .sig,
+            type: Kind = .sig,
             filter: String,
             subFilter: SubFilter? = nil,
             contents: [Byte],

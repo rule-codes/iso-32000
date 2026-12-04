@@ -9,9 +9,9 @@ extension ISO.`32000`.Form {
 
         public var fields: [String]?
 
-        public var flags: SubmitOptions
+        public var flags: Options
 
-        public init(url: IETF.RFC.`3986`.URI, fields: [String]? = nil, flags: SubmitOptions = []) {
+        public init(url: IETF.RFC.`3986`.URI, fields: [String]? = nil, flags: Options = []) {
             self.url = url
             self.fields = fields
             self.flags = flags
