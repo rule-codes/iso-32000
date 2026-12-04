@@ -1,4 +1,4 @@
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 public import Ordinal
 import RFC_3986
 

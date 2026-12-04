@@ -3,7 +3,7 @@ public import Cardinal
 public import ISO_14496_22
 import ISO_32000_8_Graphics
 public import ISO_32000_Annex_D
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000`.`9`.`8` {
 

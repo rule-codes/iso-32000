@@ -1,3 +1,4 @@
+#if Flate
 public import Byte
 import Cardinal
 public import ISO_32000
@@ -98,3 +99,4 @@ extension ISO.`32000`.Image {
         }
     }
 }
+#endif

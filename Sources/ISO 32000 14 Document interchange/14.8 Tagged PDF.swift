@@ -1,7 +1,7 @@
 import Binary
 import Byte
 import ISO_32000_7_Syntax
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 import Standard_Library_Extensions
 
 extension ISO.`32000` {

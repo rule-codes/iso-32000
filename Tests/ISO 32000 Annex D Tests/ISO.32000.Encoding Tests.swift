@@ -1,6 +1,6 @@
 import Byte
 import Foundation
-import ISO_32000_Shared
+import ISO_32000_3_Terms_and_definitions
 import Testing
 
 @testable import ISO_32000_Annex_D

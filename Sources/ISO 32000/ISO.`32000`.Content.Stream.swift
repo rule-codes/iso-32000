@@ -308,7 +308,7 @@ extension ISO.`32000`.Content.Stream.Builder {
         emit(.restoreState)
     }
 
-    public mutating func transform(_ t: ISO.`32000`.Transform<ISO_32000_Shared.UserSpace>) {
+    public mutating func transform(_ t: ISO.`32000`.Transform<ISO_32000_3_Terms_and_definitions.UserSpace>) {
         precondition(
             t[2, 0] == 0 && t[2, 1] == 0 && t[2, 2] == 1,
             "PDF requires an affine homogeneous matrix"
@@ -406,7 +406,7 @@ extension ISO.`32000`.Content.Stream.Builder {
         emit(.moveTextPosition(tx: displacement.dx, ty: displacement.dy))
     }
 
-    public mutating func setTextMatrix(_ t: ISO.`32000`.Transform<ISO_32000_Shared.UserSpace>) {
+    public mutating func setTextMatrix(_ t: ISO.`32000`.Transform<ISO_32000_3_Terms_and_definitions.UserSpace>) {
         precondition(
             t[2, 0] == 0 && t[2, 1] == 0 && t[2, 2] == 1,
             "PDF requires an affine homogeneous matrix"

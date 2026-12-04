@@ -1,7 +1,7 @@
 import Geometry
 import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 public import RFC_3986
 import RFC_5646
 

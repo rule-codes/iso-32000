@@ -3,7 +3,7 @@ public import ISO_14496_22
 public import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
 public import ISO_32000_Annex_D
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 public import Ownership
 
 extension ISO.`32000`.`9`.`6` {

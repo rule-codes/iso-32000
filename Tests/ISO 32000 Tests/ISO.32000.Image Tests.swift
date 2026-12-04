@@ -1,3 +1,4 @@
+#if Flate
 import Byte
 import ISO_32000_Flate
 import RFC_1950
@@ -68,3 +69,4 @@ struct `ISO.32000.Image Tests` {
         #expect(image.softMask == nil)
     }
 }
+#endif

@@ -14,7 +14,6 @@ let package = Package(
     products: [
         .library(name: "ISO 32000", targets: ["ISO 32000"]),
         .library(name: "ISO 32000 Flate", targets: ["ISO 32000 Flate"]),
-        .library(name: "ISO 32000 Shared", targets: ["ISO 32000 Shared"]),
         .library(
             name: "ISO 32000 3 Terms and definitions",
             targets: ["ISO 32000 3 Terms and definitions"]
@@ -31,6 +30,13 @@ let package = Package(
             targets: ["ISO 32000 14 Document interchange"]
         ),
         .library(name: "ISO 32000 Annex D", targets: ["ISO 32000 Annex D"]),
+    ],
+    traits: [
+        .trait(
+            name: "Flate",
+            description: "ISO 32000 Flate: FlateDecode stream compression and PNG images, from ietf-rfc-1950 and w3c-png."
+        ),
+        .default(enabledTraits: ["Flate"]),
     ],
     dependencies: [
 
@@ -103,19 +109,12 @@ let package = Package(
     targets: [
 
         .target(
-            name: "ISO 32000 Shared",
+            name: "ISO 32000 3 Terms and definitions",
             dependencies: [
                 .product(name: "ISO", package: "iso"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Quantizer", package: "quantizer"),
                 .product(name: "Linear", package: "linear"),
-            ]
-        ),
-
-        .target(
-            name: "ISO 32000 3 Terms and definitions",
-            dependencies: [
-                .target(name: "ISO 32000 Shared"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
@@ -123,7 +122,6 @@ let package = Package(
             name: "ISO 32000 7 Syntax",
             dependencies: [
                 .product(name: "Ordinal", package: "ordinal"),
-                .target(name: "ISO 32000 Shared"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 Annex D"),
                 .product(name: "ASCII", package: "ascii"),
@@ -137,7 +135,7 @@ let package = Package(
             name: "ISO 32000 8 Graphics",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .product(
                     name: "Binary",
@@ -157,7 +155,7 @@ let package = Package(
             name: "ISO 32000 9 Text",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .target(name: "ISO 32000 8 Graphics"),
                 .target(name: "ISO 32000 Annex D"),
@@ -170,7 +168,7 @@ let package = Package(
             name: "ISO 32000 12 Interactive features",
             dependencies: [
                 .product(name: "Ordinal", package: "ordinal"),
-                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .target(name: "ISO 32000 8 Graphics"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
@@ -181,7 +179,6 @@ let package = Package(
             name: "ISO 32000 14 Document interchange",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .target(name: "ISO 32000 Shared"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .product(
                     name: "Standard Library Extensions",
@@ -193,7 +190,7 @@ let package = Package(
         .target(
             name: "ISO 32000 Annex D",
             dependencies: [
-                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
                 .product(name: "Byte", package: "byte"),
             ]
         ),
@@ -202,7 +199,6 @@ let package = Package(
             name: "ISO 32000",
             dependencies: [
                 .product(name: "Ordinal", package: "ordinal"),
-                .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .target(name: "ISO 32000 8 Graphics"),
                 .target(name: "ISO 32000 9 Text"),
@@ -236,7 +232,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "ISO 32000"),
-                .target(name: "ISO 32000 Shared"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
                 .product(name: "RFC 1950", package: "ietf-rfc-1950"),
                 .product(name: "W3C PNG", package: "w3c-png"),
             ]

@@ -1,6 +1,6 @@
 import Byte
 public import ISO_32000_7_Syntax
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 public import Ordinal
 
 extension ISO.`32000`.Signature {

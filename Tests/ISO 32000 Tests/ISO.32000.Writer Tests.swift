@@ -4,7 +4,9 @@ import Testing
 
 @testable import ISO_32000
 @testable import ISO_32000_9_Text
-@testable import ISO_32000_Flate
+#if Flate
+    @testable import ISO_32000_Flate
+#endif
 
 @Suite
 struct `ISO.32000.Writer Tests` {
@@ -141,6 +143,7 @@ struct `ISO.32000.Writer Tests` {
         #expect(str.contains("/Info"))
     }
 
+    #if Flate
     @Test
     func `Writes compressed content with FlateDecode`() throws {
         let content = try ISO.`32000`.Content.Stream { builder in
@@ -176,6 +179,7 @@ struct `ISO.32000.Writer Tests` {
 
         #expect(str.contains("/Filter /FlateDecode"))
     }
+    #endif
 
     @Test
     func `Writes multi-page document`() throws {

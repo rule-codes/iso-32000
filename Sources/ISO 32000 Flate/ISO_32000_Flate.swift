@@ -1,3 +1,4 @@
+#if Flate
 public import ISO_32000
 public import RFC_1950
 
@@ -20,3 +21,4 @@ extension ISO.`32000`.Writer {
         ISO.`32000`.Writer(compression: .flate(level: level))
     }
 }
+#endif
