@@ -1,4 +1,4 @@
-public import Byte
+import Byte
 public import ISO_32000_7_Syntax
 public import ISO_32000_Shared
 

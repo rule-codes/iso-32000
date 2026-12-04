@@ -1,5 +1,5 @@
-public import ASCII
-public import Binary
+import ASCII
+import Binary
 public import Formatter
 import IEEE_754
 import ISO_32000_Annex_D

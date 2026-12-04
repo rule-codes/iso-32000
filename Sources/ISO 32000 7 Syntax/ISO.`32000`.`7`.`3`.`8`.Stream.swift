@@ -1,6 +1,6 @@
 public import ASCII
 public import Binary
-public import Formatter
+import Formatter
 import IEEE_754
 import ISO_32000_Annex_D
 public import ISO_32000_Shared

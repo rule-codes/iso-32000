@@ -1,6 +1,6 @@
 public import Geometry
 public import ISO_32000_Shared
-public import Interval
+import Interval
 public import Numeric
 import Quantizer
 
