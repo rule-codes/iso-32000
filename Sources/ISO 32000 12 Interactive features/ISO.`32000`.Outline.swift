@@ -1,3 +1,4 @@
+public import Cardinal
 public import Geometry
 public import IEC_61966
 import ISO_32000_8_Graphics
@@ -17,7 +18,7 @@ extension ISO.`32000`.Outline {
             pageIndex: Int,
             yPosition: ISO.`32000`.UserSpace.Y
         )],
-        openToLevel: Int = 1,
+        openToLevel: Cardinal = 1,
         color: ISO.`32000`.DeviceRGB? = nil,
         flags: ItemOptions = []
     ) -> Root {
@@ -38,7 +39,7 @@ extension ISO.`32000`.Outline {
                 title: heading.title,
                 target: .destination(destination),
                 children: [],
-                isOpen: heading.level <= openToLevel,
+                isOpen: heading.level <= Int(clamping: openToLevel),
                 color: color,
                 flags: flags
             )
@@ -82,5 +83,26 @@ extension ISO.`32000`.Outline {
         }
 
         return Root(items: rootItems)
+    }
+
+    @available(*, deprecated, message: "takes openToLevel: Cardinal")
+    @_disfavoredOverload
+    public static func build(
+        from headings: [(
+            level: Int,
+            title: String,
+            pageIndex: Int,
+            yPosition: ISO.`32000`.UserSpace.Y
+        )],
+        openToLevel: some BinaryInteger = Int(1),
+        color: ISO.`32000`.DeviceRGB? = nil,
+        flags: ItemOptions = []
+    ) -> Root {
+        build(
+            from: headings,
+            openToLevel: Cardinal(UInt(clamping: openToLevel)),
+            color: color,
+            flags: flags
+        )
     }
 }

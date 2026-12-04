@@ -1,4 +1,5 @@
 public import ISO_32000_Shared
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Action {
@@ -7,8 +8,14 @@ extension ISO.`32000`.Action {
 
         public var dpart: Int
 
-        public init(dpart: Int) {
-            self.dpart = dpart
+        public init(dpart: Ordinal) {
+            self.dpart = Int(bitPattern: dpart)
+        }
+
+        @available(*, deprecated, message: "takes dpart: Ordinal")
+        @_disfavoredOverload
+        public init(dpart: some BinaryInteger) {
+            self.dpart = Int(clamping: dpart)
         }
     }
 }

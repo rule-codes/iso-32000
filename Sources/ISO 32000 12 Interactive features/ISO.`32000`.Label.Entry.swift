@@ -1,3 +1,4 @@
+public import Cardinal
 import Geometry
 import ISO_32000_8_Graphics
 public import ISO_32000_Shared
@@ -15,11 +16,23 @@ extension ISO.`32000`.Label {
         public init(
             style: Style? = nil,
             prefix: String? = nil,
-            start: Int = 1
+            start: Cardinal = 1
         ) {
             self.style = style
             self.prefix = prefix
-            self.start = start
+            self.start = Int(clamping: start)
+        }
+
+        @available(*, deprecated, message: "takes start: Cardinal")
+        @_disfavoredOverload
+        public init(
+            style: Style? = nil,
+            prefix: String? = nil,
+            start: some BinaryInteger = Int(1)
+        ) {
+            self.style = style
+            self.prefix = prefix
+            self.start = Int(clamping: start)
         }
     }
 }

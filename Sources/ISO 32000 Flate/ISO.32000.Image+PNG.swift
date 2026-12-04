@@ -1,4 +1,5 @@
 public import Byte
+import Cardinal
 public import ISO_32000
 public import RFC_1950
 import W3C_PNG
@@ -23,8 +24,8 @@ extension ISO.`32000`.Image {
         IETF.RFC.`1950`.compress(rawPixels, into: &compressedData, level: compressionLevel)
 
         self.init(
-            pixelWidth: image.width,
-            pixelHeight: image.height,
+            pixelWidth: Cardinal(UInt(clamping: image.width)),
+            pixelHeight: Cardinal(UInt(clamping: image.height)),
             colorSpace: colorSpace,
             bitsPerComponent: 8,
             filter: .flateDecode,

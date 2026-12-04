@@ -14,11 +14,11 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
 
         public let ury: Int
 
-        public init(llx: Int, lly: Int, urx: Int, ury: Int) {
-            self.llx = llx
-            self.lly = lly
-            self.urx = urx
-            self.ury = ury
+        public init(llx: some BinaryInteger, lly: some BinaryInteger, urx: some BinaryInteger, ury: some BinaryInteger) {
+            self.llx = Int(clamping: llx)
+            self.lly = Int(clamping: lly)
+            self.urx = Int(clamping: urx)
+            self.ury = Int(clamping: ury)
         }
     }
 }

@@ -1,4 +1,5 @@
 public import ISO_32000_Shared
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Form.Field {
@@ -18,13 +19,29 @@ extension ISO.`32000`.Form.Field {
         public init(
             flags: Options = [],
             options: [Option] = [],
-            topIndex: Int? = nil,
+            topIndex: Ordinal? = nil,
             defaultAppearance: String? = nil,
             quadding: ISO.`32000`.Form.Quadding = .left
         ) {
             self.flags = flags
             self.options = options
-            self.topIndex = topIndex
+            self.topIndex = topIndex.map { Int(bitPattern: $0) }
+            self.defaultAppearance = defaultAppearance
+            self.quadding = quadding
+        }
+
+        @available(*, deprecated, message: "takes topIndex: Ordinal")
+        @_disfavoredOverload
+        public init(
+            flags: Options = [],
+            options: [Option] = [],
+            topIndex: (some BinaryInteger)? = Int?.none,
+            defaultAppearance: String? = nil,
+            quadding: ISO.`32000`.Form.Quadding = .left
+        ) {
+            self.flags = flags
+            self.options = options
+            self.topIndex = topIndex.map { Int(clamping: $0) }
             self.defaultAppearance = defaultAppearance
             self.quadding = quadding
         }

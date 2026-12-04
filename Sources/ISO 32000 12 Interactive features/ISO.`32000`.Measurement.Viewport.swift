@@ -1,6 +1,7 @@
 public import Geometry
 import ISO_32000_8_Graphics
 public import ISO_32000_Shared
+public import Ordinal
 
 extension ISO.`32000`.Measurement {
 
@@ -18,12 +19,26 @@ extension ISO.`32000`.Measurement {
             bbox: ISO.`32000`.UserSpace.Rectangle,
             name: String? = nil,
             measure: Measure? = nil,
-            ptData: Int? = nil
+            ptData: Ordinal? = nil
         ) {
             self.bbox = bbox
             self.name = name
             self.measure = measure
-            self.ptData = ptData
+            self.ptData = ptData.map { Int(bitPattern: $0) }
+        }
+
+        @available(*, deprecated, message: "takes ptData: Ordinal")
+        @_disfavoredOverload
+        public init(
+            bbox: ISO.`32000`.UserSpace.Rectangle,
+            name: String? = nil,
+            measure: Measure? = nil,
+            ptData: (some BinaryInteger)? = Int?.none
+        ) {
+            self.bbox = bbox
+            self.name = name
+            self.measure = measure
+            self.ptData = ptData.map { Int(clamping: $0) }
         }
     }
 }

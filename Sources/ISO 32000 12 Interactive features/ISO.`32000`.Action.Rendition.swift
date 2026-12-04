@@ -1,4 +1,5 @@
 public import ISO_32000_Shared
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Action {
@@ -15,13 +16,27 @@ extension ISO.`32000`.Action {
 
         public init(
             operation: Operation? = nil,
-            annotation: Int? = nil,
-            rendition: Int? = nil,
+            annotation: Ordinal? = nil,
+            rendition: Ordinal? = nil,
             javaScript: String? = nil
         ) {
             self.operation = operation
-            self.annotation = annotation
-            self.rendition = rendition
+            self.annotation = annotation.map { Int(bitPattern: $0) }
+            self.rendition = rendition.map { Int(bitPattern: $0) }
+            self.javaScript = javaScript
+        }
+
+        @available(*, deprecated, message: "takes annotation: Ordinal, rendition: Ordinal")
+        @_disfavoredOverload
+        public init(
+            operation: Operation? = nil,
+            annotation: (some BinaryInteger)? = Int?.none,
+            rendition: (some BinaryInteger)? = Int?.none,
+            javaScript: String? = nil
+        ) {
+            self.operation = operation
+            self.annotation = annotation.map { Int(clamping: $0) }
+            self.rendition = rendition.map { Int(clamping: $0) }
             self.javaScript = javaScript
         }
     }

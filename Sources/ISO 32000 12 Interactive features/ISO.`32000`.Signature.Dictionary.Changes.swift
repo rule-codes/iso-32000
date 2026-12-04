@@ -1,4 +1,5 @@
 import Byte
+public import Cardinal
 import ISO_32000_7_Syntax
 public import ISO_32000_Shared
 
@@ -9,10 +10,18 @@ extension ISO.`32000`.Signature.Dictionary {
         public var fieldsAltered: Int
         public var fieldsFilled: Int
 
-        public init(pagesAltered: Int, fieldsAltered: Int, fieldsFilled: Int) {
-            self.pagesAltered = pagesAltered
-            self.fieldsAltered = fieldsAltered
-            self.fieldsFilled = fieldsFilled
+        public init(pagesAltered: Cardinal, fieldsAltered: Cardinal, fieldsFilled: Cardinal) {
+            self.pagesAltered = Int(clamping: pagesAltered)
+            self.fieldsAltered = Int(clamping: fieldsAltered)
+            self.fieldsFilled = Int(clamping: fieldsFilled)
+        }
+
+        @available(*, deprecated, message: "takes pagesAltered: Cardinal, fieldsAltered: Cardinal, fieldsFilled: Cardinal")
+        @_disfavoredOverload
+        public init(pagesAltered: some BinaryInteger, fieldsAltered: some BinaryInteger, fieldsFilled: some BinaryInteger) {
+            self.pagesAltered = Int(clamping: pagesAltered)
+            self.fieldsAltered = Int(clamping: fieldsAltered)
+            self.fieldsFilled = Int(clamping: fieldsFilled)
         }
     }
 }

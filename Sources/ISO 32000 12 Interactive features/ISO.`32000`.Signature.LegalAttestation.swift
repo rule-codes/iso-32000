@@ -1,4 +1,5 @@
 import Byte
+public import Cardinal
 import ISO_32000_7_Syntax
 public import ISO_32000_Shared
 
@@ -51,49 +52,99 @@ extension ISO.`32000`.Signature {
         public var attestation: String?
 
         public init(
-            javaScriptActions: Int? = nil,
-            launchActions: Int? = nil,
-            uriActions: Int? = nil,
-            movieActions: Int? = nil,
-            soundActions: Int? = nil,
-            hideAnnotationActions: Int? = nil,
-            goToRemoteActions: Int? = nil,
-            alternateImages: Int? = nil,
-            externalStreams: Int? = nil,
-            trueTypeFonts: Int? = nil,
-            externalRefXobjects: Int? = nil,
-            externalOPIdicts: Int? = nil,
-            nonEmbeddedFonts: Int? = nil,
-            devDepGS_OP: Int? = nil,
-            devDepGS_HT: Int? = nil,
-            devDepGS_TR: Int? = nil,
-            devDepGS_UCR: Int? = nil,
-            devDepGS_BG: Int? = nil,
-            devDepGS_FL: Int? = nil,
-            annotations: Int? = nil,
+            javaScriptActions: Cardinal? = nil,
+            launchActions: Cardinal? = nil,
+            uriActions: Cardinal? = nil,
+            movieActions: Cardinal? = nil,
+            soundActions: Cardinal? = nil,
+            hideAnnotationActions: Cardinal? = nil,
+            goToRemoteActions: Cardinal? = nil,
+            alternateImages: Cardinal? = nil,
+            externalStreams: Cardinal? = nil,
+            trueTypeFonts: Cardinal? = nil,
+            externalRefXobjects: Cardinal? = nil,
+            externalOPIdicts: Cardinal? = nil,
+            nonEmbeddedFonts: Cardinal? = nil,
+            devDepGS_OP: Cardinal? = nil,
+            devDepGS_HT: Cardinal? = nil,
+            devDepGS_TR: Cardinal? = nil,
+            devDepGS_UCR: Cardinal? = nil,
+            devDepGS_BG: Cardinal? = nil,
+            devDepGS_FL: Cardinal? = nil,
+            annotations: Cardinal? = nil,
             optionalContent: Bool? = nil,
             attestation: String? = nil
         ) {
-            self.javaScriptActions = javaScriptActions
-            self.launchActions = launchActions
-            self.uriActions = uriActions
-            self.movieActions = movieActions
-            self.soundActions = soundActions
-            self.hideAnnotationActions = hideAnnotationActions
-            self.goToRemoteActions = goToRemoteActions
-            self.alternateImages = alternateImages
-            self.externalStreams = externalStreams
-            self.trueTypeFonts = trueTypeFonts
-            self.externalRefXobjects = externalRefXobjects
-            self.externalOPIdicts = externalOPIdicts
-            self.nonEmbeddedFonts = nonEmbeddedFonts
-            self.devDepGS_OP = devDepGS_OP
-            self.devDepGS_HT = devDepGS_HT
-            self.devDepGS_TR = devDepGS_TR
-            self.devDepGS_UCR = devDepGS_UCR
-            self.devDepGS_BG = devDepGS_BG
-            self.devDepGS_FL = devDepGS_FL
-            self.annotations = annotations
+            self.javaScriptActions = javaScriptActions.map { Int(clamping: $0) }
+            self.launchActions = launchActions.map { Int(clamping: $0) }
+            self.uriActions = uriActions.map { Int(clamping: $0) }
+            self.movieActions = movieActions.map { Int(clamping: $0) }
+            self.soundActions = soundActions.map { Int(clamping: $0) }
+            self.hideAnnotationActions = hideAnnotationActions.map { Int(clamping: $0) }
+            self.goToRemoteActions = goToRemoteActions.map { Int(clamping: $0) }
+            self.alternateImages = alternateImages.map { Int(clamping: $0) }
+            self.externalStreams = externalStreams.map { Int(clamping: $0) }
+            self.trueTypeFonts = trueTypeFonts.map { Int(clamping: $0) }
+            self.externalRefXobjects = externalRefXobjects.map { Int(clamping: $0) }
+            self.externalOPIdicts = externalOPIdicts.map { Int(clamping: $0) }
+            self.nonEmbeddedFonts = nonEmbeddedFonts.map { Int(clamping: $0) }
+            self.devDepGS_OP = devDepGS_OP.map { Int(clamping: $0) }
+            self.devDepGS_HT = devDepGS_HT.map { Int(clamping: $0) }
+            self.devDepGS_TR = devDepGS_TR.map { Int(clamping: $0) }
+            self.devDepGS_UCR = devDepGS_UCR.map { Int(clamping: $0) }
+            self.devDepGS_BG = devDepGS_BG.map { Int(clamping: $0) }
+            self.devDepGS_FL = devDepGS_FL.map { Int(clamping: $0) }
+            self.annotations = annotations.map { Int(clamping: $0) }
+            self.optionalContent = optionalContent
+            self.attestation = attestation
+        }
+
+        @available(*, deprecated, message: "takes javaScriptActions: Cardinal, launchActions: Cardinal, uriActions: Cardinal, movieActions: Cardinal, soundActions: Cardinal, hideAnnotationActions: Cardinal, goToRemoteActions: Cardinal, alternateImages: Cardinal, externalStreams: Cardinal, trueTypeFonts: Cardinal, externalRefXobjects: Cardinal, externalOPIdicts: Cardinal, nonEmbeddedFonts: Cardinal, devDepGS_OP: Cardinal, devDepGS_HT: Cardinal, devDepGS_TR: Cardinal, devDepGS_UCR: Cardinal, devDepGS_BG: Cardinal, devDepGS_FL: Cardinal, annotations: Cardinal")
+        @_disfavoredOverload
+        public init(
+            javaScriptActions: (some BinaryInteger)? = Int?.none,
+            launchActions: (some BinaryInteger)? = Int?.none,
+            uriActions: (some BinaryInteger)? = Int?.none,
+            movieActions: (some BinaryInteger)? = Int?.none,
+            soundActions: (some BinaryInteger)? = Int?.none,
+            hideAnnotationActions: (some BinaryInteger)? = Int?.none,
+            goToRemoteActions: (some BinaryInteger)? = Int?.none,
+            alternateImages: (some BinaryInteger)? = Int?.none,
+            externalStreams: (some BinaryInteger)? = Int?.none,
+            trueTypeFonts: (some BinaryInteger)? = Int?.none,
+            externalRefXobjects: (some BinaryInteger)? = Int?.none,
+            externalOPIdicts: (some BinaryInteger)? = Int?.none,
+            nonEmbeddedFonts: (some BinaryInteger)? = Int?.none,
+            devDepGS_OP: (some BinaryInteger)? = Int?.none,
+            devDepGS_HT: (some BinaryInteger)? = Int?.none,
+            devDepGS_TR: (some BinaryInteger)? = Int?.none,
+            devDepGS_UCR: (some BinaryInteger)? = Int?.none,
+            devDepGS_BG: (some BinaryInteger)? = Int?.none,
+            devDepGS_FL: (some BinaryInteger)? = Int?.none,
+            annotations: (some BinaryInteger)? = Int?.none,
+            optionalContent: Bool? = nil,
+            attestation: String? = nil
+        ) {
+            self.javaScriptActions = javaScriptActions.map { Int(clamping: $0) }
+            self.launchActions = launchActions.map { Int(clamping: $0) }
+            self.uriActions = uriActions.map { Int(clamping: $0) }
+            self.movieActions = movieActions.map { Int(clamping: $0) }
+            self.soundActions = soundActions.map { Int(clamping: $0) }
+            self.hideAnnotationActions = hideAnnotationActions.map { Int(clamping: $0) }
+            self.goToRemoteActions = goToRemoteActions.map { Int(clamping: $0) }
+            self.alternateImages = alternateImages.map { Int(clamping: $0) }
+            self.externalStreams = externalStreams.map { Int(clamping: $0) }
+            self.trueTypeFonts = trueTypeFonts.map { Int(clamping: $0) }
+            self.externalRefXobjects = externalRefXobjects.map { Int(clamping: $0) }
+            self.externalOPIdicts = externalOPIdicts.map { Int(clamping: $0) }
+            self.nonEmbeddedFonts = nonEmbeddedFonts.map { Int(clamping: $0) }
+            self.devDepGS_OP = devDepGS_OP.map { Int(clamping: $0) }
+            self.devDepGS_HT = devDepGS_HT.map { Int(clamping: $0) }
+            self.devDepGS_TR = devDepGS_TR.map { Int(clamping: $0) }
+            self.devDepGS_UCR = devDepGS_UCR.map { Int(clamping: $0) }
+            self.devDepGS_BG = devDepGS_BG.map { Int(clamping: $0) }
+            self.devDepGS_FL = devDepGS_FL.map { Int(clamping: $0) }
+            self.annotations = annotations.map { Int(clamping: $0) }
             self.optionalContent = optionalContent
             self.attestation = attestation
         }

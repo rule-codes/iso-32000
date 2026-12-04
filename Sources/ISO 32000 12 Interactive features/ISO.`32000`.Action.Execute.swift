@@ -1,4 +1,5 @@
 public import ISO_32000_Shared
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Action {
@@ -9,8 +10,15 @@ extension ISO.`32000`.Action {
 
         public var command: Command
 
-        public init(annotation: Int, command: Command) {
-            self.annotation = annotation
+        public init(annotation: Ordinal, command: Command) {
+            self.annotation = Int(bitPattern: annotation)
+            self.command = command
+        }
+
+        @available(*, deprecated, message: "takes annotation: Ordinal")
+        @_disfavoredOverload
+        public init(annotation: some BinaryInteger, command: Command) {
+            self.annotation = Int(clamping: annotation)
             self.command = command
         }
     }

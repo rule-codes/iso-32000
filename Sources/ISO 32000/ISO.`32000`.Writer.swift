@@ -2,6 +2,7 @@ import Byte
 import Geometry
 import IEC_61966
 import ISO_32000_9_Text
+import Ordinal
 import Ownership
 import RFC_3986
 import RFC_4648
@@ -63,7 +64,7 @@ extension ISO.`32000`.Writer {
             } else {
 
                 let objNum = state.nextObjectNumber()
-                fontRefs[name] = ISO.`32000`.COS.IndirectReference(objectNumber: objNum)
+                fontRefs[name] = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum)))
 
                 var fontDict = ISO.`32000`.COS.Dictionary()
                 fontDict[.type] = .name(.font)
@@ -82,7 +83,7 @@ extension ISO.`32000`.Writer {
         var imageRefs: [ISO.`32000`.COS.Name: ISO.`32000`.COS.IndirectReference] = [:]
         for (name, image) in allImages.sorted(by: { $0.key < $1.key }) {
             let objNum = state.nextObjectNumber()
-            imageRefs[name] = ISO.`32000`.COS.IndirectReference(objectNumber: objNum)
+            imageRefs[name] = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum)))
 
             var imageDict = ISO.`32000`.COS.Dictionary()
             imageDict[.type] = .name(.xObject)
@@ -112,7 +113,7 @@ extension ISO.`32000`.Writer {
 
             if let softMask = image.softMask {
                 let maskNum = state.nextObjectNumber()
-                imageDict[.sMask] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: maskNum))
+                imageDict[.sMask] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: maskNum))))
 
                 var maskDict = ISO.`32000`.COS.Dictionary()
                 maskDict[.type] = .name(.xObject)
@@ -138,7 +139,7 @@ extension ISO.`32000`.Writer {
             var pageContentRefs: [ISO.`32000`.COS.IndirectReference] = []
             for content in page.contents {
                 let objNum = state.nextObjectNumber()
-                pageContentRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: objNum))
+                pageContentRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum))))
 
                 var streamData = content.data
                 var streamDict = ISO.`32000`.COS.Dictionary()
@@ -160,12 +161,12 @@ extension ISO.`32000`.Writer {
         }
 
         let pagesObjNum = state.nextObjectNumber()
-        let pagesRef = ISO.`32000`.COS.IndirectReference(objectNumber: pagesObjNum)
+        let pagesRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: pagesObjNum)))
 
         var pageRefs: [ISO.`32000`.COS.IndirectReference] = []
         for _ in document.pages {
             let objNum = state.nextObjectNumber()
-            pageRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: objNum))
+            pageRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum))))
         }
 
         var annotRefs: [[ISO.`32000`.COS.IndirectReference]] = []
@@ -173,7 +174,7 @@ extension ISO.`32000`.Writer {
             var pageAnnotRefs: [ISO.`32000`.COS.IndirectReference] = []
             for annotation in page.annotations {
                 let objNum = state.nextObjectNumber()
-                pageAnnotRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: objNum))
+                pageAnnotRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum))))
 
                 var annotDict = ISO.`32000`.COS.Dictionary()
                 annotDict[.type] = .name(.annot)
@@ -390,7 +391,7 @@ extension ISO.`32000`.Writer {
         var infoRef: ISO.`32000`.COS.IndirectReference?
         if let info = document.info {
             let infoObjNum = state.nextObjectNumber()
-            infoRef = ISO.`32000`.COS.IndirectReference(objectNumber: infoObjNum)
+            infoRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: infoObjNum)))
 
             var infoDict = ISO.`32000`.COS.Dictionary()
             if let title = info.title {
@@ -427,7 +428,7 @@ extension ISO.`32000`.Writer {
 
         writeTrailer(
             size: state.objectCount + 1,
-            rootRef: ISO.`32000`.COS.IndirectReference(objectNumber: catalogObjNum),
+            rootRef: ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: catalogObjNum))),
             infoRef: infoRef,
             xrefOffset: xrefOffset,
             into: &buffer
@@ -485,7 +486,7 @@ extension ISO.`32000`.Writer {
     ) throws(Error) -> ISO.`32000`.COS.IndirectReference where Buffer.Element == Byte {
 
         let outlineObjNum = state.nextObjectNumber()
-        let outlineRef = ISO.`32000`.COS.IndirectReference(objectNumber: outlineObjNum)
+        let outlineRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: outlineObjNum)))
 
         var itemObjNums: [Int] = []
         var allItems: [ISO.`32000`.Outline.Item] = []
@@ -571,7 +572,7 @@ extension ISO.`32000`.Writer {
 
         if !outline.items.isEmpty {
             outlineDict[.first] = .reference(
-                ISO.`32000`.COS.IndirectReference(objectNumber: itemObjNums[0])
+                ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: itemObjNums[0])))
             )
 
             var lastTopLevelIndex = 0
@@ -583,7 +584,7 @@ extension ISO.`32000`.Writer {
                 lastTopLevelIndex += countDescendants(item)
             }
             outlineDict[.last] = .reference(
-                ISO.`32000`.COS.IndirectReference(objectNumber: itemObjNums[lastTopLevelIndex])
+                ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: itemObjNums[lastTopLevelIndex])))
             )
         }
 
@@ -596,20 +597,20 @@ extension ISO.`32000`.Writer {
             var itemDict = ISO.`32000`.COS.Dictionary()
             itemDict[.title] = .string(ISO.`32000`.COS.StringValue(fi.item.title))
             itemDict[.parent] = .reference(
-                ISO.`32000`.COS.IndirectReference(objectNumber: fi.parentObjNum)
+                ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: fi.parentObjNum)))
             )
 
             if let prev = fi.prevObjNum {
-                itemDict[.prev] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: prev))
+                itemDict[.prev] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: prev))))
             }
             if let next = fi.nextObjNum {
-                itemDict[.next] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: next))
+                itemDict[.next] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: next))))
             }
             if let first = fi.firstChildObjNum {
-                itemDict[.first] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: first))
+                itemDict[.first] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: first))))
             }
             if let last = fi.lastChildObjNum {
-                itemDict[.last] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: last))
+                itemDict[.last] = .reference(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: last))))
             }
 
             if !fi.item.children.isEmpty {
@@ -823,7 +824,7 @@ extension ISO.`32000`.Writer {
         )
         state.objectOffsets[objectNumber] = buffer.count - state.origin
         writeIndirectObject(objectNumber, object: .stream(stream), into: &buffer)
-        return .reference(ISO.`32000`.COS.IndirectReference(objectNumber: objectNumber))
+        return .reference(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objectNumber))))
     }
 
     private static func name<Value: RawRepresentable>(_ value: Value) -> ISO.`32000`.COS.Name
@@ -944,7 +945,7 @@ extension ISO.`32000`.Writer {
     ) -> ISO.`32000`.COS.IndirectReference where Buffer.Element == Byte {
 
         let fontFileObjNum = state.nextObjectNumber()
-        let fontFileRef = ISO.`32000`.COS.IndirectReference(objectNumber: fontFileObjNum)
+        let fontFileRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: fontFileObjNum)))
 
         var fontFileData = embedded.data
         var fontFileDict = ISO.`32000`.COS.Dictionary()
@@ -964,7 +965,7 @@ extension ISO.`32000`.Writer {
         writeIndirectObject(fontFileObjNum, object: .stream(fontFileStream), into: &buffer)
 
         let descriptorObjNum = state.nextObjectNumber()
-        let descriptorRef = ISO.`32000`.COS.IndirectReference(objectNumber: descriptorObjNum)
+        let descriptorRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: descriptorObjNum)))
 
         let descriptor = embedded.descriptor(fontName: font.baseFontName)
         var descriptorDict = ISO.`32000`.COS.Dictionary()
@@ -994,7 +995,7 @@ extension ISO.`32000`.Writer {
         )
 
         let toUnicodeObjNum = state.nextObjectNumber()
-        let toUnicodeRef = ISO.`32000`.COS.IndirectReference(objectNumber: toUnicodeObjNum)
+        let toUnicodeRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: toUnicodeObjNum)))
 
         var toUnicodeData = generateToUnicodeCMap()
         var toUnicodeDict = ISO.`32000`.COS.Dictionary()
@@ -1013,7 +1014,7 @@ extension ISO.`32000`.Writer {
         writeIndirectObject(toUnicodeObjNum, object: .stream(toUnicodeStream), into: &buffer)
 
         let fontObjNum = state.nextObjectNumber()
-        let fontRef = ISO.`32000`.COS.IndirectReference(objectNumber: fontObjNum)
+        let fontRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: fontObjNum)))
 
         var fontDict = ISO.`32000`.COS.Dictionary()
         fontDict[.type] = .name(.font)

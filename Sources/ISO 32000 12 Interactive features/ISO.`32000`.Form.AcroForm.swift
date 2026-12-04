@@ -1,4 +1,5 @@
 public import ISO_32000_Shared
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Form {
@@ -23,7 +24,7 @@ extension ISO.`32000`.Form {
             fields: [Int],
             needAppearances: Bool = false,
             calculationOrder: [Int]? = nil,
-            defaultResources: Int? = nil,
+            defaultResources: Ordinal? = nil,
             defaultAppearance: String? = nil,
             defaultQuadding: Quadding? = nil,
             sigFlags: SigOptions = []
@@ -32,7 +33,27 @@ extension ISO.`32000`.Form {
             self.needAppearances = needAppearances
             self.sigFlags = sigFlags
             self.calculationOrder = calculationOrder
-            self.defaultResources = defaultResources
+            self.defaultResources = defaultResources.map { Int(bitPattern: $0) }
+            self.defaultAppearance = defaultAppearance
+            self.defaultQuadding = defaultQuadding
+        }
+
+        @available(*, deprecated, message: "takes defaultResources: Ordinal")
+        @_disfavoredOverload
+        public init(
+            fields: [Int],
+            needAppearances: Bool = false,
+            calculationOrder: [Int]? = nil,
+            defaultResources: (some BinaryInteger)? = Int?.none,
+            defaultAppearance: String? = nil,
+            defaultQuadding: Quadding? = nil,
+            sigFlags: SigOptions = []
+        ) {
+            self.fields = fields
+            self.needAppearances = needAppearances
+            self.sigFlags = sigFlags
+            self.calculationOrder = calculationOrder
+            self.defaultResources = defaultResources.map { Int(clamping: $0) }
             self.defaultAppearance = defaultAppearance
             self.defaultQuadding = defaultQuadding
         }

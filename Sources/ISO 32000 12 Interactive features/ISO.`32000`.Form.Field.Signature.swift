@@ -1,4 +1,5 @@
 public import ISO_32000_Shared
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Form.Field {
@@ -12,11 +13,23 @@ extension ISO.`32000`.Form.Field {
         public var lock: Lock?
 
         public init(
-            signatureValue: Int? = nil,
+            signatureValue: Ordinal? = nil,
             seedValue: ISO.`32000`.Form.Field.Signature.Seed? = nil,
             lock: Lock? = nil
         ) {
-            self.signatureValue = signatureValue
+            self.signatureValue = signatureValue.map { Int(bitPattern: $0) }
+            self.seedValue = seedValue
+            self.lock = lock
+        }
+
+        @available(*, deprecated, message: "takes signatureValue: Ordinal")
+        @_disfavoredOverload
+        public init(
+            signatureValue: (some BinaryInteger)? = Int?.none,
+            seedValue: ISO.`32000`.Form.Field.Signature.Seed? = nil,
+            lock: Lock? = nil
+        ) {
+            self.signatureValue = signatureValue.map { Int(clamping: $0) }
             self.seedValue = seedValue
             self.lock = lock
         }
