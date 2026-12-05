@@ -3,9 +3,9 @@ import Geometry
 import IEC_61966
 import ISO_32000_9_Text
 import Ownership
-import RFC_3986
+import IETF_RFC_3986
 import IETF_RFC_4648
-import RFC_5646
+import IETF_RFC_5646
 import Standard_Library_Extensions
 public import Witness
 

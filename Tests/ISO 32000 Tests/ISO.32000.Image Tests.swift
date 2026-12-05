@@ -1,7 +1,7 @@
 #if Flate
     import Byte
     import ISO_32000_Flate
-    import RFC_1950
+    import IETF_RFC_1950
     import Testing
 
     @testable import ISO_32000

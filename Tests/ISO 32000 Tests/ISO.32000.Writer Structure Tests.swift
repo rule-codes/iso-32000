@@ -1,6 +1,6 @@
 import Foundation
 import IEC_61966
-import RFC_3986
+import IETF_RFC_3986
 import Testing
 
 @testable import ISO_32000

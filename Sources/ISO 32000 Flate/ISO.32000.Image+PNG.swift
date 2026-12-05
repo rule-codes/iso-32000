@@ -2,7 +2,7 @@
     public import Byte
     import Cardinal
     public import ISO_32000
-    public import RFC_1950
+    public import IETF_RFC_1950
     import W3C_PNG
 
     extension ISO.`32000`.Image {

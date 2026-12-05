@@ -29,7 +29,7 @@ extension ISO.`32000`.FontDesign.Width {
         unitsPerEm: Cardinal = 1000
     ) -> ISO.`32000`.UserSpace.Width {
         let scale = fontSize.length.underlying / Double(Int(clamping: unitsPerEm))
-        return ISO.`32000`.UserSpace.Width(Double(self.underlying) * scale)
+        return ISO.`32000`.UserSpace.Width.quantized(Double(self.underlying) * scale)
     }
 
     @available(*, deprecated, message: "takes unitsPerEm: Cardinal")
@@ -52,7 +52,7 @@ extension ISO.`32000`.FontDesign.Height {
         unitsPerEm: Cardinal = 1000
     ) -> ISO.`32000`.UserSpace.Height {
         let scale = fontSize.length.underlying / Double(Int(clamping: unitsPerEm))
-        return ISO.`32000`.UserSpace.Height(Double(self.underlying) * scale)
+        return ISO.`32000`.UserSpace.Height.quantized(Double(self.underlying) * scale)
     }
 
     @available(*, deprecated, message: "takes unitsPerEm: Cardinal")

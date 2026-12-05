@@ -383,7 +383,7 @@ extension ISO.`32000`.Content.Stream.Builder {
     }
 
     public mutating func circle(_ circle: ISO.`32000`.UserSpace.Circle) {
-        let start = circle.bezierStartPoint
+        let start = circle.point(at: .zero)
         emit(.moveTo(x: start.x, y: start.y))
 
         for segment in circle.bezierCurves {

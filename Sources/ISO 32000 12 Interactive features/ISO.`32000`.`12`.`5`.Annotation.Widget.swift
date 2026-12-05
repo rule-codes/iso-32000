@@ -1,6 +1,6 @@
 public import ISO_32000_3_Terms_and_definitions
 public import Ordinal
-import RFC_3986
+import IETF_RFC_3986
 
 extension ISO.`32000`.`12`.`5`.Annotation {
 
