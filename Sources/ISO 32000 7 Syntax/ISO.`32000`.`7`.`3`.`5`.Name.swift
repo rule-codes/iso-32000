@@ -382,7 +382,7 @@ extension ISO.`32000`.`7`.`3`.`5`.Name: Binary.Serializable {
         if !ASCII.Code(byte).isVisible { return true }
         if byte == .ascii.numberSign { return true }
         if byte == .ascii.leftParenthesis || byte == .ascii.rightParenthesis { return true }
-        if byte == .ascii.lessThan || byte == .ascii.greaterThan { return true }
+        if byte == .ascii.lessThanSign || byte == .ascii.greaterThanSign { return true }
         if byte == .ascii.leftBracket || byte == .ascii.rightBracket { return true }
         if byte == .ascii.leftBrace || byte == .ascii.rightBrace { return true }
         if byte == .ascii.solidus { return true }

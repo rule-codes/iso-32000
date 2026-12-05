@@ -63,7 +63,7 @@ extension ISO.`32000`.COS.StringValue {
     }
 
     public func asHexadecimal() -> [Byte] {
-        var result: [Byte] = [.ascii.lessThan]
+        var result: [Byte] = [.ascii.lessThanSign]
 
         if canUsePDFDocEncoding {
 
@@ -89,7 +89,7 @@ extension ISO.`32000`.COS.StringValue {
             }
         }
 
-        result.append(.ascii.greaterThan)
+        result.append(.ascii.greaterThanSign)
         return result
     }
 

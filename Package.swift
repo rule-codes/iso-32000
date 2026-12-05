@@ -215,7 +215,7 @@ let package = Package(
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Witness", package: "witness"),
                 .product(name: "Linear", package: "linear"),

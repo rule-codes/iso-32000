@@ -37,9 +37,9 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
 
         public var softMask: ISO.`32000`.`8`.`4`.Graphics.State.SoftMask?
 
-        public var strokingAlphaConstant: Opacity<Double>
+        public var strokingAlphaConstant: Interval.Unit<Double>
 
-        public var nonstrokingAlphaConstant: Opacity<Double>
+        public var nonstrokingAlphaConstant: Interval.Unit<Double>
 
         public var alphaSource: Bool
 
@@ -52,7 +52,7 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
             strokingColor: ISO.`32000`.`8`.`4`.Graphics.State.Color = .gray(0),
             nonstrokingColor: ISO.`32000`.`8`.`4`.Graphics.State.Color = .gray(0),
             textState: TextState,
-            lineWidth: ISO.`32000`.UserSpace.Width = .init(1),
+            lineWidth: ISO.`32000`.UserSpace.Width = .quantized(1),
             lineCap: ISO.`32000`.`8`.`4`.Graphics.State.Line.Cap = .butt,
             lineJoin: ISO.`32000`.`8`.`4`.Graphics.State.Line.Join = .miter,
             miterLimit: Scale<1, Double> = .init(10),
@@ -62,8 +62,8 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
             strokeAdjustment: Bool = false,
             blendMode: ISO.`32000`.`8`.`4`.Graphics.State.Blend.Mode = .normal,
             softMask: ISO.`32000`.`8`.`4`.Graphics.State.SoftMask? = nil,
-            strokingAlphaConstant: Opacity<Double> = .one,
-            nonstrokingAlphaConstant: Opacity<Double> = .one,
+            strokingAlphaConstant: Interval.Unit<Double> = .one,
+            nonstrokingAlphaConstant: Interval.Unit<Double> = .one,
             alphaSource: Bool = false,
             blackPointCompensation: ISO.`32000`.`8`.`4`.Graphics.State.Compensation =
                 .default

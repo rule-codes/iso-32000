@@ -64,8 +64,8 @@ extension ISO.`32000`.`7`.`3`.COS.Dictionary: Binary.Serializable {
         _ dict: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(.ascii.lessThan)
-        buffer.append(.ascii.lessThan)
+        buffer.append(.ascii.lessThanSign)
+        buffer.append(.ascii.lessThanSign)
 
         for (key, value) in dict.sortedEntries {
             buffer.append(.ascii.space)
@@ -74,7 +74,7 @@ extension ISO.`32000`.`7`.`3`.COS.Dictionary: Binary.Serializable {
             ISO.`32000`.`7`.`3`.COS.Object.serialize(value, into: &buffer)
         }
 
-        buffer.append(.ascii.greaterThan)
-        buffer.append(.ascii.greaterThan)
+        buffer.append(.ascii.greaterThanSign)
+        buffer.append(.ascii.greaterThanSign)
     }
 }

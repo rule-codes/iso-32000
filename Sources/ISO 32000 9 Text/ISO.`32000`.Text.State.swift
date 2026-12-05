@@ -25,14 +25,14 @@ extension ISO.`32000`.Text {
         public var knockout: Bool
 
         public init(
-            characterSpacing: ISO.`32000`.TextSpace.Dx = .init(0),
-            wordSpacing: ISO.`32000`.TextSpace.Dx = .init(0),
+            characterSpacing: ISO.`32000`.TextSpace.Dx = .quantized(0),
+            wordSpacing: ISO.`32000`.TextSpace.Dx = .quantized(0),
             horizontalScaling: Scale<1, Double> = 100,
-            leading: ISO.`32000`.TextSpace.Dy = .init(0),
+            leading: ISO.`32000`.TextSpace.Dy = .quantized(0),
             font: Font.Reference? = nil,
             fontSize: ISO.`32000`.UserSpace.Size<1>? = nil,
             renderingMode: Rendering.Mode = .fill,
-            rise: ISO.`32000`.TextSpace.Dy = .init(0),
+            rise: ISO.`32000`.TextSpace.Dy = .quantized(0),
             knockout: Bool = true
         ) {
             self.characterSpacing = characterSpacing

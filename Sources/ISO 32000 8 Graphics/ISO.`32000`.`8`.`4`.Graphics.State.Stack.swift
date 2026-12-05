@@ -81,7 +81,7 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Stack {
 
     @inlinable
     public mutating func rotate<TextState>(
-        _ angle: Radian<Double>
+        _ angle: Angle.Radian.Value<Double>
     ) where State == ISO.`32000`.`8`.`4`.Graphics.State.Device.Independent<TextState> {
         let c = angle.cos.value
         let s = angle.sin.value

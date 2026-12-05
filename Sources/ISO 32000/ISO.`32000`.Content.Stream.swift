@@ -74,7 +74,7 @@ extension ISO.`32000`.Content.Stream.Builder {
     }
 
     public mutating func scale(x: Scale<1, Double>, y: Scale<1, Double>) {
-        emit(.transform(a: x, b: 0, c: 0, d: y, e: .init(0), f: .init(0)))
+        emit(.transform(a: x, b: 0, c: 0, d: y, e: .quantized(0), f: .quantized(0)))
     }
 
     public mutating func setStrokeColorGray(_ gray: Double) {
@@ -325,20 +325,20 @@ extension ISO.`32000`.Content.Stream.Builder {
         )
     }
 
-    public mutating func rotate(_ angle: Radian<Double>) {
+    public mutating func rotate(_ angle: Angle.Radian.Value<Double>) {
         emit(
             .transform(
                 a: angle.cos,
                 b: angle.sin,
                 c: -angle.sin,
                 d: angle.cos,
-                e: .init(0),
-                f: .init(0)
+                e: .quantized(0),
+                f: .quantized(0)
             )
         )
     }
 
-    public mutating func rotate(_ angle: Degree<Double>) {
+    public mutating func rotate(_ angle: Angle.Degree.Value<Double>) {
         rotate(angle.radians)
     }
 

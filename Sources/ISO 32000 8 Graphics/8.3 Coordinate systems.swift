@@ -21,96 +21,96 @@ extension ISO.`32000`.`8`.`3`.`2`.`3` {
 
 extension ISO.`32000`.UserSpace.Length {
 
-    public static let inch: Self = .init(72)
+    public static let inch: Self = .quantized(72)
 
     @inlinable
-    public static func inches(_ value: Double) -> Self { Self(value * 72) }
+    public static func inches(_ value: Double) -> Self { Self.quantized(value * 72) }
 
     @inlinable
-    public static func millimeters(_ value: Double) -> Self { Self(value * 2.83465) }
+    public static func millimeters(_ value: Double) -> Self { Self.quantized(value * 2.83465) }
 
     @inlinable
-    public static func centimeters(_ value: Double) -> Self { Self(value * 28.3465) }
+    public static func centimeters(_ value: Double) -> Self { Self.quantized(value * 28.3465) }
 
     @inlinable
-    public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self(value * 72 / dpi) }
+    public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self.quantized(value * 72 / dpi) }
 
     @inlinable
-    public var inches: Self { Self(underlying / 72) }
+    public var inches: Self { Self.quantized(underlying / 72) }
 
     @inlinable
-    public var millimeters: Self { Self(underlying / 2.83465) }
+    public var millimeters: Self { Self.quantized(underlying / 2.83465) }
 
     @inlinable
-    public var centimeters: Self { Self(underlying / 28.3465) }
+    public var centimeters: Self { Self.quantized(underlying / 28.3465) }
 }
 
 extension ISO.`32000`.UserSpace.Width {
 
-    public static let inch: Self = .init(72)
+    public static let inch: Self = .quantized(72)
 
     @inlinable
-    public static func inches(_ value: Double) -> Self { Self(value * 72) }
+    public static func inches(_ value: Double) -> Self { Self.quantized(value * 72) }
 
     @inlinable
-    public static func millimeters(_ value: Double) -> Self { Self(value * 2.83465) }
+    public static func millimeters(_ value: Double) -> Self { Self.quantized(value * 2.83465) }
 
     @inlinable
-    public static func centimeters(_ value: Double) -> Self { Self(value * 28.3465) }
+    public static func centimeters(_ value: Double) -> Self { Self.quantized(value * 28.3465) }
 
     @inlinable
-    public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self(value * 72 / dpi) }
+    public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self.quantized(value * 72 / dpi) }
 }
 
 extension ISO.`32000`.UserSpace.Height {
 
-    public static let inch: Self = .init(72)
+    public static let inch: Self = .quantized(72)
 
     @inlinable
-    public static func inches(_ value: Double) -> Self { Self(value * 72) }
+    public static func inches(_ value: Double) -> Self { Self.quantized(value * 72) }
 
     @inlinable
-    public static func millimeters(_ value: Double) -> Self { Self(value * 2.83465) }
+    public static func millimeters(_ value: Double) -> Self { Self.quantized(value * 2.83465) }
 
     @inlinable
-    public static func centimeters(_ value: Double) -> Self { Self(value * 28.3465) }
+    public static func centimeters(_ value: Double) -> Self { Self.quantized(value * 28.3465) }
 
     @inlinable
-    public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self(value * 72 / dpi) }
+    public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self.quantized(value * 72 / dpi) }
 }
 
 extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
 
     public static let a4 = Self(
-        x: .init(0),
-        y: .init(0),
-        width: .init(595.276),
-        height: .init(841.890)
+        x: .quantized(0),
+        y: .quantized(0),
+        width: .quantized(595.276),
+        height: .quantized(841.890)
     )
 
     public static let a3 = Self(
-        x: .init(0),
-        y: .init(0),
-        width: .init(841.890),
-        height: .init(1190.551)
+        x: .quantized(0),
+        y: .quantized(0),
+        width: .quantized(841.890),
+        height: .quantized(1190.551)
     )
 
     public static let a5 = Self(
-        x: .init(0),
-        y: .init(0),
-        width: .init(419.528),
-        height: .init(595.276)
+        x: .quantized(0),
+        y: .quantized(0),
+        width: .quantized(419.528),
+        height: .quantized(595.276)
     )
 
-    public static let letter = Self(x: .init(0), y: .init(0), width: .init(612), height: .init(792))
+    public static let letter = Self(x: .quantized(0), y: .quantized(0), width: .quantized(612), height: .quantized(792))
 
-    public static let legal = Self(x: .init(0), y: .init(0), width: .init(612), height: .init(1008))
+    public static let legal = Self(x: .quantized(0), y: .quantized(0), width: .quantized(612), height: .quantized(1008))
 
     public static let tabloid = Self(
-        x: .init(0),
-        y: .init(0),
-        width: .init(792),
-        height: .init(1224)
+        x: .quantized(0),
+        y: .quantized(0),
+        width: .quantized(792),
+        height: .quantized(1224)
     )
 }
 

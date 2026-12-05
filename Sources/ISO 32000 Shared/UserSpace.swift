@@ -2,4 +2,4 @@ public import Geometry
 import Quantizer
 internal import Space
 
-public enum UserSpace: Quantizer::Quantized {}
+public enum UserSpace: Quantizable {}

@@ -15,7 +15,7 @@ extension ISO.`32000` {
 
         public var artBox: ISO.`32000`.UserSpace.Rectangle?
 
-        public var rotation: Degree<Double>?
+        public var rotation: Angle.Degree.Value<Double>?
 
         public var contents: [ISO.`32000`.Content.Stream]
 
@@ -29,7 +29,7 @@ extension ISO.`32000` {
             bleedBox: ISO.`32000`.UserSpace.Rectangle? = nil,
             trimBox: ISO.`32000`.UserSpace.Rectangle? = nil,
             artBox: ISO.`32000`.UserSpace.Rectangle? = nil,
-            rotation: Degree<Double>? = nil,
+            rotation: Angle.Degree.Value<Double>? = nil,
             contents: [ISO.`32000`.Content.Stream] = [],
             resources: ISO.`32000`.Resources = ISO.`32000`.Resources(),
             annotations: [ISO.`32000`.Annotation] = []

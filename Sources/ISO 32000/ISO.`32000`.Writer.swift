@@ -4,7 +4,7 @@ import IEC_61966
 import ISO_32000_9_Text
 import Ownership
 import RFC_3986
-import RFC_4648
+import IETF_RFC_4648
 import RFC_5646
 import Standard_Library_Extensions
 import Witness
@@ -1068,9 +1068,9 @@ extension ISO.`32000`.Writer {
             for (charCode, unicodeValue) in group {
 
                 var charCodeHex: [ASCII.Code] = []
-                IETF.RFC.`4648`.Base16.encode(UInt8(charCode), into: &charCodeHex, uppercase: true)
+                IETF.RFC.`4648`.Base16.encode(UInt8(charCode), into: &charCodeHex, case: .upper)
                 var unicodeHex: [ASCII.Code] = []
-                IETF.RFC.`4648`.Base16.encode(UInt16(unicodeValue), into: &unicodeHex, uppercase: true)
+                IETF.RFC.`4648`.Base16.encode(UInt16(unicodeValue), into: &unicodeHex, case: .upper)
                 cmap +=
                     "<\(String(decoding: charCodeHex.map(\.underlying), as: UTF8.self))> <\(String(decoding: unicodeHex.map(\.underlying), as: UTF8.self))>\n"
             }

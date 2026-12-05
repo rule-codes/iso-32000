@@ -1,4 +1,4 @@
-import RFC_4648
+import IETF_RFC_4648
 import Testing
 
 @testable import ISO_32000
@@ -74,7 +74,7 @@ extension `ISO.32000.COS.StringValue Tests`.Test.Integration {
         let hexString = String(decoding: str.asHexadecimal(), as: UTF8.self)
 
         let innerHex = hexString.dropFirst().dropLast()
-        let rawBytes = IETF.RFC.`4648`.Base16.decode(innerHex, skipPrefix: false)!
+        let rawBytes = IETF.RFC.`4648`.Base16.decode(innerHex, prefix: .rejected)!
 
         let roundTripped = ISO.`32000`.COS.StringValue(pdfStringBytes: rawBytes)
         #expect(roundTripped.value == original)
