@@ -1,4 +1,4 @@
-import Finite
+public import Finite
 public import Geometry
 public import ISO_32000_3_Terms_and_definitions
 import Interval
