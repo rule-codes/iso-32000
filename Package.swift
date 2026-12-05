@@ -97,6 +97,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
         .package(url: "https://github.com/rule-codes/angle", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
+        .package(url: "https://github.com/rule-codes/finite", branch: "main"),
         .package(url: "https://github.com/rule-codes/scale", branch: "main"),
         .package(url: "https://github.com/rule-codes/trigonometry", branch: "main"),
         .package(url: "https://github.com/rule-codes/interval", branch: "main"),
@@ -133,6 +134,7 @@ let package = Package(
         .target(
             name: "ISO 32000 8 Graphics",
             dependencies: [
+                .product(name: "Finite", package: "finite"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
