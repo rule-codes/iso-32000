@@ -1,4 +1,5 @@
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.`12`.`5`.Annotation {
@@ -18,14 +19,30 @@ extension ISO.`32000`.`12`.`5`.Annotation {
         public init(
             highlightMode: HighlightMode = .invert,
             appearanceCharacteristics: AppearanceCharacteristics? = nil,
-            action: Int? = nil,
-            additionalActions: Int? = nil,
+            action: Ordinal? = nil,
+            additionalActions: Ordinal? = nil,
             borderStyle: ISO.`32000`.`12`.`5`.Border.Style? = nil
         ) {
             self.highlightMode = highlightMode
             self.appearanceCharacteristics = appearanceCharacteristics
-            self.action = action
-            self.additionalActions = additionalActions
+            self.action = action.map { Int(bitPattern: $0) }
+            self.additionalActions = additionalActions.map { Int(bitPattern: $0) }
+            self.borderStyle = borderStyle
+        }
+
+        @available(*, deprecated, message: "takes action: Ordinal, additionalActions: Ordinal")
+        @_disfavoredOverload
+        public init(
+            highlightMode: HighlightMode = .invert,
+            appearanceCharacteristics: AppearanceCharacteristics? = nil,
+            action: (some BinaryInteger)? = Int?.none,
+            additionalActions: (some BinaryInteger)? = Int?.none,
+            borderStyle: ISO.`32000`.`12`.`5`.Border.Style? = nil
+        ) {
+            self.highlightMode = highlightMode
+            self.appearanceCharacteristics = appearanceCharacteristics
+            self.action = action.map { Int(clamping: $0) }
+            self.additionalActions = additionalActions.map { Int(clamping: $0) }
             self.borderStyle = borderStyle
         }
     }

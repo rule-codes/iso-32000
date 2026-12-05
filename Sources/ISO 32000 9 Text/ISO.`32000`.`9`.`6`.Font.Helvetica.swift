@@ -1,8 +1,8 @@
 import Byte
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
 import ISO_32000_Annex_D
-public import ISO_32000_Shared
 import Ownership
 
 extension ISO.`32000`.`9`.`6`.Font {
@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helvetica,
         resourceName: .f1,
         metrics: .helvetica,
-        isMonospaced: false,
+        pitch: .varied,
         weight: .regular,
         style: .normal,
         family: .helvetica
@@ -28,7 +28,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helveticaBold,
         resourceName: .f2,
         metrics: .helveticaBold,
-        isMonospaced: false,
+        pitch: .varied,
         weight: .bold,
         style: .normal,
         family: .helvetica
@@ -38,7 +38,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helveticaOblique,
         resourceName: .f3,
         metrics: .helvetica,
-        isMonospaced: false,
+        pitch: .varied,
         weight: .regular,
         style: .oblique,
         family: .helvetica
@@ -48,7 +48,7 @@ extension ISO.`32000`.`9`.`6`.Font.Helvetica {
         baseFontName: .helveticaBoldOblique,
         resourceName: .f4,
         metrics: .helveticaBold,
-        isMonospaced: false,
+        pitch: .varied,
         weight: .bold,
         style: .oblique,
         family: .helvetica

@@ -2,8 +2,8 @@ public import ASCII
 public import Binary
 import Formatter
 import IEEE_754
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
-public import ISO_32000_Shared
 import Standard_Library_Extensions
 
 extension ISO.`32000`.`7`.`3`.COS {
@@ -34,8 +34,10 @@ extension ISO.`32000`.`7`.`3`.COS {
 
 extension ISO.`32000`.`7`.`3`.COS.Object {
 
-    public static func integer(_ value: Int) -> Self {
-        .integer(Int64(value))
+    @available(*, deprecated, message: "rewrite: .integer(Int64($0))")
+    @_disfavoredOverload
+    public static func integer(_ value: some BinaryInteger) -> Self {
+        .integer(Int64(clamping: value))
     }
 
     public static func name(_ value: String) -> Self? {

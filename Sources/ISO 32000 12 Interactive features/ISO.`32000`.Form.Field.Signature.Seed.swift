@@ -1,11 +1,11 @@
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 import RFC_3986
 
 extension ISO.`32000`.Form.Field.Signature {
 
     public struct Seed: Sendable, Hashable {
 
-        public var flags: SeedOptions
+        public var flags: Options
 
         public var filter: String?
 
@@ -22,7 +22,7 @@ extension ISO.`32000`.Form.Field.Signature {
         public var timeStampServer: String?
 
         public init(
-            flags: SeedOptions = [],
+            flags: Options = [],
             filter: String? = nil,
             subFilter: [String]? = nil,
             certConstraints: CertConstraints? = nil,

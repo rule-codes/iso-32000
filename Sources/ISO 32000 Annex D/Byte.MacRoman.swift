@@ -1,39 +1,8 @@
 public import Byte
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
 extension Byte {
 
-    @frozen
-    public struct MacRoman: Sendable {
-        public let byte: Byte
-
-        @inlinable
-        public init(_ byte: Byte) {
-            self.byte = byte
-        }
-    }
-}
-
-extension Byte.MacRoman {
-
-    @inlinable
-    public var decoded: Unicode.Scalar? {
-        ISO.`32000`.MacRomanEncoding.decode(byte)
-    }
-
-    @inlinable
-    public var isDefined: Bool {
-        ISO.`32000`.MacRomanEncoding.decode(byte) != nil
-    }
-}
-
-extension Byte.MacRoman {
-
-    public static let currency: Byte = Byte(bitPattern: 0xDB)
-
-    public static let nbsp: Byte = Byte(bitPattern: 0xCA)
-
-    public static let fi: Byte = Byte(bitPattern: 0xDE)
-
-    public static let fl: Byte = Byte(bitPattern: 0xDF)
+    @available(*, deprecated, message: "use ISO.`32000`.MacRomanEncoding.Code")
+    public typealias MacRoman = ISO.`32000`.MacRomanEncoding.Code
 }

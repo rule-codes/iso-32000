@@ -15,6 +15,7 @@ extension ISO.`32000`.Graphics.State {
         ISO.`32000`.Text.State
     >
 
+    @available(*, deprecated, message: "use ISO.`32000`.`8`.`4`.Graphics.State.Device.Dependent")
     public typealias DeviceDependent = ISO.`32000`.`8`.`4`.Graphics.State.Device.Dependent
 
     public typealias Stack<T: Sendable> = ISO.`32000`.`8`.`4`.Graphics.State.Stack<T>

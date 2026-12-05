@@ -1,8 +1,8 @@
 import Byte
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
 import ISO_32000_Annex_D
-public import ISO_32000_Shared
 import Ownership
 
 extension ISO.`32000`.`9`.`6`.Font {
@@ -18,7 +18,7 @@ extension ISO.`32000`.`9`.`6`.Font.Symbol {
         baseFontName: .symbol,
         resourceName: .f13,
         metrics: .symbol,
-        isMonospaced: false,
+        pitch: .varied,
         weight: .regular,
         style: .normal,
         family: .symbol

@@ -2,8 +2,9 @@ public import ASCII
 public import Binary
 import Formatter
 import IEEE_754
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
-public import ISO_32000_Shared
+public import Ordinal
 import Standard_Library_Extensions
 
 extension ISO.`32000`.`7`.`3`.`10` {
@@ -14,9 +15,16 @@ extension ISO.`32000`.`7`.`3`.`10` {
 
         public let generation: Int
 
-        public init(objectNumber: Int, generation: Int = 0) {
-            self.objectNumber = objectNumber
-            self.generation = generation
+        public init(objectNumber: Ordinal, generation: Cardinal = 0) {
+            self.objectNumber = Int(bitPattern: objectNumber)
+            self.generation = Int(clamping: generation)
+        }
+
+        @available(*, deprecated, message: "takes objectNumber: Ordinal, generation: Cardinal")
+        @_disfavoredOverload
+        public init(objectNumber: some BinaryInteger, generation: some BinaryInteger = Int.zero) {
+            self.objectNumber = Int(clamping: objectNumber)
+            self.generation = Int(clamping: generation)
         }
     }
 }

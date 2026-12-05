@@ -1,7 +1,8 @@
 internal import Binary
 public import Byte
+public import Cardinal
+public import ISO_32000_3_Terms_and_definitions
 public import ISO_32000_7_Syntax
-public import ISO_32000_Shared
 import Synchronization
 
 extension ISO.`32000`.`8`.`9` {
@@ -27,18 +28,39 @@ extension ISO.`32000`.`8`.`9` {
         public let id: UInt64
 
         public init(
-            pixelWidth: Int,
-            pixelHeight: Int,
+            pixelWidth: Cardinal,
+            pixelHeight: Cardinal,
             colorSpace: Color.Space,
-            bitsPerComponent: Int,
+            bitsPerComponent: Cardinal,
             filter: Filter,
             data: [Byte],
             softMask: [Byte]? = nil
         ) {
-            self.pixelWidth = pixelWidth
-            self.pixelHeight = pixelHeight
+            self.pixelWidth = Int(clamping: pixelWidth)
+            self.pixelHeight = Int(clamping: pixelHeight)
             self.colorSpace = colorSpace
-            self.bitsPerComponent = bitsPerComponent
+            self.bitsPerComponent = Int(clamping: bitsPerComponent)
+            self.filter = filter
+            self.data = data
+            self.softMask = softMask
+            self.id = Self.nextID()
+        }
+
+        @available(*, deprecated, message: "takes pixelWidth: Cardinal, pixelHeight: Cardinal, bitsPerComponent: Cardinal")
+        @_disfavoredOverload
+        public init(
+            pixelWidth: some BinaryInteger,
+            pixelHeight: some BinaryInteger,
+            colorSpace: Color.Space,
+            bitsPerComponent: some BinaryInteger,
+            filter: Filter,
+            data: [Byte],
+            softMask: [Byte]? = nil
+        ) {
+            self.pixelWidth = Int(clamping: pixelWidth)
+            self.pixelHeight = Int(clamping: pixelHeight)
+            self.colorSpace = colorSpace
+            self.bitsPerComponent = Int(clamping: bitsPerComponent)
             self.filter = filter
             self.data = data
             self.softMask = softMask

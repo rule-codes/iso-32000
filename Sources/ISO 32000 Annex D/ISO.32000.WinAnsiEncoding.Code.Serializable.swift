@@ -1,7 +1,7 @@
 public import Byte
-import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
-extension Byte.WinAnsi {
+extension ISO.`32000`.WinAnsiEncoding.Code {
 
     public protocol Serializable: Sendable {
 
@@ -21,7 +21,7 @@ extension Byte.WinAnsi {
     }
 }
 
-extension Byte.WinAnsi.Serializable where Context == Void {
+extension ISO.`32000`.WinAnsiEncoding.Code.Serializable where Context == Void {
 
     @inlinable
     public init<Bytes: Swift::Collection>(winAnsi bytes: Bytes) throws(Error)

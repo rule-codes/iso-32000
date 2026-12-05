@@ -1,9 +1,9 @@
 public import Byte
 public import ISO_14496_22
+public import ISO_32000_3_Terms_and_definitions
 public import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
 public import ISO_32000_Annex_D
-public import ISO_32000_Shared
 public import Ownership
 
 extension ISO.`32000`.`9`.`6` {
@@ -12,6 +12,32 @@ extension ISO.`32000`.`9`.`6` {
 
         private let _storage: Ownership.Immutable<Storage>
 
+        public init(
+            baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
+            resourceName: ISO.`32000`.`7`.`3`.COS.Name,
+            metrics: ISO.`32000`.`9`.`8`.Metrics,
+            pitch: Pitch,
+            weight: Weight,
+            style: Style,
+            family: Family,
+            embeddedSource: Embedded? = nil
+        ) {
+            self._storage = Ownership.Immutable(
+                Storage(
+                    baseFontName: baseFontName,
+                    resourceName: resourceName,
+                    metrics: metrics,
+                    isMonospaced: pitch == .fixed,
+                    weight: weight,
+                    style: style,
+                    family: family,
+                    embeddedSource: embeddedSource
+                )
+            )
+        }
+
+        @available(*, deprecated, message: "takes pitch: .fixed or .varied")
+        @_disfavoredOverload
         public init(
             baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
             resourceName: ISO.`32000`.`7`.`3`.COS.Name,
@@ -53,7 +79,7 @@ extension ISO.`32000`.`9`.`6`.Font {
             baseFontName: try ISO.`32000`.`7`.`3`.COS.Name(sanitizedName),
             resourceName: resourceName,
             metrics: embedded.metrics,
-            isMonospaced: embedded.isMonospaced,
+            pitch: embedded.isMonospaced ? .fixed : .varied,
             weight: weight,
             style: style,
             family: .custom,

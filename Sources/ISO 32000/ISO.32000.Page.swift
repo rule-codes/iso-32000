@@ -69,6 +69,7 @@ extension ISO.`32000`.Page {
 
     public typealias Boundary = ISO.`32000`.`12`.`2`.Boundary
 
+    @available(*, deprecated, message: "use ISO.`32000`.`12`.`2`.PageRange")
     public typealias Range = ISO.`32000`.`12`.`2`.PageRange
 
     public static func empty(size: ISO.`32000`.UserSpace.Rectangle = .a4) -> Self {

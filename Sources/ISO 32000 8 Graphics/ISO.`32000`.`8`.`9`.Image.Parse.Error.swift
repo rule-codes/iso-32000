@@ -1,7 +1,7 @@
 internal import Binary
 import Byte
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_7_Syntax
-public import ISO_32000_Shared
 import Synchronization
 
 extension ISO.`32000`.`8`.`9`.Image.Parse {

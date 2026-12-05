@@ -1,6 +1,7 @@
 import Byte
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_7_Syntax
-public import ISO_32000_Shared
+public import Ordinal
 
 extension ISO.`32000`.Signature {
 
@@ -11,11 +12,21 @@ extension ISO.`32000`.Signature {
         public var ur3: Int?
 
         public init(
-            docMDP: Int? = nil,
-            ur3: Int? = nil
+            docMDP: Ordinal? = nil,
+            ur3: Ordinal? = nil
         ) {
-            self.docMDP = docMDP
-            self.ur3 = ur3
+            self.docMDP = docMDP.map { Int(bitPattern: $0) }
+            self.ur3 = ur3.map { Int(bitPattern: $0) }
+        }
+
+        @available(*, deprecated, message: "takes docMDP: Ordinal, ur3: Ordinal")
+        @_disfavoredOverload
+        public init(
+            docMDP: (some BinaryInteger)? = Int?.none,
+            ur3: (some BinaryInteger)? = Int?.none
+        ) {
+            self.docMDP = docMDP.map { Int(clamping: $0) }
+            self.ur3 = ur3.map { Int(clamping: $0) }
         }
     }
 }

@@ -1,4 +1,5 @@
-public import ISO_32000_Shared
+public import Cardinal
+public import ISO_32000_3_Terms_and_definitions
 import RFC_3986
 
 extension ISO.`32000`.Form.Field {
@@ -19,14 +20,32 @@ extension ISO.`32000`.Form.Field {
 
         public init(
             flags: Options = [],
-            maxLength: Int? = nil,
+            maxLength: Cardinal? = nil,
             defaultAppearance: String? = nil,
             quadding: ISO.`32000`.Form.Quadding = .left,
             richText: String? = nil,
             defaultStyle: String? = nil
         ) {
             self.flags = flags
-            self.maxLength = maxLength
+            self.maxLength = maxLength.map { Int(clamping: $0) }
+            self.defaultAppearance = defaultAppearance
+            self.quadding = quadding
+            self.richText = richText
+            self.defaultStyle = defaultStyle
+        }
+
+        @available(*, deprecated, message: "takes maxLength: Cardinal")
+        @_disfavoredOverload
+        public init(
+            flags: Options = [],
+            maxLength: (some BinaryInteger)? = Int?.none,
+            defaultAppearance: String? = nil,
+            quadding: ISO.`32000`.Form.Quadding = .left,
+            richText: String? = nil,
+            defaultStyle: String? = nil
+        ) {
+            self.flags = flags
+            self.maxLength = maxLength.map { Int(clamping: $0) }
             self.defaultAppearance = defaultAppearance
             self.quadding = quadding
             self.richText = richText

@@ -1,5 +1,5 @@
 public import Byte
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000` {
 
@@ -142,6 +142,25 @@ extension Array where Element == Byte {
     public init<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,
         encoding: E.Type,
+        fallback: ISO.`32000`.Fallback,
+        controls: ISO.`32000`.Controls = .encoded
+    ) throws(ISO.`32000`.Unencodable) {
+        let encoded = Self.encoded(
+            string,
+            encoding: encoding,
+            withFallback: fallback == .enabled,
+            preservingControlChars: controls == .preserved
+        )
+        guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
+        self = encoded.bytes
+    }
+
+    @available(*, deprecated, message: "takes fallback: .enabled or .disabled, and controls: .preserved or .encoded")
+    @_disfavoredOverload
+    @inlinable
+    public init<E: ISO.`32000`.Encoding>(
+        _ string: some StringProtocol,
+        encoding: E.Type,
         withFallback: Bool,
         preservingControlChars: Bool = false
     ) throws(ISO.`32000`.Unencodable) {
@@ -217,6 +236,26 @@ extension String {
         self.init(scalars)
     }
 
+    @inlinable
+    public init<E: ISO.`32000`.Encoding, Bytes: Swift::Collection>(
+        _ bytes: Bytes,
+        encoding: E.Type,
+        replacement: ISO.`32000`.Replacement
+    ) where Bytes.Element == Byte {
+        var scalars = String.UnicodeScalarView()
+        scalars.reserveCapacity(bytes.count)
+        for byte in bytes {
+            if let scalar = E.decode(byte) {
+                scalars.append(scalar)
+            } else if replacement == .enabled {
+                scalars.append("\u{FFFD}")
+            }
+        }
+        self.init(scalars)
+    }
+
+    @available(*, deprecated, message: "rewrite: String($0, encoding: $1, replacement: $2 ? .enabled : .disabled)")
+    @_disfavoredOverload
     @inlinable
     public init<E: ISO.`32000`.Encoding, Bytes: Swift::Collection>(
         _ bytes: Bytes,

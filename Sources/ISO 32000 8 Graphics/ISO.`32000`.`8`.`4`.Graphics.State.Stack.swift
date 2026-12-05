@@ -1,5 +1,5 @@
 public import Geometry
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 import Interval
 public import Numeric
 import Quantizer
@@ -54,7 +54,7 @@ where State: Hashable {}
 extension ISO.`32000`.`8`.`4`.Graphics.State.Stack {
     @inlinable
     public mutating func concatenate<TextState>(
-        _ transform: ISO.`32000`.Transform<ISO_32000_Shared::UserSpace>
+        _ transform: ISO.`32000`.Transform<ISO_32000_3_Terms_and_definitions::UserSpace>
     ) where State == ISO.`32000`.`8`.`4`.Graphics.State.Device.Independent<TextState> {
         precondition(
             transform[2, 0] == 0 && transform[2, 1] == 0 && transform[2, 2] == 1,

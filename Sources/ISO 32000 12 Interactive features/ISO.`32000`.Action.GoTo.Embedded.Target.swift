@@ -1,4 +1,5 @@
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
+public import Ordinal
 import RFC_3986
 
 extension ISO.`32000`.Action.GoTo.Embedded {
@@ -18,14 +19,30 @@ extension ISO.`32000`.Action.GoTo.Embedded {
         public init(
             relation: Relation,
             name: String? = nil,
-            pageNumber: Int? = nil,
-            annotationIndex: Int? = nil,
+            pageNumber: Ordinal? = nil,
+            annotationIndex: Ordinal? = nil,
             next: Target? = nil
         ) {
             self.relation = relation
             self.name = name
-            self.pageNumber = pageNumber
-            self.annotationIndex = annotationIndex
+            self.pageNumber = pageNumber.map { Int(bitPattern: $0) }
+            self.annotationIndex = annotationIndex.map { Int(bitPattern: $0) }
+            self.next = next.map { ISO.`32000`.Action.Box($0) }
+        }
+
+        @available(*, deprecated, message: "takes pageNumber: Ordinal, annotationIndex: Ordinal")
+        @_disfavoredOverload
+        public init(
+            relation: Relation,
+            name: String? = nil,
+            pageNumber: (some BinaryInteger)? = Int?.none,
+            annotationIndex: (some BinaryInteger)? = Int?.none,
+            next: Target? = nil
+        ) {
+            self.relation = relation
+            self.name = name
+            self.pageNumber = pageNumber.map { Int(clamping: $0) }
+            self.annotationIndex = annotationIndex.map { Int(clamping: $0) }
             self.next = next.map { ISO.`32000`.Action.Box($0) }
         }
     }

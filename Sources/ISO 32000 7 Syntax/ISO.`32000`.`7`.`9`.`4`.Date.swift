@@ -1,4 +1,4 @@
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000`.`7`.`9`.`4` {
 
@@ -11,19 +11,19 @@ extension ISO.`32000`.`7`.`9`.`4` {
         public var second: Int
 
         public init(
-            year: Int,
-            month: Int,
-            day: Int,
-            hour: Int = 0,
-            minute: Int = 0,
-            second: Int = 0
+            year: some BinaryInteger,
+            month: some BinaryInteger,
+            day: some BinaryInteger,
+            hour: some BinaryInteger = Int.zero,
+            minute: some BinaryInteger = Int.zero,
+            second: some BinaryInteger = Int.zero
         ) {
-            self.year = year
-            self.month = month
-            self.day = day
-            self.hour = hour
-            self.minute = minute
-            self.second = second
+            self.year = Int(clamping: year)
+            self.month = Int(clamping: month)
+            self.day = Int(clamping: day)
+            self.hour = Int(clamping: hour)
+            self.minute = Int(clamping: minute)
+            self.second = Int(clamping: second)
         }
     }
 }

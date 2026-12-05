@@ -1,7 +1,8 @@
 public import Byte
+import Cardinal
+public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_8_Graphics
 public import ISO_32000_Annex_D
-public import ISO_32000_Shared
 
 extension ISO.`32000`.`9`.`8`.Metrics {
 
@@ -20,6 +21,6 @@ extension ISO.`32000`.`9`.`8`.Metrics.Glyph {
     public func width(
         atSize fontSize: ISO.`32000`.UserSpace.Size<1>
     ) throws(ISO.`32000`.Unencodable) -> ISO.`32000`.UserSpace.Width {
-        try width.scaled(by: fontSize, unitsPerEm: metrics.unitsPerEm)
+        try width.scaled(by: fontSize, unitsPerEm: Cardinal(UInt(clamping: metrics.unitsPerEm)))
     }
 }

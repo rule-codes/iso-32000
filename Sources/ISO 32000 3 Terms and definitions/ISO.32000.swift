@@ -9,7 +9,7 @@ extension ISO {
 
 extension ISO.`32000` {
 
-    public typealias UserSpace = Geometry<Double, ISO_32000_Shared.UserSpace>
+    public typealias UserSpace = Geometry<Double, ISO_32000_3_Terms_and_definitions.UserSpace>
 }
 
 extension UserSpace {
@@ -19,7 +19,7 @@ extension UserSpace {
 
 extension ISO.`32000`.UserSpace {
 
-    public typealias Coordinate = ISO.`32000`.Point<ISO_32000_Shared.UserSpace>
+    public typealias Coordinate = ISO.`32000`.Point<ISO_32000_3_Terms_and_definitions.UserSpace>
 }
 
 extension ISO.`32000`.UserSpace.Rectangle {

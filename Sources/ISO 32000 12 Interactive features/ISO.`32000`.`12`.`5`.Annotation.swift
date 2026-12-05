@@ -1,7 +1,8 @@
 public import Geometry
+public import ISO_32000_3_Terms_and_definitions
 public import ISO_32000_7_Syntax
 public import ISO_32000_8_Graphics
-public import ISO_32000_Shared
+public import Ordinal
 public import RFC_3986
 public import RFC_5646
 
@@ -47,7 +48,7 @@ extension ISO.`32000`.`12`.`5` {
             modificationDate: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
             border: Border? = nil,
             color: Color? = nil,
-            structParent: Int? = nil,
+            structParent: Ordinal? = nil,
             fillOpacity: Double? = nil,
             strokeOpacity: Double? = nil,
             blendMode: ISO.`32000`.`8`.`4`.Graphics.State.Blend.Mode? = nil,
@@ -64,7 +65,43 @@ extension ISO.`32000`.`12`.`5` {
             self.flags = flags
             self.border = border
             self.color = color
-            self.structParent = structParent
+            self.structParent = structParent.map { Int(bitPattern: $0) }
+            self.fillOpacity = fillOpacity
+            self.strokeOpacity = strokeOpacity
+            self.blendMode = blendMode
+            self.language = language
+            self.appearance = appearance
+            self.appearanceState = appearanceState
+        }
+
+        @available(*, deprecated, message: "takes structParent: Ordinal")
+        @_disfavoredOverload
+        public init(
+            rect: ISO.`32000`.UserSpace.Rectangle,
+            content: Content,
+            contents: String? = nil,
+            name: String? = nil,
+            modificationDate: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
+            border: Border? = nil,
+            color: Color? = nil,
+            structParent: (some BinaryInteger)? = Int?.none,
+            fillOpacity: Double? = nil,
+            strokeOpacity: Double? = nil,
+            blendMode: ISO.`32000`.`8`.`4`.Graphics.State.Blend.Mode? = nil,
+            language: IETF.RFC.`5646`.Tag? = nil,
+            appearance: ISO.`32000`.`12`.`5`.Appearance? = nil,
+            appearanceState: String? = nil,
+            flags: Options = []
+        ) {
+            self.rect = rect
+            self.content = content
+            self.contents = contents
+            self.name = name
+            self.modificationDate = modificationDate
+            self.flags = flags
+            self.border = border
+            self.color = color
+            self.structParent = structParent.map { Int(clamping: $0) }
             self.fillOpacity = fillOpacity
             self.strokeOpacity = strokeOpacity
             self.blendMode = blendMode

@@ -1,7 +1,7 @@
 public import Byte
-import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
-extension Byte.ZapfDingbats {
+extension ISO.`32000`.ZapfDingbatsEncoding.Code {
 
     public protocol Serializable: Sendable {
         associatedtype Error: Swift::Error
@@ -19,7 +19,7 @@ extension Byte.ZapfDingbats {
     }
 }
 
-extension Byte.ZapfDingbats.Serializable where Context == Void {
+extension ISO.`32000`.ZapfDingbatsEncoding.Code.Serializable where Context == Void {
     @inlinable
     public init<Bytes: Swift::Collection>(zapfDingbats bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {

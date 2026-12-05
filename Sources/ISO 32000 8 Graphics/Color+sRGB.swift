@@ -1,5 +1,5 @@
 public import IEC_61966
-public import ISO_32000_Shared
+public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000`.`8`.`6`.Color {
 

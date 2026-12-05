@@ -1,6 +1,6 @@
 import Byte
 import Foundation
-import ISO_32000_Shared
+import ISO_32000_3_Terms_and_definitions
 import Testing
 
 @testable import ISO_32000_Annex_D
@@ -62,7 +62,7 @@ struct `ISO.32000.Encoding Tests` {
 
         @Test
         func `Roundtrip encode-decode for WinAnsi ASCII`() {
-            for raw: UInt8 in 0x20...0x7E {
+            (UInt8(0x20)...0x7E).forEach { raw in
                 let byte = Byte(raw)
                 if let scalar = ISO.`32000`.WinAnsiEncoding.decode(byte) {
                     let encoded = ISO.`32000`.WinAnsiEncoding.encode(scalar)
@@ -88,26 +88,26 @@ struct `ISO.32000.Encoding Tests` {
         @Test
         func `String init with replacement from bytes`() {
             let bytes: [Byte] = [0x48, 0x65, 0x6C, 0x6C, 0x6F].map(Byte.init(bitPattern:))
-            let decoded = String(winAnsi: bytes, withReplacement: true)
+            let decoded = String(winAnsi: bytes, replacement: .enabled)
             #expect(decoded == "Hello")
         }
 
         @Test
         func `Replacement decodes an undefined byte to U+FFFD, no replacement drops it`() {
             let bytes: [Byte] = [0x41, 0x81, 0x42].map(Byte.init(bitPattern:))
-            #expect(String(winAnsi: bytes, withReplacement: true) == "A\u{FFFD}B")
-            #expect(String(winAnsi: bytes, withReplacement: false) == "AB")
+            #expect(String(winAnsi: bytes, replacement: .enabled) == "A\u{FFFD}B")
+            #expect(String(winAnsi: bytes, replacement: .disabled) == "AB")
         }
 
         @Test
         func `Fallback substitutes a look-alike, and a character neither holds throws`() throws {
             let ascii: (String) -> [Byte] = { $0.utf8.map(Byte.init(bitPattern:)) }
-            #expect(try [Byte](winAnsi: "a\u{2192}b", withFallback: true) == ascii("a->b"))
+            #expect(try [Byte](winAnsi: "a\u{2192}b", fallback: .enabled) == ascii("a->b"))
             #expect(throws: ISO.`32000`.Unencodable(["\u{2192}"])) {
-                try [Byte](winAnsi: "a\u{2192}b", withFallback: false)
+                try [Byte](winAnsi: "a\u{2192}b", fallback: .disabled)
             }
             #expect(throws: ISO.`32000`.Unencodable(["\u{4E00}", "\u{0416}"])) {
-                try [Byte](winAnsi: "\u{4E00}a\u{0416}\u{4E00}", withFallback: true)
+                try [Byte](winAnsi: "\u{4E00}a\u{0416}\u{4E00}", fallback: .enabled)
             }
         }
 
@@ -116,7 +116,7 @@ struct `ISO.32000.Encoding Tests` {
             let text = "x \u{2192} \u{2713}"
             #expect(
                 try ISO.`32000`.WinAnsiEncoding.encodeWithFallback(text.unicodeScalars)
-                    == [Byte](winAnsi: text, withFallback: true)
+                    == [Byte](winAnsi: text, fallback: .enabled)
             )
         }
     }
@@ -443,9 +443,9 @@ extension `ISO.32000.MacExpertEncoding Tests` {
 
         @Test
         func `Every defined byte round-trips through encode`() {
-            for byte in 0...255 {
+            (0...255).forEach { byte in
                 let b = Byte(bitPattern: UInt8(byte))
-                guard let scalar = ISO.`32000`.MacExpertEncoding.decode(b) else { continue }
+                guard let scalar = ISO.`32000`.MacExpertEncoding.decode(b) else { return }
                 #expect(ISO.`32000`.MacExpertEncoding.encode(scalar) == b)
             }
         }
@@ -614,23 +614,23 @@ extension `ISO.32000.Encoding Tests` {
 
         @Test(
             arguments: [
-                (Byte.PDFDoc.quotesinglbase, "\u{201A}"),
-                (Byte.PDFDoc.quotedblbase, "\u{201E}"),
-                (Byte.PDFDoc.quotedblleft, "\u{201C}"),
-                (Byte.PDFDoc.quotedblright, "\u{201D}"),
-                (Byte.PDFDoc.quoteleft, "\u{2018}"),
-                (Byte.PDFDoc.quoteright, "\u{2019}"),
-                (Byte.PDFDoc.trademark, "\u{2122}"),
-                (Byte.PDFDoc.fi, "\u{FB01}"),
-                (Byte.PDFDoc.fl, "\u{FB02}"),
-                (Byte.PDFDoc.OE, "\u{0152}"),
-                (Byte.PDFDoc.Scaron, "\u{0160}"),
-                (Byte.PDFDoc.Ydieresis, "\u{0178}"),
-                (Byte.PDFDoc.oe, "\u{0153}"),
-                (Byte.PDFDoc.scaron, "\u{0161}"),
-                (Byte.PDFDoc.bullet, "\u{2022}"),
-                (Byte.PDFDoc.perthousand, "\u{2030}"),
-                (Byte.PDFDoc.euro, "\u{20AC}"),
+                (ISO.`32000`.PDFDocEncoding.Code.quotesinglbase, "\u{201A}"),
+                (ISO.`32000`.PDFDocEncoding.Code.quotedblbase, "\u{201E}"),
+                (ISO.`32000`.PDFDocEncoding.Code.quotedblleft, "\u{201C}"),
+                (ISO.`32000`.PDFDocEncoding.Code.quotedblright, "\u{201D}"),
+                (ISO.`32000`.PDFDocEncoding.Code.quoteleft, "\u{2018}"),
+                (ISO.`32000`.PDFDocEncoding.Code.quoteright, "\u{2019}"),
+                (ISO.`32000`.PDFDocEncoding.Code.trademark, "\u{2122}"),
+                (ISO.`32000`.PDFDocEncoding.Code.fi, "\u{FB01}"),
+                (ISO.`32000`.PDFDocEncoding.Code.fl, "\u{FB02}"),
+                (ISO.`32000`.PDFDocEncoding.Code.OE, "\u{0152}"),
+                (ISO.`32000`.PDFDocEncoding.Code.Scaron, "\u{0160}"),
+                (ISO.`32000`.PDFDocEncoding.Code.Ydieresis, "\u{0178}"),
+                (ISO.`32000`.PDFDocEncoding.Code.oe, "\u{0153}"),
+                (ISO.`32000`.PDFDocEncoding.Code.scaron, "\u{0161}"),
+                (ISO.`32000`.PDFDocEncoding.Code.bullet, "\u{2022}"),
+                (ISO.`32000`.PDFDocEncoding.Code.perthousand, "\u{2030}"),
+                (ISO.`32000`.PDFDocEncoding.Code.euro, "\u{20AC}"),
             ] as [(Byte, Unicode.Scalar)]
         )
         func `PDFDoc constant decodes to its glyph`(_ byte: Byte, _ scalar: Unicode.Scalar) {
@@ -639,16 +639,16 @@ extension `ISO.32000.Encoding Tests` {
 
         @Test(
             arguments: [
-                (Byte.ZapfDingbats.scissors, "\u{2701}"),
-                (Byte.ZapfDingbats.writingHand, "\u{270D}"),
-                (Byte.ZapfDingbats.checkmark, "\u{2713}"),
-                (Byte.ZapfDingbats.ballotX, "\u{2717}"),
-                (Byte.ZapfDingbats.blackStar, "\u{2605}"),
-                (Byte.ZapfDingbats.club, "\u{2663}"),
-                (Byte.ZapfDingbats.diamond, "\u{2666}"),
-                (Byte.ZapfDingbats.heart, "\u{2665}"),
-                (Byte.ZapfDingbats.spade, "\u{2660}"),
-                (Byte.ZapfDingbats.arrowRight, "\u{2192}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.scissors, "\u{2701}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.writingHand, "\u{270D}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.checkmark, "\u{2713}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.ballotX, "\u{2717}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.blackStar, "\u{2605}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.club, "\u{2663}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.diamond, "\u{2666}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.heart, "\u{2665}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.spade, "\u{2660}"),
+                (ISO.`32000`.ZapfDingbatsEncoding.Code.arrowRight, "\u{2192}"),
             ] as [(Byte, Unicode.Scalar)]
         )
         func `ZapfDingbats constant decodes to its glyph`(_ byte: Byte, _ scalar: Unicode.Scalar) {
