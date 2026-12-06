@@ -136,6 +136,7 @@ extension ISO.`32000`.COS.StringValue {
 
             let dataBytes = bytes.dropFirst(2)
             var codeUnits: [UInt16] = []
+            codeUnits.reserveCapacity(dataBytes.count / 2)
             var iterator = dataBytes.makeIterator()
             while let hi = iterator.next(), let lo = iterator.next() {
                 codeUnits.append(UInt16(hi.underlying) << 8 | UInt16(lo.underlying))

@@ -13,7 +13,7 @@ extension ISO.`32000`.Font {
 
         private let defaultWidth: ISO.`32000`.FontDesign.Width
 
-        private let winAnsiByteWidths: [ISO.`32000`.FontDesign.Width]
+        private let winAnsiByteWidths: InlineArray<256, ISO.`32000`.FontDesign.Width>
 
         public let ascender: ISO.`32000`.FontDesign.Height
 
@@ -49,7 +49,7 @@ extension ISO.`32000`.Font {
             self.leading = ISO.`32000`.FontDesign.Height(Int(clamping: leading))
             self.unitsPerEm = Int(clamping: unitsPerEm)
 
-            var byteWidths = [ISO.`32000`.FontDesign.Width](repeating: typedDefaultWidth, count: 256)
+            var byteWidths = InlineArray<256, ISO.`32000`.FontDesign.Width>(repeating: typedDefaultWidth)
             let bytes = UInt8.min...UInt8.max
             for byte in bytes {
 

@@ -135,8 +135,10 @@ extension ISO.`32000`.Writer {
         }
 
         var contentRefs: [[ISO.`32000`.COS.IndirectReference]] = []
+        contentRefs.reserveCapacity(document.pages.count)
         for page in document.pages {
             var pageContentRefs: [ISO.`32000`.COS.IndirectReference] = []
+            pageContentRefs.reserveCapacity(page.contents.count)
             for content in page.contents {
                 let objNum = state.nextObjectNumber()
                 pageContentRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum))))
@@ -164,14 +166,17 @@ extension ISO.`32000`.Writer {
         let pagesRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: pagesObjNum)))
 
         var pageRefs: [ISO.`32000`.COS.IndirectReference] = []
+        pageRefs.reserveCapacity(document.pages.count)
         for _ in document.pages {
             let objNum = state.nextObjectNumber()
             pageRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum))))
         }
 
         var annotRefs: [[ISO.`32000`.COS.IndirectReference]] = []
+        annotRefs.reserveCapacity(document.pages.count)
         for page in document.pages {
             var pageAnnotRefs: [ISO.`32000`.COS.IndirectReference] = []
+            pageAnnotRefs.reserveCapacity(page.annotations.count)
             for annotation in page.annotations {
                 let objNum = state.nextObjectNumber()
                 pageAnnotRefs.append(ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum))))
@@ -489,8 +494,14 @@ extension ISO.`32000`.Writer {
         let outlineObjNum = state.nextObjectNumber()
         let outlineRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: outlineObjNum)))
 
+        func itemCount(_ items: [ISO.`32000`.Outline.Item]) -> Int {
+            items.reduce(items.count) { total, item in total + itemCount(item.children) }
+        }
+        let totalItems = itemCount(outline.items)
         var itemObjNums: [Int] = []
+        itemObjNums.reserveCapacity(totalItems)
         var allItems: [ISO.`32000`.Outline.Item] = []
+        allItems.reserveCapacity(totalItems)
 
         func assignObjectNumbers(_ items: [ISO.`32000`.Outline.Item]) {
             for item in items {
@@ -505,11 +516,13 @@ extension ISO.`32000`.Writer {
         assignObjectNumbers(outline.items)
 
         var flatItems: [OutlineFlatItem] = []
+        flatItems.reserveCapacity(totalItems)
         var currentIndex = 0
 
         func buildFlatList(_ items: [ISO.`32000`.Outline.Item], parentObjNum: Int) {
 
             var siblingObjNums: [Int] = []
+            siblingObjNums.reserveCapacity(items.count)
             var tempIndex = currentIndex
             for item in items {
                 siblingObjNums.append(itemObjNums[tempIndex])
@@ -821,7 +834,7 @@ extension ISO.`32000`.Writer {
 
         let stream = ISO.`32000`.COS.Stream(
             dictionary: dictionary,
-            data: Array(content.utf8).map(Byte.init(bitPattern:))
+            data: content.utf8.map(Byte.init(bitPattern:))
         )
         state.objectOffsets[objectNumber] = buffer.count - state.origin
         writeIndirectObject(objectNumber, object: .stream(stream), into: &buffer)
@@ -1030,9 +1043,10 @@ extension ISO.`32000`.Writer {
         fontDict[.firstChar] = .integer(Int64(firstChar))
         fontDict[.lastChar] = .integer(Int64(lastChar))
 
-        var widthsArray: [ISO.`32000`.COS.Object] = []
-        let unitsPerEm = embedded.metrics.unitsPerEm
         let charCodes = firstChar...lastChar
+        var widthsArray: [ISO.`32000`.COS.Object] = []
+        widthsArray.reserveCapacity(charCodes.count)
+        let unitsPerEm = embedded.metrics.unitsPerEm
         for charCode in charCodes {
             let codePoint =
                 ISO.`32000`.WinAnsiEncoding.decode(Byte(UInt8(charCode)))?.value ?? UInt32(charCode)

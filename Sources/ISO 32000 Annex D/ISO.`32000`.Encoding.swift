@@ -32,6 +32,7 @@ extension ISO.`32000`.Encoding {
         _ scalars: Scalars
     ) -> [Byte]? where Scalars.Element == Unicode.Scalar {
         var result: [Byte] = []
+        result.reserveCapacity(scalars.underestimatedCount)
         for scalar in scalars {
             guard let byte = encode(scalar) else { return nil }
             result.append(byte)
@@ -128,6 +129,7 @@ extension Array where Element == Byte {
         encoding: E.Type
     ) {
         var result: [Byte] = []
+        result.reserveCapacity(string.utf8.count)
         // swift-linter:disable:next string utf8 scanning
         // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
         for scalar in string.unicodeScalars {
@@ -202,6 +204,7 @@ extension Array where Element == Byte {
         preservingControlChars: Bool
     ) -> (bytes: [Byte], unencodable: [Unicode.Scalar]) where Scalars.Element == Unicode.Scalar {
         var result: [Byte] = []
+        result.reserveCapacity(scalars.underestimatedCount)
         var unencodable: [Unicode.Scalar] = []
         for scalar in scalars {
             let value = scalar.value
@@ -213,6 +216,7 @@ extension Array where Element == Byte {
             } else if withFallback, let fallback = ISO.`32000`.unicodeFallbackMap[value] {
                 result.append(contentsOf: fallback)
             } else if !unencodable.contains(scalar) {
+                if unencodable.isEmpty { unencodable.reserveCapacity(scalars.underestimatedCount) }
                 unencodable.append(scalar)
             }
         }

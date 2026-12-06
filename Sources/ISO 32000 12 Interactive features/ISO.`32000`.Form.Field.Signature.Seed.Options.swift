@@ -42,4 +42,3 @@ extension ISO.`32000`.Form.Field.Signature.Seed.Options {
         rawValue: 1 << 6
     )
 }
-

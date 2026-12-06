@@ -11,4 +11,3 @@ extension ISO.`32000`.Signature.Dictionary {
         case docTimeStamp = "DocTimeStamp"
     }
 }
-

@@ -25,7 +25,9 @@ extension ISO.`32000`.Outline {
         guard !headings.isEmpty else { return Root() }
 
         var rootItems: [Item] = []
+        rootItems.reserveCapacity(headings.count)
         var stack: [(level: Int, item: Item)] = []
+        stack.reserveCapacity(headings.count)
 
         for heading in headings {
             let destination = ISO.`32000`.Destination.xyz(

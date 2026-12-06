@@ -25,8 +25,8 @@ extension ISO.`32000`.`7`.`3`.Table.`3` {
     ]
 
     @usableFromInline
-    internal static let escapeCharLookup: [Byte] = {
-        var table = [Byte](repeating: Byte(bitPattern: 0), count: 256)
+    internal static let escapeCharLookup: InlineArray<256, Byte> = {
+        var table = InlineArray<256, Byte>(repeating: Byte(bitPattern: 0))
         table[Int(UInt8.ascii.lf)] = .ascii.n
         table[Int(UInt8.ascii.cr)] = .ascii.r
         table[Int(UInt8.ascii.htab)] = .ascii.t
