@@ -111,6 +111,7 @@ let package = Package(
         .target(
             name: "ISO 32000 3 Terms and definitions",
             dependencies: [
+                .product(name: "Space", package: "space"),
                 .product(name: "ISO", package: "iso"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Quantizer", package: "quantizer"),
@@ -121,6 +122,7 @@ let package = Package(
         .target(
             name: "ISO 32000 7 Syntax",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 Annex D"),
@@ -134,6 +136,8 @@ let package = Package(
         .target(
             name: "ISO 32000 8 Graphics",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Quantizer", package: "quantizer"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
@@ -155,6 +159,8 @@ let package = Package(
         .target(
             name: "ISO 32000 9 Text",
             dependencies: [
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "Space", package: "space"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
@@ -168,6 +174,10 @@ let package = Package(
         .target(
             name: "ISO 32000 12 Interactive features",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "IEC 61966", package: "iec-61966"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
@@ -179,6 +189,8 @@ let package = Package(
         .target(
             name: "ISO 32000 14 Document interchange",
             dependencies: [
+                .target(name: "ISO 32000 3 Terms and definitions"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .product(
@@ -199,6 +211,8 @@ let package = Package(
         .target(
             name: "ISO 32000",
             dependencies: [
+                .target(name: "ISO 32000 3 Terms and definitions"),
+                .product(name: "Ownership", package: "ownership"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "ISO 32000 7 Syntax"),
                 .target(name: "ISO 32000 8 Graphics"),
@@ -231,6 +245,7 @@ let package = Package(
         .target(
             name: "ISO 32000 Flate",
             dependencies: [
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "ISO 32000"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
@@ -241,6 +256,8 @@ let package = Package(
         .testTarget(
             name: "ISO 32000 Annex D Tests",
             dependencies: [
+                .target(name: "ISO 32000 3 Terms and definitions"),
+                .target(name: "ISO 32000 Annex D"),
                 .target(name: "ISO 32000"),
                 .product(name: "Byte", package: "byte"),
             ]
@@ -248,6 +265,8 @@ let package = Package(
         .testTarget(
             name: "ISO 32000 Tests",
             dependencies: [
+                .target(name: "ISO 32000 7 Syntax"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .target(name: "ISO 32000"),
                 .target(name: "ISO 32000 9 Text"),
                 .target(name: "ISO 32000 Flate"),
