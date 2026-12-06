@@ -1,6 +1,6 @@
 public import Geometry
 public import ISO
-import Quantizer
+public import Quantizer
 internal import Space
 
 extension ISO {
@@ -9,17 +9,19 @@ extension ISO {
 
 extension ISO.`32000` {
 
-    public typealias UserSpace = Geometry<Double, ISO_32000_3_Terms_and_definitions.UserSpace>
+    public enum Space: Quantizable {}
+
+    public typealias UserSpace = Geometry<Double, ISO.`32000`.Space>
 }
 
-extension UserSpace {
+extension ISO.`32000`.Space {
     public typealias Scalar = Double
     public static var quantum: Double { 0.01 }
 }
 
 extension ISO.`32000`.UserSpace {
 
-    public typealias Coordinate = ISO.`32000`.Point<ISO_32000_3_Terms_and_definitions.UserSpace>
+    public typealias Coordinate = ISO.`32000`.UserSpace.Point<2>
 }
 
 extension ISO.`32000`.UserSpace.Rectangle {

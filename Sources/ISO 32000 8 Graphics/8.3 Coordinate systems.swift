@@ -8,17 +8,6 @@ extension ISO.`32000`.`8` {
     public enum `3` {}
 }
 
-extension ISO.`32000`.`8`.`3` {
-}
-
-extension ISO.`32000`.`8`.`3`.`2` {
-}
-
-extension ISO.`32000`.`8`.`3`.`2`.`3` {
-
-    public typealias UserSpace = ISO.`32000`.UserSpace
-}
-
 extension ISO.`32000`.UserSpace.Length {
 
     public static let inch: Self = .quantized(72)
@@ -79,7 +68,7 @@ extension ISO.`32000`.UserSpace.Height {
     public static func pixels(_ value: Double, dpi: Double = 96) -> Self { Self.quantized(value * 72 / dpi) }
 }
 
-extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
+extension ISO.`32000`.UserSpace.Rectangle {
 
     public static let a4 = Self(
         x: .quantized(0),
@@ -114,7 +103,7 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
     )
 }
 
-extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
+extension ISO.`32000`.UserSpace.Rectangle {
 
     public var landscape: Self {
 
@@ -122,8 +111,8 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
         var result = self
 
         result.halfExtents = Geometry.Size(
-            width: halfExtents.height.retag(Space::Space.Extent.X<UserSpace>.self),
-            height: halfExtents.width.retag(Space::Space.Extent.Y<UserSpace>.self)
+            width: halfExtents.height.retag(Space::Space.Extent.X<ISO.`32000`.Space>.self),
+            height: halfExtents.width.retag(Space::Space.Extent.Y<ISO.`32000`.Space>.self)
         )
         return result
     }
@@ -132,14 +121,14 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
         if height >= width { return self }
         var result = self
         result.halfExtents = Geometry.Size(
-            width: halfExtents.height.retag(Space::Space.Extent.X<UserSpace>.self),
-            height: halfExtents.width.retag(Space::Space.Extent.Y<UserSpace>.self)
+            width: halfExtents.height.retag(Space::Space.Extent.X<ISO.`32000`.Space>.self),
+            height: halfExtents.width.retag(Space::Space.Extent.Y<ISO.`32000`.Space>.self)
         )
         return result
     }
 }
 
-extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Coordinate {
+extension ISO.`32000`.UserSpace.Coordinate {
 
     public static func fromTopLeft(
         x: ISO.`32000`.UserSpace.X,
@@ -156,7 +145,7 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Coordinate {
     }
 }
 
-extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
+extension ISO.`32000`.UserSpace.Rectangle {
 
     public static func fromTopLeft(
         x: ISO.`32000`.UserSpace.X,
@@ -168,7 +157,7 @@ extension ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Rectangle {
 
         let topLeftY: ISO.`32000`.UserSpace.Y = pageTop - topY
         let bottomLeftY: ISO.`32000`.UserSpace.Y =
-            topLeftY - height.retag(Space::Space.Displacement.Y<UserSpace>.self)
+            topLeftY - height.retag(Space::Space.Displacement.Y<ISO.`32000`.Space>.self)
         return Self(
             x: x,
             y: bottomLeftY,

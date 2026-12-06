@@ -22,7 +22,7 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
 
         public var halftone: ISO.`32000`.`8`.`4`.Graphics.State.HalftoneOrDefault
 
-        public var halftoneOrigin: ISO.`32000`.`8`.`3`.`2`.`3`.UserSpace.Coordinate?
+        public var halftoneOrigin: ISO.`32000`.UserSpace.Coordinate?
 
         public var flatness: Double
 

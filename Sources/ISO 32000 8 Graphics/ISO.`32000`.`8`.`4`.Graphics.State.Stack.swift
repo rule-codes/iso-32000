@@ -55,7 +55,7 @@ where State: Hashable {}
 extension ISO.`32000`.`8`.`4`.Graphics.State.Stack {
     @inlinable
     public mutating func concatenate<TextState>(
-        _ transform: ISO.`32000`.Transform<ISO_32000_3_Terms_and_definitions::UserSpace>
+        _ transform: ISO.`32000`.Transform<ISO.`32000`.Space>
     ) where State == ISO.`32000`.`8`.`4`.Graphics.State.Device.Independent<TextState> {
         precondition(
             transform[2, 0] == 0 && transform[2, 1] == 0 && transform[2, 2] == 1,

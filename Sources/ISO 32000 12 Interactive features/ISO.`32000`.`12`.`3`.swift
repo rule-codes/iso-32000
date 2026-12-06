@@ -22,5 +22,4 @@ extension ISO.`32000`.`12`.`3` {
     @available(*, deprecated, message: "use ISO.`32000`.Outline.ItemOptions")
     public typealias OutlineItemFlags = ISO.`32000`.Outline.ItemOptions
 
-    public typealias Destination = ISO.`32000`.Destination
 }

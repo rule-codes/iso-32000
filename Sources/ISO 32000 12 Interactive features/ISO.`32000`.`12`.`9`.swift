@@ -7,10 +7,3 @@ extension ISO.`32000`.`12` {
     public enum `9` {}
 }
 
-extension ISO.`32000`.`12`.`9` {
-
-    public typealias Viewport = ISO.`32000`.Measurement.Viewport
-
-    public typealias Measure = ISO.`32000`.Measurement.Measure
-
-}

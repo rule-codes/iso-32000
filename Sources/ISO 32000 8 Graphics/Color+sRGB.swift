@@ -58,13 +58,4 @@ extension ISO.`32000`.`8`.`6`.Color {
 
     public typealias sRGB = IEC.`61966`.`2`.`1`.SRGB
 
-    public typealias Hue = IEC.`61966`.`2`.`1`.Hue
-
-    public typealias Saturation = IEC.`61966`.`2`.`1`.Saturation
-
-    public typealias Lightness = IEC.`61966`.`2`.`1`.Lightness
-
-    public typealias Whiteness = IEC.`61966`.`2`.`1`.Whiteness
-
-    public typealias Blackness = IEC.`61966`.`2`.`1`.Blackness
 }

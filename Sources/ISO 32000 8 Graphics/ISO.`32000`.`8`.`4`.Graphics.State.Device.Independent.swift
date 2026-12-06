@@ -7,7 +7,7 @@ import Quantizer
 extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
 
     public struct Independent<TextState: Sendable>: Sendable {
-        public var ctm: ISO.`32000`.Transform<ISO_32000_3_Terms_and_definitions::UserSpace>
+        public var ctm: ISO.`32000`.Transform<ISO.`32000`.Space>
 
         public var strokingColorSpace: ISO.`32000`.`8`.`4`.Graphics.State.ColorSpace
 
@@ -46,7 +46,7 @@ extension ISO.`32000`.`8`.`4`.Graphics.State.Device {
         public var blackPointCompensation: ISO.`32000`.`8`.`4`.Graphics.State.Compensation
 
         public init(
-            ctm: ISO.`32000`.Transform<ISO_32000_3_Terms_and_definitions::UserSpace> = .identity,
+            ctm: ISO.`32000`.Transform<ISO.`32000`.Space> = .identity,
             strokingColorSpace: ISO.`32000`.`8`.`4`.Graphics.State.ColorSpace = .deviceGray,
             nonstrokingColorSpace: ISO.`32000`.`8`.`4`.Graphics.State.ColorSpace = .deviceGray,
             strokingColor: ISO.`32000`.`8`.`4`.Graphics.State.Color = .gray(0),

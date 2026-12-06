@@ -12,10 +12,6 @@ extension ISO.`32000`.`12`.`4` {
     @available(*, deprecated, message: "use ISO.`32000`.Label.Entry")
     public typealias Label = ISO.`32000`.Label.Entry
 
-    public typealias Thread = ISO.`32000`.Article.Thread
-
-    public typealias Bead = ISO.`32000`.Article.Bead
-
     @available(*, deprecated, message: "use ISO.`32000`.Transition.Style")
     public typealias TransitionStyle = ISO.`32000`.Transition.Style
 
