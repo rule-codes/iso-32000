@@ -93,10 +93,10 @@ extension ISO.`32000`.`12`.`5`.Annotation.Subtype {
         }
     }
 
-    public var name: ISO.`32000`.`7`.`3`.COS.Name {
+    public var name: ISO.`32000`.COS.Name {
 
-        do throws(ISO.`32000`.`7`.`3`.COS.Name.Error) {
-            return try ISO.`32000`.`7`.`3`.COS.Name(rawValue)
+        do throws(ISO.`32000`.COS.Name.Error) {
+            return try ISO.`32000`.COS.Name(rawValue)
         } catch {
             preconditionFailure("An annotation subtype raw value is a valid PDF name: \(error)")
         }

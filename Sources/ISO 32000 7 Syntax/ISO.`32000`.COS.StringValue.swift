@@ -6,7 +6,7 @@ public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3`.COS {
+extension ISO.`32000`.COS {
 
     public struct StringValue: Sendable, Hashable, Codable {
 
@@ -18,19 +18,19 @@ extension ISO.`32000`.`7`.`3`.COS {
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS.StringValue: CustomStringConvertible {
+extension ISO.`32000`.COS.StringValue: CustomStringConvertible {
     public var description: String {
         "(\(value))"
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS.StringValue: ExpressibleByStringLiteral {
+extension ISO.`32000`.COS.StringValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self.value = value
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS.StringValue: Binary.Serializable {
+extension ISO.`32000`.COS.StringValue: Binary.Serializable {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ str: Self,

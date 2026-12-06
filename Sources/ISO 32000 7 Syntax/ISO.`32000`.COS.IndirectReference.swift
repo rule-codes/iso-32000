@@ -7,7 +7,7 @@ import ISO_32000_Annex_D
 public import Ordinal
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3`.`10` {
+extension ISO.`32000`.CarouselObjectSystem {
 
     public struct IndirectReference: Sendable, Hashable {
 
@@ -30,16 +30,16 @@ extension ISO.`32000`.`7`.`3`.`10` {
 }
 
 #if !hasFeature(Embedded)
-    extension ISO.`32000`.`7`.`3`.`10`.IndirectReference: Codable {}
+    extension ISO.`32000`.COS.IndirectReference: Codable {}
 #endif
 
-extension ISO.`32000`.`7`.`3`.`10`.IndirectReference: CustomStringConvertible {
+extension ISO.`32000`.COS.IndirectReference: CustomStringConvertible {
     public var description: String {
         "\(objectNumber) \(generation) R"
     }
 }
 
-extension ISO.`32000`.`7`.`3`.`10`.IndirectReference: Binary.Serializable {
+extension ISO.`32000`.COS.IndirectReference: Binary.Serializable {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ ref: Self,

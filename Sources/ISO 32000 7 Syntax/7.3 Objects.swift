@@ -13,16 +13,7 @@ extension Formatter.`Protocol` where Self == ISO.`32000`.`7`.`3`.`3`.RealFormatS
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS {
-
-    public typealias Name = ISO.`32000`.`7`.`3`.`5`.Name
-
-    public typealias Stream = ISO.`32000`.`7`.`3`.`8`.Stream
-
-    public typealias IndirectReference = ISO.`32000`.`7`.`3`.`10`.IndirectReference
-}
-
-extension ISO.`32000`.`7`.`3`.COS {
+extension ISO.`32000`.COS {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ object: Object,

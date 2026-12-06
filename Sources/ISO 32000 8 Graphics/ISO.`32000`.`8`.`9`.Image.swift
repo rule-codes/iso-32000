@@ -181,9 +181,9 @@ extension ISO.`32000`.`8`.`9`.Image {
 
 extension ISO.`32000`.`8`.`9`.Image {
 
-    public var resourceName: ISO.`32000`.`7`.`3`.COS.Name {
+    public var resourceName: ISO.`32000`.COS.Name {
 
-        do throws(ISO.`32000`.`7`.`3`.COS.Name.Error) {
+        do throws(ISO.`32000`.COS.Name.Error) {
             return try .init("Im\(id)")
         } catch {
             preconditionFailure("An image resource name is a valid PDF name: \(error)")

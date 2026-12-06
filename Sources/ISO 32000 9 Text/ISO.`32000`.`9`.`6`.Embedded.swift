@@ -33,7 +33,7 @@ extension ISO.`32000`.`9`.`6` {
 
 extension ISO.`32000`.`9`.`6`.Embedded {
 
-    public func descriptor(fontName: ISO.`32000`.`7`.`3`.COS.Name) -> ISO.`32000`.`9`.`8`.Descriptor {
+    public func descriptor(fontName: ISO.`32000`.COS.Name) -> ISO.`32000`.`9`.`8`.Descriptor {
         ISO.`32000`.`9`.`8`.Descriptor(fontFile: fontFile, fontName: fontName)
     }
 

@@ -31,7 +31,7 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TD: Binary.Serializable {
         _ td: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var dict: ISO.`32000`.`7`.`3`.COS.Dictionary = [
+        var dict: ISO.`32000`.COS.Dictionary = [
             .s: .name(.td)
         ]
         if td.row.span != 1 {
@@ -42,9 +42,9 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TD: Binary.Serializable {
         }
         if !td.headers.isEmpty {
             dict[.headers] = .array(
-                td.headers.map { .string(ISO.`32000`.`7`.`3`.COS.StringValue($0)) }
+                td.headers.map { .string(ISO.`32000`.COS.StringValue($0)) }
             )
         }
-        ISO.`32000`.`7`.`3`.COS.Dictionary.serialize(dict, into: &buffer)
+        ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
     }
 }

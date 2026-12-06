@@ -6,7 +6,9 @@ public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3` {
+extension ISO.`32000` {
 
     public enum CarouselObjectSystem {}
+
+    public typealias COS = CarouselObjectSystem
 }

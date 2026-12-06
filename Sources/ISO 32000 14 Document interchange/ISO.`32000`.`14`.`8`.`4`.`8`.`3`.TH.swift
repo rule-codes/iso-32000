@@ -39,7 +39,7 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TH: Binary.Serializable {
         _ th: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var dict: ISO.`32000`.`7`.`3`.COS.Dictionary = [
+        var dict: ISO.`32000`.COS.Dictionary = [
             .s: .name(.th)
         ]
         if th.row.span != 1 {
@@ -50,15 +50,15 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TH: Binary.Serializable {
         }
         if !th.headers.isEmpty {
             dict[.headers] = .array(
-                th.headers.map { .string(ISO.`32000`.`7`.`3`.COS.StringValue($0)) }
+                th.headers.map { .string(ISO.`32000`.COS.StringValue($0)) }
             )
         }
         if let scope = th.scope {
             dict[.scope] = .name(scope.name)
         }
         if let short = th.short {
-            dict[.short] = .string(ISO.`32000`.`7`.`3`.COS.StringValue(short))
+            dict[.short] = .string(ISO.`32000`.COS.StringValue(short))
         }
-        ISO.`32000`.`7`.`3`.COS.Dictionary.serialize(dict, into: &buffer)
+        ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
     }
 }

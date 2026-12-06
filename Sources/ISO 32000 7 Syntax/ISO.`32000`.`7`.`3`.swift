@@ -10,7 +10,3 @@ extension ISO.`32000`.`7` {
 
     public enum `3` {}
 }
-
-extension ISO.`32000`.`7`.`3` {
-    public typealias COS = CarouselObjectSystem
-}

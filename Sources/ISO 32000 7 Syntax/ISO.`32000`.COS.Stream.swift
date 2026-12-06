@@ -6,15 +6,15 @@ public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3`.`8` {
+extension ISO.`32000`.CarouselObjectSystem {
 
     public struct Stream: Sendable, Hashable {
 
-        public var dictionary: ISO.`32000`.`7`.`3`.COS.Dictionary
+        public var dictionary: ISO.`32000`.COS.Dictionary
 
         public var data: [Byte]
 
-        public init(dictionary: ISO.`32000`.`7`.`3`.COS.Dictionary = [:], data: [Byte] = []) {
+        public init(dictionary: ISO.`32000`.COS.Dictionary = [:], data: [Byte] = []) {
             self.dictionary = dictionary
             self.data = data
         }
@@ -26,13 +26,13 @@ extension ISO.`32000`.`7`.`3`.`8` {
     }
 }
 
-extension ISO.`32000`.`7`.`3`.`8`.Stream: CustomStringConvertible {
+extension ISO.`32000`.COS.Stream: CustomStringConvertible {
     public var description: String {
         "\(dictionary) stream<\(data.count) bytes>"
     }
 }
 
-extension ISO.`32000`.`7`.`3`.`8`.Stream: Binary.Serializable {
+extension ISO.`32000`.COS.Stream: Binary.Serializable {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ stream: Self,
@@ -40,7 +40,7 @@ extension ISO.`32000`.`7`.`3`.`8`.Stream: Binary.Serializable {
     ) where Buffer.Element == Byte {
         var dict = stream.dictionary
         dict[.length] = .integer(Int64(stream.data.count))
-        ISO.`32000`.`7`.`3`.COS.Dictionary.serialize(dict, into: &buffer)
+        ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
 
         buffer.append(contentsOf: "\nstream\n".utf8.map(Byte.init(bitPattern:)))
         buffer.append(contentsOf: stream.data)

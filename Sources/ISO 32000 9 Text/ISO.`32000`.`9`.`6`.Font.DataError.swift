@@ -10,6 +10,6 @@ extension ISO.`32000`.`9`.`6`.Font {
 
         case parsing(ISO.`14496`.`22`.FontFile.ParsingError)
 
-        case name(ISO.`32000`.`7`.`3`.COS.Name.Error)
+        case name(ISO.`32000`.COS.Name.Error)
     }
 }

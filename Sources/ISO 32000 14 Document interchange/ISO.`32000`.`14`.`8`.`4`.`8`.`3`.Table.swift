@@ -21,12 +21,12 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.Table: Binary.Serializable {
         _ table: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var dict: ISO.`32000`.`7`.`3`.COS.Dictionary = [
+        var dict: ISO.`32000`.COS.Dictionary = [
             .s: .name(.table)
         ]
         if let summary = table.summary {
-            dict[.summary] = .string(ISO.`32000`.`7`.`3`.COS.StringValue(summary))
+            dict[.summary] = .string(ISO.`32000`.COS.StringValue(summary))
         }
-        ISO.`32000`.`7`.`3`.COS.Dictionary.serialize(dict, into: &buffer)
+        ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
     }
 }

@@ -12,9 +12,9 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
 
         @Test
         func `ASCII-only payload serializes as raw PDFDocEncoding bytes`() {
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("Hello")
+            let str = ISO.`32000`.COS.StringValue("Hello")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
 
             #expect(bytes == [Byte](utf8: "(Hello)"))
         }
@@ -22,27 +22,27 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         @Test
         func `Bullet U_2022 takes PDFDocEncoding single-byte path at 0x80`() {
 
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("\u{2022}")
+            let str = ISO.`32000`.COS.StringValue("\u{2022}")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
             #expect(bytes == [0x28, 0x80, 0x29].map(Byte.init(bitPattern:)))
         }
 
         @Test
         func `Euro U_20AC takes PDFDocEncoding single-byte path at 0xA0`() {
 
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("\u{20AC}")
+            let str = ISO.`32000`.COS.StringValue("\u{20AC}")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
             #expect(bytes == [0x28, 0xA0, 0x29].map(Byte.init(bitPattern:)))
         }
 
         @Test
         func `Dutch dieresis Cli_e_ntnummer takes PDFDocEncoding path`() {
 
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("Cli\u{00EB}ntnummer")
+            let str = ISO.`32000`.COS.StringValue("Cli\u{00EB}ntnummer")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
 
             #expect(
                 bytes
@@ -59,9 +59,9 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         @Test
         func `NBSP U_00A0 is NOT in PDFDocEncoding and forces UTF-16BE`() {
 
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("\u{00A0}")
+            let str = ISO.`32000`.COS.StringValue("\u{00A0}")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
 
             #expect(bytes == [0x28, 0xFE, 0xFF, 0x00, 0xA0, 0x29].map(Byte.init(bitPattern:)))
         }
@@ -69,9 +69,9 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         @Test
         func `Euro plus NBSP plus digits emits UTF-16BE with BOM`() {
 
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("\u{20AC}\u{00A0}150,12")
+            let str = ISO.`32000`.COS.StringValue("\u{20AC}\u{00A0}150,12")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
             #expect(
                 bytes
                     == [
@@ -92,9 +92,9 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         @Test
         func `Surrogate pair scalar U_1F600 emits two UTF-16BE code units`() {
 
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("\u{1F600}")
+            let str = ISO.`32000`.COS.StringValue("\u{1F600}")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
             #expect(
                 bytes
                     == [
@@ -108,9 +108,9 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
 
         @Test
         func `Parens and backslash escape inside PDFDocEncoding literal`() {
-            let str = ISO.`32000`.`7`.`3`.COS.StringValue("abc(def)ghi")
+            let str = ISO.`32000`.COS.StringValue("abc(def)ghi")
             var bytes: [Byte] = []
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &bytes)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &bytes)
             let decoded = String(decoding: bytes, as: UTF8.self)
             #expect(decoded == "(abc\\(def\\)ghi)")
         }
@@ -119,7 +119,7 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         func `asLiteral matches serialize on PDFDocEncoding-only payload`() {
             let str = ISO.`32000`.COS.StringValue("Hello")
             var via = [Byte]()
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &via)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &via)
             #expect(via == str.asLiteral())
         }
 
@@ -127,7 +127,7 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         func `asLiteral matches serialize on UTF-16BE payload`() {
             let str = ISO.`32000`.COS.StringValue("\u{20AC}\u{00A0}150,12")
             var via = [Byte]()
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &via)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &via)
             #expect(via == str.asLiteral())
         }
 
@@ -135,7 +135,7 @@ extension `ISO.32000.COS.StringValue.NonASCII Tests` {
         func `asLiteral matches serialize on surrogate-pair payload`() {
             let str = ISO.`32000`.COS.StringValue("\u{1F600}")
             var via = [Byte]()
-            ISO.`32000`.`7`.`3`.COS.StringValue.serialize(str, into: &via)
+            ISO.`32000`.COS.StringValue.serialize(str, into: &via)
             #expect(via == str.asLiteral())
         }
     }

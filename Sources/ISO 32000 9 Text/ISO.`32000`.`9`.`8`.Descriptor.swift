@@ -6,7 +6,7 @@ extension ISO.`32000`.`9`.`8` {
 
     public struct Descriptor: Sendable, Equatable {
 
-        public let fontName: ISO.`32000`.`7`.`3`.COS.Name
+        public let fontName: ISO.`32000`.COS.Name
 
         public let flags: Options
 
@@ -31,7 +31,7 @@ extension ISO.`32000`.`9`.`8` {
         public let missingWidth: ISO.`32000`.FontDesign.Width
 
         public init(
-            fontName: ISO.`32000`.`7`.`3`.COS.Name,
+            fontName: ISO.`32000`.COS.Name,
             fontBBox: BoundingBox,
             italicAngle: Double,
             ascent: ISO.`32000`.FontDesign.Height,
@@ -64,7 +64,7 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
 
     public init(
         fontFile: ISO.`14496`.`22`.FontFile,
-        fontName: ISO.`32000`.`7`.`3`.COS.Name
+        fontName: ISO.`32000`.COS.Name
     ) {
 
         var flags: Options = []

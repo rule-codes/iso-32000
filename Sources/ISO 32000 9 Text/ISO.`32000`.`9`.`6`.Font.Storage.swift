@@ -8,8 +8,8 @@ import Ownership
 extension ISO.`32000`.`9`.`6`.Font {
 
     struct Storage: Sendable {
-        let baseFontName: ISO.`32000`.`7`.`3`.COS.Name
-        let resourceName: ISO.`32000`.`7`.`3`.COS.Name
+        let baseFontName: ISO.`32000`.COS.Name
+        let resourceName: ISO.`32000`.COS.Name
         let metrics: ISO.`32000`.`9`.`8`.Metrics
         let isMonospaced: Bool
         let weight: Weight

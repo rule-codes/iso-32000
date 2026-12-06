@@ -15,7 +15,7 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TH {
 
 extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TH.Scope {
 
-    public var name: ISO.`32000`.`7`.`3`.`5`.Name {
+    public var name: ISO.`32000`.COS.Name {
         switch self {
         case .row: return .row
         case .column: return .column

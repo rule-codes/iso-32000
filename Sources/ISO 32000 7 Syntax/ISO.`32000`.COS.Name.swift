@@ -6,7 +6,7 @@ public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3`.`5` {
+extension ISO.`32000`.CarouselObjectSystem {
 
     public struct Name: Sendable, Hashable {
 
@@ -46,10 +46,10 @@ extension ISO.`32000`.`7`.`3`.`5` {
 }
 
 #if !hasFeature(Embedded)
-    extension ISO.`32000`.`7`.`3`.`5`.Name: Codable {}
+    extension ISO.`32000`.COS.Name: Codable {}
 #endif
 
-extension ISO.`32000`.`7`.`3`.`5`.Name {
+extension ISO.`32000`.COS.Name {
     @inlinable
     public static var f1: Self {
         .init(
@@ -151,13 +151,13 @@ extension ISO.`32000`.`7`.`3`.`5`.Name {
     }
 }
 
-extension ISO.`32000`.`7`.`3`.`5`.Name: CustomStringConvertible {
+extension ISO.`32000`.COS.Name: CustomStringConvertible {
     public var description: String {
         "/\(rawValue)"
     }
 }
 
-extension ISO.`32000`.`7`.`3`.`5`.Name {
+extension ISO.`32000`.COS.Name {
 
     public static let type = Self(__unchecked: (), rawValue: "Type")
     public static let catalog = Self(__unchecked: (), rawValue: "Catalog")
@@ -356,7 +356,7 @@ extension ISO.`32000`.`7`.`3`.`5`.Name {
     public static let form = Self(__unchecked: (), rawValue: "Form")
 }
 
-extension ISO.`32000`.`7`.`3`.`5`.Name: Binary.Serializable {
+extension ISO.`32000`.COS.Name: Binary.Serializable {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ name: Self,

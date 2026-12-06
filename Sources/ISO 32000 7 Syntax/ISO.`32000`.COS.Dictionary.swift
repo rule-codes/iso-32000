@@ -6,7 +6,7 @@ public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3`.COS {
+extension ISO.`32000`.COS {
 
     public struct Dictionary: Sendable, Hashable {
         public var storage: [Name: Object]
@@ -21,17 +21,17 @@ extension ISO.`32000`.`7`.`3`.COS {
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS.Dictionary {
-    public subscript(key: ISO.`32000`.`7`.`3`.COS.Name) -> ISO.`32000`.`7`.`3`.COS.Object? {
+extension ISO.`32000`.COS.Dictionary {
+    public subscript(key: ISO.`32000`.COS.Name) -> ISO.`32000`.COS.Object? {
         get { storage[key] }
         set { storage[key] = newValue }
     }
 
-    public var keys: Swift::Dictionary<ISO.`32000`.`7`.`3`.COS.Name, ISO.`32000`.`7`.`3`.COS.Object>.Keys {
+    public var keys: Swift::Dictionary<ISO.`32000`.COS.Name, ISO.`32000`.COS.Object>.Keys {
         storage.keys
     }
 
-    public var values: Swift::Dictionary<ISO.`32000`.`7`.`3`.COS.Name, ISO.`32000`.`7`.`3`.COS.Object>.Values {
+    public var values: Swift::Dictionary<ISO.`32000`.COS.Name, ISO.`32000`.COS.Object>.Values {
         storage.values
     }
 
@@ -43,22 +43,22 @@ extension ISO.`32000`.`7`.`3`.COS.Dictionary {
         storage.isEmpty
     }
 
-    public var sortedEntries: [(key: ISO.`32000`.`7`.`3`.COS.Name, value: ISO.`32000`.`7`.`3`.COS.Object)] {
+    public var sortedEntries: [(key: ISO.`32000`.COS.Name, value: ISO.`32000`.COS.Object)] {
         // swift-linter:disable:next raw value access
         // REASON: Names sort by their spelling, so the dictionary's entries come out in one stable order; a name is its spelling.
         storage.sorted { $0.key.rawValue < $1.key.rawValue }
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS.Dictionary: ExpressibleByDictionaryLiteral {
+extension ISO.`32000`.COS.Dictionary: ExpressibleByDictionaryLiteral {
     public init(
-        dictionaryLiteral elements: (ISO.`32000`.`7`.`3`.COS.Name, ISO.`32000`.`7`.`3`.COS.Object)...
+        dictionaryLiteral elements: (ISO.`32000`.COS.Name, ISO.`32000`.COS.Object)...
     ) {
         self.storage = .init(uniqueKeysWithValues: elements)
     }
 }
 
-extension ISO.`32000`.`7`.`3`.COS.Dictionary: Binary.Serializable {
+extension ISO.`32000`.COS.Dictionary: Binary.Serializable {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ dict: Self,
@@ -69,9 +69,9 @@ extension ISO.`32000`.`7`.`3`.COS.Dictionary: Binary.Serializable {
 
         for (key, value) in dict.sortedEntries {
             buffer.append(.ascii.space)
-            ISO.`32000`.`7`.`3`.COS.Name.serialize(key, into: &buffer)
+            ISO.`32000`.COS.Name.serialize(key, into: &buffer)
             buffer.append(.ascii.space)
-            ISO.`32000`.`7`.`3`.COS.Object.serialize(value, into: &buffer)
+            ISO.`32000`.COS.Object.serialize(value, into: &buffer)
         }
 
         buffer.append(.ascii.greaterThanSign)

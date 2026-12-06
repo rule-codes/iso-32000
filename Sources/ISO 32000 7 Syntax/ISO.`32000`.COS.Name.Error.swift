@@ -6,7 +6,7 @@ public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
-extension ISO.`32000`.`7`.`3`.`5`.Name {
+extension ISO.`32000`.COS.Name {
 
     public enum Error: Swift::Error, Sendable, Equatable {
         case empty
@@ -16,7 +16,7 @@ extension ISO.`32000`.`7`.`3`.`5`.Name {
     }
 }
 
-extension ISO.`32000`.`7`.`3`.`5`.Name.Error: CustomStringConvertible {
+extension ISO.`32000`.COS.Name.Error: CustomStringConvertible {
     public var description: String {
         switch self {
         case .empty:
@@ -24,7 +24,7 @@ extension ISO.`32000`.`7`.`3`.`5`.Name.Error: CustomStringConvertible {
 
         case .tooLong(let count):
             return
-                "Name too long: \(count) bytes (max \(ISO.`32000`.`7`.`3`.`5`.Name.Limits.maxLength))"
+                "Name too long: \(count) bytes (max \(ISO.`32000`.COS.Name.Limits.maxLength))"
 
         case .containsNullByte:
             return "Name cannot contain null bytes"

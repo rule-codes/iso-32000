@@ -16,9 +16,9 @@ extension ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TR: Binary.Serializable {
         _ tr: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        let dict: ISO.`32000`.`7`.`3`.COS.Dictionary = [
+        let dict: ISO.`32000`.COS.Dictionary = [
             .s: .name(.tr)
         ]
-        ISO.`32000`.`7`.`3`.COS.Dictionary.serialize(dict, into: &buffer)
+        ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
     }
 }

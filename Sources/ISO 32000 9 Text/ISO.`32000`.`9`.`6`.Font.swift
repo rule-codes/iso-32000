@@ -13,8 +13,8 @@ extension ISO.`32000`.`9`.`6` {
         private let _storage: Ownership.Immutable<Storage>
 
         public init(
-            baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
-            resourceName: ISO.`32000`.`7`.`3`.COS.Name,
+            baseFontName: ISO.`32000`.COS.Name,
+            resourceName: ISO.`32000`.COS.Name,
             metrics: ISO.`32000`.`9`.`8`.Metrics,
             pitch: Pitch,
             weight: Weight,
@@ -39,8 +39,8 @@ extension ISO.`32000`.`9`.`6` {
         @available(*, deprecated, message: "takes pitch: .fixed or .varied")
         @_disfavoredOverload
         public init(
-            baseFontName: ISO.`32000`.`7`.`3`.COS.Name,
-            resourceName: ISO.`32000`.`7`.`3`.COS.Name,
+            baseFontName: ISO.`32000`.COS.Name,
+            resourceName: ISO.`32000`.COS.Name,
             metrics: ISO.`32000`.`9`.`8`.Metrics,
             isMonospaced: Bool,
             weight: Weight,
@@ -68,15 +68,15 @@ extension ISO.`32000`.`9`.`6`.Font {
 
     public init(
         embedded: ISO.`32000`.`9`.`6`.Embedded,
-        resourceName: ISO.`32000`.`7`.`3`.COS.Name,
+        resourceName: ISO.`32000`.COS.Name,
         weight: Weight = .regular,
         style: Style = .normal
-    ) throws(ISO.`32000`.`7`.`3`.COS.Name.Error) {
+    ) throws(ISO.`32000`.COS.Name.Error) {
 
         let sanitizedName = ISO.`32000`.`9`.`6`.sanitizePostScriptName(embedded.postScriptName)
 
         self.init(
-            baseFontName: try ISO.`32000`.`7`.`3`.COS.Name(sanitizedName),
+            baseFontName: try ISO.`32000`.COS.Name(sanitizedName),
             resourceName: resourceName,
             metrics: embedded.metrics,
             pitch: embedded.isMonospaced ? .fixed : .varied,
@@ -89,7 +89,7 @@ extension ISO.`32000`.`9`.`6`.Font {
 
     public init(
         data: [Byte],
-        resourceName: ISO.`32000`.`7`.`3`.COS.Name,
+        resourceName: ISO.`32000`.COS.Name,
         weight: Weight = .regular,
         style: Style = .normal
     ) throws(DataError) {
@@ -99,7 +99,7 @@ extension ISO.`32000`.`9`.`6`.Font {
         } catch {
             throw .parsing(error)
         }
-        do throws(ISO.`32000`.`7`.`3`.COS.Name.Error) {
+        do throws(ISO.`32000`.COS.Name.Error) {
             try self.init(
                 embedded: embedded,
                 resourceName: resourceName,
@@ -113,8 +113,8 @@ extension ISO.`32000`.`9`.`6`.Font {
 }
 
 extension ISO.`32000`.`9`.`6`.Font {
-    public var baseFontName: ISO.`32000`.`7`.`3`.COS.Name { _storage.value.baseFontName }
-    public var resourceName: ISO.`32000`.`7`.`3`.COS.Name { _storage.value.resourceName }
+    public var baseFontName: ISO.`32000`.COS.Name { _storage.value.baseFontName }
+    public var resourceName: ISO.`32000`.COS.Name { _storage.value.resourceName }
     public var metrics: ISO.`32000`.`9`.`8`.Metrics { _storage.value.metrics }
     public var isMonospaced: Bool { _storage.value.isMonospaced }
     public var weight: Weight { _storage.value.weight }
