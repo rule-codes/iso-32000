@@ -6,4 +6,3 @@ extension ISO.`32000`.`12` {
 
     public enum `8` {}
 }
-

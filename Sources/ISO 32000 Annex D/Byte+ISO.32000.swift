@@ -64,13 +64,6 @@ extension String {
         self.init(bytes, encoding: ISO.`32000`.WinAnsiEncoding.self, replacement: replacement)
     }
 
-    @available(*, deprecated, message: "rewrite: String(winAnsi: $0, replacement: $1 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<Bytes: Swift::Collection>(winAnsi bytes: Bytes, withReplacement: Bool)
-    where Bytes.Element == Byte {
-        self.init(bytes, encoding: ISO.`32000`.WinAnsiEncoding.self, withReplacement: withReplacement)
-    }
 }
 
 extension Byte {
@@ -103,13 +96,6 @@ extension String {
         self.init(bytes, encoding: ISO.`32000`.PDFDocEncoding.self, replacement: replacement)
     }
 
-    @available(*, deprecated, message: "rewrite: String(pdfDoc: $0, replacement: $1 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<Bytes: Swift::Collection>(pdfDoc bytes: Bytes, withReplacement: Bool)
-    where Bytes.Element == Byte {
-        self.init(bytes, encoding: ISO.`32000`.PDFDocEncoding.self, withReplacement: withReplacement)
-    }
 }
 
 extension Byte {
@@ -146,17 +132,6 @@ extension String {
         )
     }
 
-    @available(*, deprecated, message: "rewrite: String(standard: $0, replacement: $1 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<Bytes: Swift::Collection>(standard bytes: Bytes, withReplacement: Bool)
-    where Bytes.Element == Byte {
-        self.init(
-            bytes,
-            encoding: ISO.`32000`.StandardEncoding.self,
-            withReplacement: withReplacement
-        )
-    }
 }
 
 extension Byte {
@@ -193,17 +168,6 @@ extension String {
         )
     }
 
-    @available(*, deprecated, message: "rewrite: String(macRoman: $0, replacement: $1 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<Bytes: Swift::Collection>(macRoman bytes: Bytes, withReplacement: Bool)
-    where Bytes.Element == Byte {
-        self.init(
-            bytes,
-            encoding: ISO.`32000`.MacRomanEncoding.self,
-            withReplacement: withReplacement
-        )
-    }
 }
 
 extension Byte {
@@ -236,13 +200,6 @@ extension String {
         self.init(bytes, encoding: ISO.`32000`.SymbolEncoding.self, replacement: replacement)
     }
 
-    @available(*, deprecated, message: "rewrite: String(symbol: $0, replacement: $1 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<Bytes: Swift::Collection>(symbol bytes: Bytes, withReplacement: Bool)
-    where Bytes.Element == Byte {
-        self.init(bytes, encoding: ISO.`32000`.SymbolEncoding.self, withReplacement: withReplacement)
-    }
 }
 
 extension Byte {
@@ -279,15 +236,4 @@ extension String {
         )
     }
 
-    @available(*, deprecated, message: "rewrite: String(zapfDingbats: $0, replacement: $1 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<Bytes: Swift::Collection>(zapfDingbats bytes: Bytes, withReplacement: Bool)
-    where Bytes.Element == Byte {
-        self.init(
-            bytes,
-            encoding: ISO.`32000`.ZapfDingbatsEncoding.self,
-            withReplacement: withReplacement
-        )
-    }
 }

@@ -254,25 +254,6 @@ extension String {
         self.init(scalars)
     }
 
-    @available(*, deprecated, message: "rewrite: String($0, encoding: $1, replacement: $2 ? .enabled : .disabled)")
-    @_disfavoredOverload
-    @inlinable
-    public init<E: ISO.`32000`.Encoding, Bytes: Swift::Collection>(
-        _ bytes: Bytes,
-        encoding: E.Type,
-        withReplacement: Bool
-    ) where Bytes.Element == Byte {
-        var scalars = String.UnicodeScalarView()
-        scalars.reserveCapacity(bytes.count)
-        for byte in bytes {
-            if let scalar = E.decode(byte) {
-                scalars.append(scalar)
-            } else if withReplacement {
-                scalars.append("\u{FFFD}")
-            }
-        }
-        self.init(scalars)
-    }
 }
 
 extension String {

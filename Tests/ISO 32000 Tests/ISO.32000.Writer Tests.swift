@@ -150,7 +150,8 @@ struct `ISO.32000.Writer Tests` {
             let content = try ISO.`32000`.Content.Stream { builder in
                 builder.beginText()
                 builder.setFont(ISO.`32000`.Font.helvetica, size: 12)
-                try (0..<20).forEach { i in
+                let lines = 0...19
+                for i in lines {
                     builder.moveText(
                         dx: .quantized(72),
                         dy: .quantized(Double(700 - i * 20))

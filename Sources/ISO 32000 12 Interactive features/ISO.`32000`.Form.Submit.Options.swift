@@ -45,8 +45,3 @@ extension ISO.`32000`.Form.Submit.Options {
     public static let embedForm = ISO.`32000`.Form.Submit.Options(rawValue: 1 << 13)
 }
 
-extension ISO.`32000`.Form.Submit {
-
-    @available(*, deprecated, renamed: "Options")
-    public typealias SubmitOptions = Options
-}

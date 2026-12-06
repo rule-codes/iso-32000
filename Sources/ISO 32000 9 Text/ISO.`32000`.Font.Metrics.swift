@@ -50,7 +50,8 @@ extension ISO.`32000`.Font {
             self.unitsPerEm = Int(clamping: unitsPerEm)
 
             var byteWidths = [ISO.`32000`.FontDesign.Width](repeating: typedDefaultWidth, count: 256)
-            (UInt8.min...UInt8.max).forEach { byte in
+            let bytes = UInt8.min...UInt8.max
+            for byte in bytes {
 
                 if let scalar = ISO.`32000`.WinAnsiEncoding.decode(Byte(byte)) {
                     byteWidths[Int(byte)] = typedWidths[scalar.value] ?? typedDefaultWidth

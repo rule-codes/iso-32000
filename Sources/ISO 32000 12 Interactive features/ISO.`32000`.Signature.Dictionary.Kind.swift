@@ -12,8 +12,3 @@ extension ISO.`32000`.Signature.Dictionary {
     }
 }
 
-extension ISO.`32000`.Signature.Dictionary {
-
-    @available(*, deprecated, renamed: "Kind")
-    public typealias DictionaryType = Kind
-}

@@ -467,7 +467,8 @@ extension ISO.`32000`.Writer {
 
         buffer.append(contentsOf: "0000000000 65535 f \n".utf8.map(Byte.init(bitPattern:)))
 
-        (1...state.objectCount).forEach { i in
+        let objectNumbers = 1...state.objectCount
+        for i in objectNumbers {
             let offset = state.objectOffsets[i] ?? 0
             var offsetStr = Swift::String(offset)
             while offsetStr.count < 10 {
@@ -1031,7 +1032,8 @@ extension ISO.`32000`.Writer {
 
         var widthsArray: [ISO.`32000`.COS.Object] = []
         let unitsPerEm = embedded.metrics.unitsPerEm
-        (firstChar...lastChar).forEach { charCode in
+        let charCodes = firstChar...lastChar
+        for charCode in charCodes {
             let codePoint =
                 ISO.`32000`.WinAnsiEncoding.decode(Byte(UInt8(charCode)))?.value ?? UInt32(charCode)
             let width = embedded.metrics.width(of: codePoint).underlying
@@ -1091,10 +1093,12 @@ extension ISO.`32000`.Writer {
     private static let winAnsiToUnicode: [Int: Int] = {
         var mapping: [Int: Int] = [:]
 
-        (32...127).forEach { code in
+        let asciiCodes = 32...127
+        for code in asciiCodes {
             mapping[code] = code
         }
-        (160...255).forEach { code in
+        let latinCodes = 160...255
+        for code in latinCodes {
             mapping[code] = code
         }
 

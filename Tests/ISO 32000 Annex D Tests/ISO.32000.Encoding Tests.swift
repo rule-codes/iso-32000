@@ -62,7 +62,8 @@ struct `ISO.32000.Encoding Tests` {
 
         @Test
         func `Roundtrip encode-decode for WinAnsi ASCII`() {
-            (UInt8(0x20)...0x7E).forEach { raw in
+            let printableASCII = UInt8(0x20)...0x7E
+            for raw in printableASCII {
                 let byte = Byte(raw)
                 if let scalar = ISO.`32000`.WinAnsiEncoding.decode(byte) {
                     let encoded = ISO.`32000`.WinAnsiEncoding.encode(scalar)
@@ -262,7 +263,8 @@ extension `ISO.32000.PDFDocEncoding Tests` {
         func `Complete 256-byte mapping`() {
 
             var definedCount = 0
-            (0..<256).forEach { byte in
+            let bytes = 0...255
+            for byte in bytes {
                 if ISO.`32000`.PDFDocEncoding.decode(Byte(UInt8(byte))) != nil {
                     definedCount += 1
                 }
@@ -443,9 +445,10 @@ extension `ISO.32000.MacExpertEncoding Tests` {
 
         @Test
         func `Every defined byte round-trips through encode`() {
-            (0...255).forEach { byte in
+            let bytes = 0...255
+            for byte in bytes {
                 let b = Byte(bitPattern: UInt8(byte))
-                guard let scalar = ISO.`32000`.MacExpertEncoding.decode(b) else { return }
+                guard let scalar = ISO.`32000`.MacExpertEncoding.decode(b) else { continue }
                 #expect(ISO.`32000`.MacExpertEncoding.encode(scalar) == b)
             }
         }

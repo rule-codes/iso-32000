@@ -43,8 +43,3 @@ extension ISO.`32000`.Form.Field.Signature.Seed.Options {
     )
 }
 
-extension ISO.`32000`.Form.Field.Signature.Seed {
-
-    @available(*, deprecated, renamed: "Options")
-    public typealias SeedOptions = Options
-}

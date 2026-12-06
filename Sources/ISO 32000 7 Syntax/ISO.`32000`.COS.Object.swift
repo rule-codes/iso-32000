@@ -34,12 +34,6 @@ extension ISO.`32000`.COS {
 
 extension ISO.`32000`.COS.Object {
 
-    @available(*, deprecated, message: "rewrite: .integer(Int64($0))")
-    @_disfavoredOverload
-    public static func integer(_ value: some BinaryInteger) -> Self {
-        .integer(Int64(clamping: value))
-    }
-
     public static func name(_ value: String) -> Self? {
         let name: ISO.`32000`.COS.Name
         do throws(ISO.`32000`.COS.Name.Error) {

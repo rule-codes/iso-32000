@@ -5,4 +5,3 @@ extension ISO.`32000` {
 
     public typealias TextSpace = Geometry<Double, ISO.`32000`.`9`.`4`.`4`.TextSpace>
 }
-
