@@ -19,8 +19,8 @@ struct `ISO.32000.Table Tests` {
 
     @Test
     func `TR creation`() {
-        let row = ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TR()
-        #expect(row == ISO.`32000`.`14`.`8`.`4`.`8`.`3`.TR())
+        let row = ISO.`32000`.TR()
+        #expect(row == ISO.`32000`.TR())
     }
 
     @Test

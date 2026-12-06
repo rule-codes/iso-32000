@@ -15,15 +15,15 @@ extension ISO.`32000`.`8`.`4` {
 
         case w(lineWidth: Double)
 
-        case J(lineCap: Graphics.State.Line.Cap)
+        case J(lineCap: ISO.`32000`.Graphics.State.Line.Cap)
 
-        case j(lineJoin: Graphics.State.Line.Join)
+        case j(lineJoin: ISO.`32000`.Graphics.State.Line.Join)
 
         case M(miterLimit: Double)
 
         case d(dashArray: [Double], dashPhase: Double)
 
-        case ri(intent: Graphics.State.Rendering.Intent)
+        case ri(intent: ISO.`32000`.Graphics.State.Rendering.Intent)
 
         case i(flatness: Double)
 

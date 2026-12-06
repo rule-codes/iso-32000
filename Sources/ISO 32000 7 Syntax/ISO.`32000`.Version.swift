@@ -1,0 +1,31 @@
+public import Byte
+public import ISO_32000_3_Terms_and_definitions
+
+extension ISO.`32000` {
+
+    public enum Version: String, Sendable, Hashable, Codable, CaseIterable {
+
+        case v1_4 = "1.4"
+
+        case v1_5 = "1.5"
+
+        case v1_6 = "1.6"
+
+        case v1_7 = "1.7"
+
+        case v2_0 = "2.0"
+    }
+}
+
+extension ISO.`32000`.Version {
+
+    public static let `default`: ISO.`32000`.Version = .v1_7
+
+    public var header: String {
+        "%PDF-\(rawValue)"
+    }
+
+    public var headerBytes: [Byte] {
+        header.utf8.map(Byte.init(bitPattern:))
+    }
+}

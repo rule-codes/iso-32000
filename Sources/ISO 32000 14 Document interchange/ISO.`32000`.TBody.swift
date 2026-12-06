@@ -1,0 +1,24 @@
+public import Binary
+import Byte
+public import ISO_32000_3_Terms_and_definitions
+import ISO_32000_7_Syntax
+import Standard_Library_Extensions
+
+extension ISO.`32000` {
+
+    public struct TBody: Sendable, Hashable {
+        public init() {}
+    }
+}
+
+extension ISO.`32000`.TBody: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ tbody: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        let dict: ISO.`32000`.COS.Dictionary = [
+            .s: .name(.tbody)
+        ]
+        ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
+    }
+}

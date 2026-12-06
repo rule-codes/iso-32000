@@ -25,7 +25,7 @@ extension ISO.`32000`.Signature {
 
         public var name: String?
 
-        public var signingTime: ISO.`32000`.`7`.`9`.`4`.Date?
+        public var signingTime: ISO.`32000`.Date?
 
         public var location: String?
 
@@ -53,7 +53,7 @@ extension ISO.`32000`.Signature {
             reference: [ISO.`32000`.Signature.Reference]? = nil,
             changes: Changes? = nil,
             name: String? = nil,
-            signingTime: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
+            signingTime: ISO.`32000`.Date? = nil,
             location: String? = nil,
             reason: String? = nil,
             contactInfo: String? = nil,
@@ -95,7 +95,7 @@ extension ISO.`32000`.Signature {
             reference: [ISO.`32000`.Signature.Reference]? = nil,
             changes: Changes? = nil,
             name: String? = nil,
-            signingTime: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
+            signingTime: ISO.`32000`.Date? = nil,
             location: String? = nil,
             reason: String? = nil,
             contactInfo: String? = nil,

@@ -67,8 +67,6 @@ extension ISO.`32000` {
 
 extension ISO.`32000`.Page {
 
-    public typealias Boundary = ISO.`32000`.`12`.`2`.Boundary
-
     @available(*, deprecated, message: "use ISO.`32000`.`12`.`2`.PageRange")
     public typealias Range = ISO.`32000`.`12`.`2`.PageRange
 
@@ -98,9 +96,6 @@ extension ISO.`32000`.Page {
     public var effectiveArtBox: ISO.`32000`.UserSpace.Rectangle {
         artBox ?? effectiveCropBox
     }
-}
-
-extension ISO.`32000` {
 }
 
 extension ISO.`32000`.Resources {

@@ -96,7 +96,7 @@ extension `ISO.32000.Writer Tests` {
                 ),
                 contents: "Example",
                 name: "link-1",
-                modificationDate: ISO.`32000`.`7`.`9`.`4`.Date(year: 2026, month: 1, day: 1),
+                modificationDate: ISO.`32000`.Date(year: 2026, month: 1, day: 1),
                 border: ISO.`32000`.`12`.`5`.Border(width: 2, dashArray: [3, 2]),
                 color: .rgb(1, 0, 0),
                 structParent: 7,
@@ -284,7 +284,7 @@ extension `ISO.32000.Writer Tests` {
         @Test
         func `embedded TrueType widths for codes 128 to 159 follow WinAnsi`() throws {
             let fontBytes = try `ISO.32000.Writer Tests`.latoRegular()
-            let embedded = try ISO.`32000`.`9`.`6`.Embedded(data: fontBytes)
+            let embedded = try ISO.`32000`.Font.Embedded(data: fontBytes)
             let font = try ISO.`32000`.Font(embedded: embedded, resourceName: try ISO.`32000`.COS.Name("CF1"))
             let page = ISO.`32000`.Page(
                 mediaBox: .letter,

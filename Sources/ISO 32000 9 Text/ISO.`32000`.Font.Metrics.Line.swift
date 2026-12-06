@@ -1,0 +1,26 @@
+import Byte
+public import ISO_32000_3_Terms_and_definitions
+import ISO_32000_8_Graphics
+import ISO_32000_Annex_D
+
+extension ISO.`32000`.Font.Metrics {
+
+    public struct Line: Sendable {
+        let metrics: ISO.`32000`.Font.Metrics
+    }
+}
+
+extension ISO.`32000`.Font.Metrics.Line {
+
+    public var height: Multiplier {
+        let h = metrics.ascender.underlying - metrics.descender.underlying
+        return Multiplier(Double(h) / Double(metrics.unitsPerEm))
+    }
+
+    public var normal: Multiplier {
+        let h =
+            metrics.ascender.underlying - metrics.descender.underlying
+            + metrics.leading.underlying
+        return Multiplier(Double(h) / Double(metrics.unitsPerEm))
+    }
+}

@@ -1,0 +1,16 @@
+import Geometry
+public import ISO_32000_3_Terms_and_definitions
+import Interval
+import Numeric
+import Quantizer
+
+extension ISO.`32000`.Graphics.State {
+
+    public enum FunctionOrDefault: Sendable, Hashable {
+        case `default`
+
+        case identity
+
+        case function(FunctionReference)
+    }
+}

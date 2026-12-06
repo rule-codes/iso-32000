@@ -13,7 +13,7 @@ extension ISO.`32000`.Signature {
 
         public var ocsp: [Int]?
 
-        public var createdTime: ISO.`32000`.`7`.`9`.`4`.Date?
+        public var createdTime: ISO.`32000`.Date?
 
         public var timestamp: Int?
 
@@ -21,7 +21,7 @@ extension ISO.`32000`.Signature {
             cert: [Int]? = nil,
             crl: [Int]? = nil,
             ocsp: [Int]? = nil,
-            createdTime: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
+            createdTime: ISO.`32000`.Date? = nil,
             timestamp: Ordinal? = nil
         ) {
             self.cert = cert
@@ -37,7 +37,7 @@ extension ISO.`32000`.Signature {
             cert: [Int]? = nil,
             crl: [Int]? = nil,
             ocsp: [Int]? = nil,
-            createdTime: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
+            createdTime: ISO.`32000`.Date? = nil,
             timestamp: (some BinaryInteger)? = Int?.none
         ) {
             self.cert = cert

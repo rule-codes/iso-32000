@@ -939,7 +939,7 @@ extension ISO.`32000`.Writer {
 
     private mutating func writeEmbeddedTrueTypeFont<Buffer: RangeReplaceableCollection>(
         font: ISO.`32000`.Font,
-        embedded: ISO.`32000`.`9`.`6`.Embedded,
+        embedded: ISO.`32000`.Font.Embedded,
         state: inout State,
         into buffer: inout Buffer
     ) -> ISO.`32000`.COS.IndirectReference where Buffer.Element == Byte {

@@ -13,7 +13,7 @@ extension ISO.`32000`.`12`.`5` {
 
         public var richContents: String?
 
-        public var creationDate: ISO.`32000`.`7`.`9`.`4`.Date?
+        public var creationDate: ISO.`32000`.Date?
 
         public var inReplyTo: String?
 
@@ -26,7 +26,7 @@ extension ISO.`32000`.`12`.`5` {
         public init(
             title: String? = nil,
             richContents: String? = nil,
-            creationDate: ISO.`32000`.`7`.`9`.`4`.Date? = nil,
+            creationDate: ISO.`32000`.Date? = nil,
             inReplyTo: String? = nil,
             subject: String? = nil,
             replyType: ReplyType? = nil,

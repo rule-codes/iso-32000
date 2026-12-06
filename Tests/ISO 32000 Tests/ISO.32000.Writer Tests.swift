@@ -332,7 +332,7 @@ struct `ISO.32000.Writer Tests` {
     @Test
     func `subsetting the packaged Lato fixture keeps exactly the used glyphs`() throws {
         let fontBytes = try Self.latoRegular()
-        let fullEmbedded = try ISO.`32000`.`9`.`6`.Embedded(data: fontBytes)
+        let fullEmbedded = try ISO.`32000`.Font.Embedded(data: fontBytes)
         let fullSize = fullEmbedded.data.count
 
         let lines = [
