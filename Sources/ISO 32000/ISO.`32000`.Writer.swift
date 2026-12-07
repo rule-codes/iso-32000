@@ -8,7 +8,6 @@ import ISO_32000_9_Text
 import Ordinal
 import Ownership
 import Standard_Library_Extensions
-import Witness
 
 extension ISO.`32000` {
 

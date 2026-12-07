@@ -76,10 +76,6 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/witness",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/ownership",
             branch: "main"
         ),
@@ -236,7 +232,6 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "Witness", package: "witness"),
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Scale", package: "scale"),
                 .product(name: "IEC 61966", package: "iec-61966"),

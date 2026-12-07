@@ -7,11 +7,10 @@ import IETF_RFC_5646
 import ISO_32000_9_Text
 import Ownership
 import Standard_Library_Extensions
-public import Witness
 
 extension ISO.`32000` {
 
-    public struct StreamCompression: Sendable, Witness.`Protocol` {
+    public struct StreamCompression: Sendable {
         private let _compress: @Sendable ([Byte], inout [Byte]) -> Void
 
         public init(compress: @escaping @Sendable ([Byte], inout [Byte]) -> Void) {

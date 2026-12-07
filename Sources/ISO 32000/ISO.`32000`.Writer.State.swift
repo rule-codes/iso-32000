@@ -7,7 +7,6 @@ import IETF_RFC_5646
 import ISO_32000_9_Text
 import Ownership
 import Standard_Library_Extensions
-import Witness
 
 extension ISO.`32000`.Writer {
 
