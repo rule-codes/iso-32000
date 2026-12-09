@@ -1,6 +1,6 @@
 # iso-32000
 
-Use this package when you need to write PDF files from Swift at the level of the format itself: pages, content streams of drawing and text operators, fonts, images, links and outlines. Start from `` ISO.`32000`.Document ``, fill its pages with `` ISO.`32000`.ContentStream ``, and turn it into bytes with `` ISO.`32000`.Writer ``. Add the `ISO 32000 Flate` product to compress streams and to use PNG images. If you want to lay out pages from views instead of operators, use swift-pdf-render, and to generate PDFs from HTML or Markdown, use swift-pdf.
+Use this package when you need to write PDF files from Swift at the level of the format itself: pages, content streams of drawing and text operators, fonts, images, links and outlines. Start from `` ISO.`32000`.Document ``, fill its pages with `` ISO.`32000`.ContentStream ``, and turn it into bytes with `` ISO.`32000`.Writer ``. Add the `ISO 32000 Flate` product to compress streams and to use PNG images. If you want to lay out pages from views instead of operators, use pdf-render, and to generate PDFs from HTML or Markdown, use pdf.
 
 ## Laws
 
