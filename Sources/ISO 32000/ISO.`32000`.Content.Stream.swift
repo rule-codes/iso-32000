@@ -7,7 +7,8 @@ import Standard_Library_Extensions
 
 extension ISO.`32000`.Content {
 
-    @frozen public struct Stream: Sendable {
+    // UNFROZEN: a record of the resources a content stream uses; more kinds will join fonts and images
+    public struct Stream: Sendable {
 
         public var data: [Byte]
 
