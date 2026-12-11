@@ -14,10 +14,8 @@ extension ISO.`32000`.Writer {
 
         case pageOutOfRange(index: Int, pageCount: Int)
 
-        /// The writer serializes link annotations only; any other content would lose its entries.
         case unsupportedAnnotation(ISO.`32000`.Annotation.Subtype)
 
-        /// A caller-supplied name, such as an appearance state, that is not a valid PDF name.
         case invalidName(String)
     }
 }

@@ -126,8 +126,6 @@ extension ISO.`32000`.Font.Metrics {
 
 extension ISO.`32000`.Font.Metrics {
 
-    /// The width of the glyph for the Unicode code point `codePoint`, or ``missingWidth`` when the
-    /// font has none.
     public func width(of codePoint: UInt32) -> ISO.`32000`.FontDesign.Width {
         widths[codePoint] ?? defaultWidth
     }
@@ -159,14 +157,10 @@ extension ISO.`32000`.Font.Metrics {
         width(of: bytes).scaled(by: fontSize, unitsPerEm: Cardinal(UInt(clamping: unitsPerEm)))
     }
 
-    /// The width of the bytes `showText(_:)` draws for `scalar`: its WinAnsi byte, or the
-    /// ``ISO_32000/unicodeFallbackMap`` substitute when WinAnsi has none.
     public func glyphWidth(for scalar: UnicodeScalar) throws(ISO.`32000`.Unencodable) -> ISO.`32000`.FontDesign.Width {
         try width(of: String(scalar))
     }
 
-    /// The width of the bytes `showText(_:)` draws for `text`: WinAnsi, with the
-    /// ``ISO_32000/unicodeFallbackMap`` substitute for a character WinAnsi has no byte for.
     public func width(of text: String) throws(ISO.`32000`.Unencodable) -> ISO.`32000`.FontDesign.Width {
         width(of: try [Byte](winAnsi: text, fallback: .enabled))
     }

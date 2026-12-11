@@ -40,8 +40,6 @@ extension ISO.`32000`.Encoding {
         return result
     }
 
-    /// The bytes of `scalars`, with the ``ISO_32000/unicodeFallbackMap`` substitute for a
-    /// character this encoding has no byte for; throws for a character neither can hold.
     @inlinable
     public static func encodeWithFallback<Scalars: Swift.Sequence>(
         _ scalars: Scalars
@@ -139,7 +137,6 @@ extension Array where Element == Byte {
         self = result
     }
 
-    /// The bytes of `string` in `encoding`; throws for the characters it cannot hold.
     @inlinable
     public init<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,
@@ -176,8 +173,6 @@ extension Array where Element == Byte {
         self = encoded.bytes
     }
 
-    /// The bytes of every character of `string` that `encoding` can hold, and, once each in
-    /// order, those it cannot.
     @inlinable
     package static func encoded<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,
@@ -195,7 +190,6 @@ extension Array where Element == Byte {
         )
     }
 
-    /// The bytes of every character `encoding` can hold, and, once each in order, those it cannot.
     @inlinable
     package static func encoded<E: ISO.`32000`.Encoding, Scalars: Swift.Sequence>(
         _ scalars: Scalars,

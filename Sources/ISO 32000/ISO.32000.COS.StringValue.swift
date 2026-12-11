@@ -6,7 +6,6 @@ public import ISO_32000_Annex_D
 
 extension ISO.`32000`.COS.StringValue {
 
-    /// The string's Unicode scalars, the units the PDF encodings map to bytes.
     private var scalars: Swift.String.UnicodeScalarView {
         // swift-linter:disable:next string utf8 scanning
         // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.

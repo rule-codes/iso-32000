@@ -21,8 +21,6 @@ extension ISO.`32000` {
 
         public let data: [Byte]
 
-        /// The image's opacity as a soft mask (ISO 32000-2 §11.6.5.3): one 8-bit DeviceGray sample
-        /// per pixel, FlateDecode-compressed, or nil for an opaque image.
         public let softMask: [Byte]?
 
         public let id: UInt64

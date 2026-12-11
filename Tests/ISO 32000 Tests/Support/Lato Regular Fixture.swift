@@ -1,10 +1,5 @@
 import Foundation
 
-/// The Lato Regular font, kept in Swift so the tests need no resource folder.
-///
-/// `bytes` decodes `base64`, the font file byte for byte (96,184 bytes). `provenance` says where it
-/// comes from; `licence` is the SIL Open Font License 1.1 with its copyright notice, which the font
-/// is redistributed under.
 enum `Lato Regular` {
     static let bytes: Data? = Data(base64Encoded: base64, options: .ignoreUnknownCharacters)
 

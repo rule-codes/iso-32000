@@ -8,8 +8,6 @@ extension ISO.`32000` {
 
         public var content: [Byte]
 
-        /// The characters of the text WinAnsi and the fallback map cannot hold, left out of
-        /// `content`. A renderer that draws this text throws for them.
         public var unencodable: [Unicode.Scalar]
 
         public var state: State
