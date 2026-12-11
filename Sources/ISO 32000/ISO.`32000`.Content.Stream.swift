@@ -7,7 +7,7 @@ import Standard_Library_Extensions
 
 extension ISO.`32000`.Content {
 
-    public struct Stream: Sendable {
+    @frozen public struct Stream: Sendable {
 
         public var data: [Byte]
 
@@ -389,10 +389,10 @@ extension ISO.`32000`.Content.Stream.Builder {
         for segment in circle.bezierCurves {
             emit(
                 .curveTo(
-                    x1: segment.control1.x,
-                    y1: segment.control1.y,
-                    x2: segment.control2.x,
-                    y2: segment.control2.y,
+                    x1: segment.controlPoints[1].x,
+                    y1: segment.controlPoints[1].y,
+                    x2: segment.controlPoints[2].x,
+                    y2: segment.controlPoints[2].y,
                     x3: segment.end.x,
                     y3: segment.end.y
                 )
