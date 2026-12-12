@@ -13,7 +13,8 @@ extension ISO.`32000`.Font {
 
         private let defaultWidth: ISO.`32000`.FontDesign.Width
 
-        private let winAnsiByteWidths: InlineArray<256, ISO.`32000`.FontDesign.Width>
+        @usableFromInline
+        let winAnsiByteWidths: InlineArray<256, ISO.`32000`.FontDesign.Width>
 
         public let ascender: ISO.`32000`.FontDesign.Height
 
@@ -141,6 +142,7 @@ extension ISO.`32000`.Font.Metrics {
         winAnsiByteWidths[Int(byte.underlying)]
     }
 
+    @inlinable
     public func width<Bytes: Swift::Collection>(of bytes: Bytes) -> ISO.`32000`.FontDesign.Width
     where Bytes.Element == Byte {
         var total = 0

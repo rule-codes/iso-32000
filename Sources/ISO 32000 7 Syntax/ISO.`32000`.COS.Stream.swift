@@ -42,8 +42,8 @@ extension ISO.`32000`.COS.Stream: Binary.Serializable {
         dict[.length] = .integer(Int64(stream.data.count))
         ISO.`32000`.COS.Dictionary.serialize(dict, into: &buffer)
 
-        buffer.append(contentsOf: "\nstream\n".utf8.map(Byte.init(bitPattern:)))
+        buffer.append(contentsOf: "\nstream\n".utf8.lazy.map(Byte.init(bitPattern:)))
         buffer.append(contentsOf: stream.data)
-        buffer.append(contentsOf: "\nendstream".utf8.map(Byte.init(bitPattern:)))
+        buffer.append(contentsOf: "\nendstream".utf8.lazy.map(Byte.init(bitPattern:)))
     }
 }

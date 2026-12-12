@@ -45,6 +45,6 @@ extension ISO.`32000`.COS.IndirectReference: Binary.Serializable {
         _ ref: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: "\(ref.objectNumber) \(ref.generation) R".utf8.map(Byte.init(bitPattern:)))
+        buffer.append(contentsOf: "\(ref.objectNumber) \(ref.generation) R".utf8.lazy.map(Byte.init(bitPattern:)))
     }
 }

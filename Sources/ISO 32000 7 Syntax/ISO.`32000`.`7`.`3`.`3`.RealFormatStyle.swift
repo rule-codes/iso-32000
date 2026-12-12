@@ -20,7 +20,13 @@ extension ISO.`32000`.`7`.`3`.`3`.RealFormatStyle {
 
     public func format(_ value: Double) -> String {
         var bytes: [Byte] = []
+        bytes.reserveCapacity(32)
         ISO.`32000`.`7`.`3`.`3`.PDFNumber.serializeReal(value, into: &bytes)
-        return String(decoding: bytes, as: UTF8.self)
+        return String(unsafeUninitializedCapacity: bytes.count) { text in
+            for (offset, byte) in bytes.enumerated() {
+                unsafe text[offset] = byte.underlying
+            }
+            return bytes.count
+        }
     }
 }

@@ -21,16 +21,16 @@ extension ISO.`32000`.COS {
     ) where Buffer.Element == Byte {
         switch object {
         case .null:
-            buffer.append(contentsOf: "null".utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: "null".utf8.lazy.map(Byte.init(bitPattern:)))
 
         case .boolean(true):
-            buffer.append(contentsOf: "true".utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: "true".utf8.lazy.map(Byte.init(bitPattern:)))
 
         case .boolean(false):
-            buffer.append(contentsOf: "false".utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: "false".utf8.lazy.map(Byte.init(bitPattern:)))
 
         case .integer(let value):
-            buffer.append(contentsOf: Swift::String(value).utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: Swift::String(value).utf8.lazy.map(Byte.init(bitPattern:)))
 
         case .real(let value):
 
@@ -59,7 +59,7 @@ extension ISO.`32000`.COS {
             Stream.serialize(stream, into: &buffer)
 
         case .reference(let ref):
-            buffer.append(contentsOf: "\(ref.objectNumber) \(ref.generation) R".utf8.map(Byte.init(bitPattern:)))
+            buffer.append(contentsOf: "\(ref.objectNumber) \(ref.generation) R".utf8.lazy.map(Byte.init(bitPattern:)))
         }
     }
 }

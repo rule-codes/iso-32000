@@ -366,7 +366,7 @@ extension ISO.`32000`.COS.Name: Binary.Serializable {
 
         // swift-linter:disable:next chained rawvalue access
         // REASON: A name serializes byte by byte from its spelling (ISO 32000 7.3.5); the receiver is the name being serialized, of this type.
-        for byte in name.rawValue.utf8.map(Byte.init(bitPattern:)) {
+        for byte in name.rawValue.utf8.lazy.map(Byte.init(bitPattern:)) {
             let raw = byte.underlying
             if shouldEscapeNameByte(raw) {
                 buffer.append(.ascii.numberSign)
