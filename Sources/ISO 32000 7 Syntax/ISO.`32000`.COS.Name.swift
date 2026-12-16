@@ -33,7 +33,7 @@ extension ISO.`32000`.CarouselObjectSystem {
                 if byte == 0x00 {
                     throw .containsNullByte
                 }
-                if ASCII.Code(byte).isWhitespace {
+                if ASCII.Classification.isWhitespace(byte) {
                     throw .containsWhitespace
                 }
             }

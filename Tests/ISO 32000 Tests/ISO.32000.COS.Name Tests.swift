@@ -157,4 +157,10 @@ struct `ISO.32000.COS.Name Tests` {
                 == "/Caf#C3#A9#2F1 Do/Caf#C3#A9#2F1 BMC"
         )
     }
+
+    @Test
+    func `Accepts non-ASCII octets without trapping`() throws {
+        let name = try ISO.`32000`.COS.Name("Caf\u{E9}\u{FF}")
+        #expect(name.rawValue == "Caf\u{E9}\u{FF}")
+    }
 }
