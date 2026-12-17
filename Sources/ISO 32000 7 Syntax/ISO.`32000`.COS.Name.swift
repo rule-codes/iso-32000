@@ -379,7 +379,7 @@ extension ISO.`32000`.COS.Name: Binary.Serializable {
     }
 
     private static func shouldEscapeNameByte(_ byte: UInt8) -> Bool {
-        if !ASCII.Code(byte).isVisible { return true }
+        if !ASCII.Classification.isVisible(byte) { return true }
         if byte == .ascii.numberSign { return true }
         if byte == .ascii.leftParenthesis || byte == .ascii.rightParenthesis { return true }
         if byte == .ascii.lessThanSign || byte == .ascii.greaterThanSign { return true }
