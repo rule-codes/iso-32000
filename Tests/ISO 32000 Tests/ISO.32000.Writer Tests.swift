@@ -4,6 +4,7 @@ import Geometry
 import ISO
 import ISO_14496_22
 import ISO_32000
+import ISO_32000_12_Interactive_features
 import ISO_32000_3_Terms_and_definitions
 import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
