@@ -1,7 +1,9 @@
+import Byte
 import IETF_RFC_4648
+import ISO
+import ISO_32000
+import ISO_32000_7_Syntax
 import Testing
-
-@testable import ISO_32000
 
 extension `ISO.32000.COS.StringValue Tests` {
     @Suite struct Test {

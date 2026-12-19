@@ -1,2 +1,1 @@
-import ISO_32000_12_Interactive_features
 import ISO_32000_3_Terms_and_definitions

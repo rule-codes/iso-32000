@@ -1,6 +1,7 @@
+import ISO
+import ISO_32000
+import ISO_32000_8_Graphics
 import Testing
-
-@testable import ISO_32000
 
 @Suite
 struct `ISO.32000.Color Tests` {

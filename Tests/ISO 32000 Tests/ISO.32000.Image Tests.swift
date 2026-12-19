@@ -1,3 +1,9 @@
+import Byte
+import ISO
+import ISO_32000
+import ISO_32000_8_Graphics
+import ISO_32000_9_Text
+
 #if Flate
     import Byte
     import ISO_32000_Flate

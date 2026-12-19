@@ -1,11 +1,20 @@
+import Byte
+import Cardinal
 import Foundation
+import Geometry
 import IEC
 import IEC_61966
 import IEC_61966_2_1
 import IETF_RFC_3986
+import ISO
+import ISO_32000
+import ISO_32000_12_Interactive_features
+import ISO_32000_7_Syntax
+import ISO_32000_8_Graphics
+import Ordinal
+import Tagged
 import Testing
 
-@testable import ISO_32000
 @testable import ISO_32000_9_Text
 
 extension `ISO.32000.Writer Tests` {

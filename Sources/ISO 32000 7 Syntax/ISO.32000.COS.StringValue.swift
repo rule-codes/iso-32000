@@ -1,7 +1,8 @@
 public import ASCII
 import Binary
 import Byte
-import ISO_32000_7_Syntax
+public import ISO
+public import ISO_32000
 public import ISO_32000_Annex_D
 
 extension ISO.`32000`.COS.StringValue {

@@ -1,7 +1,7 @@
 import Foundation
+import ISO
+import ISO_32000
 import Testing
-
-@testable import ISO_32000
 
 extension ISO.`32000` {
     @Suite struct License {

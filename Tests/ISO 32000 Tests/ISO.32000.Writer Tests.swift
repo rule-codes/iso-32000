@@ -1,8 +1,15 @@
+import Byte
 import Foundation
+import Geometry
+import ISO
 import ISO_14496_22
+import ISO_32000
+import ISO_32000_3_Terms_and_definitions
+import ISO_32000_7_Syntax
+import ISO_32000_8_Graphics
+import Space
 import Testing
 
-@testable import ISO_32000
 @testable import ISO_32000_9_Text
 
 #if Flate

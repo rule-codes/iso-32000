@@ -1,3 +1,6 @@
+import ISO
+import ISO_32000
+
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
     import Binary

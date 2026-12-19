@@ -1,4 +1,6 @@
 public import Byte
+public import ISO
+public import ISO_32000
 
 extension Swift.Array where Element == Byte {
 

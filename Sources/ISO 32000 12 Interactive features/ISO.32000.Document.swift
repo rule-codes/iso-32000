@@ -1,3 +1,7 @@
+public import ISO
+public import ISO_32000
+public import ISO_32000_7_Syntax
+
 extension ISO.`32000` {
 
     public struct Document: Sendable {

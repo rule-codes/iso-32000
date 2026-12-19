@@ -1,6 +1,9 @@
 public import Binary
 import Byte
 import Geometry
+public import ISO
+public import ISO_32000
+public import ISO_32000_8_Graphics
 import ISO_32000_Annex_D
 import ISO_9899
 import Standard_Library_Extensions

@@ -1,6 +1,9 @@
+import Byte
+import ISO
+import ISO_32000
+import ISO_32000_14_Document_interchange
+import ISO_32000_7_Syntax
 import Testing
-
-@testable import ISO_32000
 
 @Suite
 struct `ISO.32000.Table Tests` {

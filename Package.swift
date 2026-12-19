@@ -95,7 +95,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/angle", branch: "main"),
         .package(url: "https://github.com/rule-codes/linear", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
-        .package(url: "https://github.com/rule-codes/scale", branch: "main"),
         .package(url: "https://github.com/rule-codes/trigonometry", branch: "main"),
         .package(url: "https://github.com/rule-codes/interval", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
@@ -108,6 +107,7 @@ let package = Package(
         .target(
             name: "ISO 32000 3 Terms and definitions",
             dependencies: [
+                .target(name: "ISO 32000"),
                 .product(name: "Space", package: "space"),
                 .product(name: "ISO", package: "iso"),
                 .product(name: "Geometry", package: "geometry"),
@@ -119,6 +119,9 @@ let package = Package(
         .target(
             name: "ISO 32000 7 Syntax",
             dependencies: [
+                .product(name: "ISO", package: "iso"),
+                .target(name: "ISO 32000"),
+                .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
@@ -133,6 +136,8 @@ let package = Package(
         .target(
             name: "ISO 32000 8 Graphics",
             dependencies: [
+                .product(name: "ISO", package: "iso"),
+                .target(name: "ISO 32000"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Quantizer", package: "quantizer"),
                 .product(name: "Finite", package: "finite"),
@@ -158,6 +163,16 @@ let package = Package(
         .target(
             name: "ISO 32000 9 Text",
             dependencies: [
+                .product(name: "ASCII", package: "ascii"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Formatter", package: "formatter"),
+                .product(name: "ISO", package: "iso"),
+                .target(name: "ISO 32000"),
+                .product(name: "ISO 9899", package: "iso-9899"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "Space", package: "space"),
                 .product(name: "Cardinal", package: "cardinal"),
@@ -173,6 +188,13 @@ let package = Package(
         .target(
             name: "ISO 32000 12 Interactive features",
             dependencies: [
+                .product(name: "ISO", package: "iso"),
+                .target(name: "ISO 32000"),
+                .target(name: "ISO 32000 9 Text"),
+                .target(name: "ISO 32000 Annex D"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Geometry", package: "geometry"),
@@ -212,52 +234,27 @@ let package = Package(
         .target(
             name: "ISO 32000",
             dependencies: [
-                .target(name: "ISO 32000 3 Terms and definitions"),
-                .product(name: "Ownership", package: "ownership"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .target(name: "ISO 32000 7 Syntax"),
-                .target(name: "ISO 32000 8 Graphics"),
-                .target(name: "ISO 32000 9 Text"),
-                .target(name: "ISO 32000 12 Interactive features"),
-                .target(name: "ISO 32000 14 Document interchange"),
-                .target(name: "ISO 32000 Annex D"),
-                .product(
-                    name: "Standard Library Extensions",
-                    package: "standard-library-extensions"
-                ),
-                .product(name: "Geometry", package: "geometry"),
-                .product(name: "Formatter", package: "formatter"),
-                .product(name: "Binary", package: "binary"),
-                .product(
-                    name: "Byte",
-                    package: "byte"
-                ),
-                .product(name: "ISO 9899", package: "iso-9899"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "Linear", package: "linear"),
-                .product(name: "Scale", package: "scale"),
-                .product(name: "IEC", package: "iec"),
-                .product(name: "IEC 61966", package: "iec-61966"),
-                .product(name: "IEC 61966 2-1", package: "iec-61966"),
+                .product(name: "ISO", package: "iso")
             ]
         ),
         .target(
             name: "ISO 32000 Flate",
             dependencies: [
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "ISO", package: "iso", condition: .when(traits: ["Flate"])),
                 .target(name: "ISO 32000"),
+                .target(name: "ISO 32000 8 Graphics"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Flate"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Flate"])),
+                .target(name: "ISO 32000 12 Interactive features"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
-                .product(name: "IETF RFC 1950", package: "ietf-rfc-1950"),
-                .product(name: "W3C PNG", package: "w3c-png"),
+                .product(name: "IETF RFC 1950", package: "ietf-rfc-1950", condition: .when(traits: ["Flate"])),
+                .product(name: "W3C PNG", package: "w3c-png", condition: .when(traits: ["Flate"])),
             ]
         ),
         .testTarget(
             name: "ISO 32000 Annex D Tests",
             dependencies: [
+                .product(name: "ISO", package: "iso"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 Annex D"),
                 .target(name: "ISO 32000"),
@@ -267,7 +264,19 @@ let package = Package(
         .testTarget(
             name: "ISO 32000 Tests",
             dependencies: [
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Geometry", package: "geometry"),
+                .product(name: "ISO", package: "iso"),
+                .target(name: "ISO 32000 Annex D"),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Space", package: "space"),
+                .product(name: "Tagged", package: "tagged"),
                 .target(name: "ISO 32000 7 Syntax"),
+                .target(name: "ISO 32000 14 Document interchange"),
+                .target(name: "ISO 32000 8 Graphics"),
+                .target(name: "ISO 32000 12 Interactive features"),
+                .target(name: "ISO 32000 3 Terms and definitions"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .target(name: "ISO 32000"),
                 .target(name: "ISO 32000 9 Text"),

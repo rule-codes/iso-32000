@@ -1,5 +1,8 @@
-import ISO_32000_8_Graphics
-import ISO_32000_9_Text
+public import Geometry
+public import ISO
+public import ISO_32000
+public import ISO_32000_3_Terms_and_definitions
+public import ISO_32000_8_Graphics
 
 extension ISO.`32000`.Graphics.State {
 

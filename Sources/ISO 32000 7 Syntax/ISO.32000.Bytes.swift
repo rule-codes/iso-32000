@@ -1,3 +1,5 @@
+public import ISO
+public import ISO_32000
 public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000` {

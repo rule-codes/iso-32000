@@ -1,8 +1,10 @@
 import Binary
+import Byte
 import Formatter
+import ISO
+import ISO_32000
+import ISO_32000_7_Syntax
 import Testing
-
-@testable import ISO_32000
 
 enum `ISO.32000.7.3.3.PDFNumber Tests` {}
 

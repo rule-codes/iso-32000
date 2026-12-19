@@ -1,7 +1,8 @@
 import Byte
+import ISO
+import ISO_32000
+import ISO_32000_9_Text
 import Testing
-
-@testable import ISO_32000
 
 @Suite
 struct `ISO.32000.Text Tests` {

@@ -1,4 +1,4 @@
-import Byte
+public import Byte
 import Geometry
 import IEC
 import IEC_61966
@@ -6,7 +6,13 @@ import IEC_61966_2_1
 import IETF_RFC_3986
 import IETF_RFC_4648
 import IETF_RFC_5646
+public import ISO
+public import ISO_32000
+import ISO_32000_3_Terms_and_definitions
+import ISO_32000_7_Syntax
+import ISO_32000_8_Graphics
 import ISO_32000_9_Text
+import ISO_32000_Annex_D
 import Ordinal
 import Ownership
 import Standard_Library_Extensions

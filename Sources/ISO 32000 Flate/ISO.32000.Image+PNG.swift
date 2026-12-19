@@ -1,7 +1,9 @@
 #if Flate
+    public import ISO
+    public import ISO_32000
     public import Byte
     import Cardinal
-    public import ISO_32000
+    public import ISO_32000_8_Graphics
     public import IETF_RFC_1950
     import W3C_PNG
 

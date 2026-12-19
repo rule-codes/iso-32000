@@ -1,6 +1,11 @@
+import Byte
+import Cardinal
+import ISO
+import ISO_32000
+import ISO_32000_7_Syntax
+import Ordinal
+import Standard_Library_Extensions
 import Testing
-
-@testable import ISO_32000
 
 @Suite
 struct `ISO.32000.COS.serialize Tests` {

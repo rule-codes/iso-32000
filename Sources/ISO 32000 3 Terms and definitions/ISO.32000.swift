@@ -1,11 +1,8 @@
 public import Geometry
 public import ISO
+public import ISO_32000
 import Quantizer
 internal import Space
-
-extension ISO {
-    public enum `32000` {}
-}
 
 extension ISO.`32000` {
 

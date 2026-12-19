@@ -1,7 +1,10 @@
 import Byte
+import Geometry
+import ISO
+import ISO_32000
+import ISO_32000_9_Text
+import ISO_32000_Annex_D
 import Testing
-
-@testable import ISO_32000
 
 extension `ISO.32000.Font Tests` {
 
