@@ -88,6 +88,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-1950", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-png", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
@@ -142,7 +143,9 @@ let package = Package(
                     name: "Binary",
                     package: "binary"
                 ),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
                 .product(name: "Space", package: "space"),
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Geometry", package: "geometry"),
@@ -173,7 +176,9 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Geometry", package: "geometry"),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .target(name: "ISO 32000 7 Syntax"),
@@ -234,7 +239,9 @@ let package = Package(
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Linear", package: "linear"),
                 .product(name: "Scale", package: "scale"),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
             ]
         ),
         .target(
@@ -271,7 +278,9 @@ let package = Package(
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "ISO 14496-22", package: "iso-14496-22"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966", package: "iec-61966"),
+                .product(name: "IEC 61966 2-1", package: "iec-61966"),
             ]
         ),
     ],

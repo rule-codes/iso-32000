@@ -1,4 +1,6 @@
+public import IEC
 public import IEC_61966
+public import IEC_61966_2_1
 public import ISO_32000_3_Terms_and_definitions
 
 extension ISO.`32000`.Color {

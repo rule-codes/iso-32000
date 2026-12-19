@@ -1,6 +1,8 @@
 public import Cardinal
 public import Geometry
+public import IEC
 public import IEC_61966
+public import IEC_61966_2_1
 public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_8_Graphics
 
@@ -19,7 +21,7 @@ extension ISO.`32000`.Outline {
             yPosition: ISO.`32000`.UserSpace.Y
         )],
         openToLevel: Cardinal = 1,
-        color: IEC.`61966`.SRGB? = nil,
+        color: IEC.`61966`.`2`.`1`.SRGB? = nil,
         flags: ItemOptions = []
     ) -> Root {
         guard !headings.isEmpty else { return Root() }
@@ -97,7 +99,7 @@ extension ISO.`32000`.Outline {
             yPosition: ISO.`32000`.UserSpace.Y
         )],
         openToLevel: some BinaryInteger = Int(1),
-        color: IEC.`61966`.SRGB? = nil,
+        color: IEC.`61966`.`2`.`1`.SRGB? = nil,
         flags: ItemOptions = []
     ) -> Root {
         build(

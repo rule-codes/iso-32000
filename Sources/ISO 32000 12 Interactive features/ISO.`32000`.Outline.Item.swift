@@ -1,5 +1,7 @@
 import Geometry
+public import IEC
 public import IEC_61966
+public import IEC_61966_2_1
 public import ISO_32000_3_Terms_and_definitions
 import ISO_32000_8_Graphics
 
@@ -15,7 +17,7 @@ extension ISO.`32000`.Outline {
 
         public var isOpen: Bool
 
-        public var color: IEC.`61966`.SRGB?
+        public var color: IEC.`61966`.`2`.`1`.SRGB?
 
         public var flags: ItemOptions
 
@@ -24,7 +26,7 @@ extension ISO.`32000`.Outline {
             target: Target? = nil,
             children: [Item] = [],
             isOpen: Bool = true,
-            color: IEC.`61966`.SRGB? = nil,
+            color: IEC.`61966`.`2`.`1`.SRGB? = nil,
             flags: ItemOptions = []
         ) {
             self.title = title
@@ -39,7 +41,7 @@ extension ISO.`32000`.Outline {
             title: String,
             destination: ISO.`32000`.Destination,
             children: [Item] = [],
-            color: IEC.`61966`.SRGB? = nil,
+            color: IEC.`61966`.`2`.`1`.SRGB? = nil,
             flags: ItemOptions = []
         ) {
             self.init(
@@ -58,7 +60,7 @@ extension ISO.`32000`.Outline {
             destination: ISO.`32000`.Destination,
             children: [Item] = [],
             isOpen: Bool = true,
-            color: IEC.`61966`.SRGB? = nil,
+            color: IEC.`61966`.`2`.`1`.SRGB? = nil,
             flags: ItemOptions = []
         ) {
             self.init(
