@@ -8,7 +8,7 @@ extension ISO.`32000`.Font {
 
     public enum DataError: Swift::Error, Sendable {
 
-        case parsing(ISO.`14496`.`22`.FontFile.ParsingError)
+        case parsing(ISO.`1449622`.FontFile.ParsingError)
 
         case name(ISO.`32000`.COS.Name.Error)
     }
