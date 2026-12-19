@@ -2,6 +2,7 @@ public import Byte
 public import ISO_14496_22
 public import ISO_32000_3_Terms_and_definitions
 public import ISO_32000_7_Syntax
+public import ISO_32000_Annex_D
 import Ownership
 
 extension ISO.`32000`.Font {
@@ -51,5 +52,36 @@ extension ISO.`32000`.Font.Embedded {
         } catch {
             throw .parsing(error)
         }
+    }
+}
+
+extension ISO.`32000`.Font.Embedded {
+
+    public func glyph(of scalar: Unicode.Scalar) -> UInt16? {
+        guard let glyph = fontFile.cmap.glyphIndex(for: scalar.value), glyph != 0 else { return nil }
+        return glyph
+    }
+
+    public func glyphCodes(of text: String) throws(ISO.`32000`.Unencodable) -> [Byte] {
+        var codes: [Byte] = []
+        var missing: [Unicode.Scalar] = []
+        var units = text.utf8.makeIterator()
+        var decoder = UTF8()
+        decoding: while true {
+            let scalar: Unicode.Scalar
+            switch decoder.decode(&units) {
+            case .scalarValue(let value): scalar = value
+            case .emptyInput: break decoding
+            case .error: scalar = "\u{FFFD}"
+            }
+            if let glyph = glyph(of: scalar) {
+                codes.append(Byte(UInt8(truncatingIfNeeded: glyph >> 8)))
+                codes.append(Byte(UInt8(truncatingIfNeeded: glyph)))
+            } else if !missing.contains(scalar) {
+                missing.append(scalar)
+            }
+        }
+        guard missing.isEmpty else { throw ISO.`32000`.Unencodable(missing) }
+        return codes
     }
 }

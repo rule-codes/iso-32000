@@ -7,6 +7,7 @@ import IETF_RFC_3986
 import IETF_RFC_4648
 import IETF_RFC_5646
 public import ISO
+import ISO_14496_22
 public import ISO_32000
 import ISO_32000_3_Terms_and_definitions
 import ISO_32000_7_Syntax
@@ -50,6 +51,15 @@ extension ISO.`32000`.Writer {
             }
         }
 
+        var allGlyphs: [ISO.`32000`.COS.Name: Set<UInt16>] = [:]
+        for page in document.pages {
+            for content in page.contents {
+                for (name, glyphs) in content.glyphsUsed {
+                    allGlyphs[name, default: []].formUnion(glyphs)
+                }
+            }
+        }
+
         var allImages: [ISO.`32000`.COS.Name: ISO.`32000`.Image] = [:]
         for resources in pageResources {
             for (name, image) in resources.xObjects {
@@ -61,9 +71,10 @@ extension ISO.`32000`.Writer {
         for (name, font) in allFonts.sorted(by: { $0.key < $1.key }) {
             if let embedded = font.embeddedSource {
 
-                let fontRef = writeEmbeddedTrueTypeFont(
+                let fontRef = writeEmbeddedCompositeFont(
                     font: font,
                     embedded: embedded,
+                    glyphs: allGlyphs[name] ?? [],
                     state: &state,
                     into: &buffer
                 )
@@ -958,32 +969,53 @@ extension ISO.`32000`.Writer {
         buffer.append(contentsOf: "%%EOF\n".utf8.lazy.map(Byte.init(bitPattern:)))
     }
 
-    private mutating func writeEmbeddedTrueTypeFont<Buffer: RangeReplaceableCollection>(
+    private mutating func writeEmbeddedCompositeFont<Buffer: RangeReplaceableCollection>(
         font: ISO.`32000`.Font,
         embedded: ISO.`32000`.Font.Embedded,
+        glyphs usedGlyphs: Set<UInt16>,
         state: inout State,
         into buffer: inout Buffer
     ) -> ISO.`32000`.COS.IndirectReference where Buffer.Element == Byte {
 
-        let fontFileObjNum = state.nextObjectNumber()
-        let fontFileRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: fontFileObjNum)))
-
-        var fontFileData = embedded.data
-        var fontFileDict = ISO.`32000`.COS.Dictionary()
-        fontFileDict[.length1] = .integer(Int64(embedded.data.count))
-
-        if let compress = compression {
-            var compressed: [Byte] = []
-            compress.compress(fontFileData, into: &compressed)
-            if compressed.count < fontFileData.count {
-                fontFileData = compressed
-                fontFileDict[.filter] = .name(.flateDecode)
-            }
+        var program = embedded.data
+        var renumbering: [UInt16: UInt16]?
+        let subsetter = ISO.`1449622`.FontSubsetter(fontFile: embedded.fontFile)
+        do throws(ISO.`1449622`.FontSubsetter.SubsetError) {
+            let subset = try subsetter.subset(glyphs: usedGlyphs)
+            program = subset.data
+            renumbering = subset.renumbering
+        } catch {
         }
 
-        let fontFileStream = ISO.`32000`.COS.Stream(dictionary: fontFileDict, data: fontFileData)
-        state.objectOffsets[fontFileObjNum] = buffer.count - state.origin
-        writeIndirectObject(fontFileObjNum, object: .stream(fontFileStream), into: &buffer)
+        func stream(
+            _ data: [Byte],
+            dictionary: ISO.`32000`.COS.Dictionary = ISO.`32000`.COS.Dictionary(),
+            state: inout State,
+            into buffer: inout Buffer
+        ) -> ISO.`32000`.COS.IndirectReference {
+            let objNum = state.nextObjectNumber()
+            var data = data
+            var dictionary = dictionary
+            if let compress = compression {
+                var compressed: [Byte] = []
+                compress.compress(data, into: &compressed)
+                if compressed.count < data.count {
+                    data = compressed
+                    dictionary[.filter] = .name(.flateDecode)
+                }
+            }
+            state.objectOffsets[objNum] = buffer.count - state.origin
+            writeIndirectObject(
+                objNum,
+                object: .stream(ISO.`32000`.COS.Stream(dictionary: dictionary, data: data)),
+                into: &buffer
+            )
+            return ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: objNum)))
+        }
+
+        var fontFileDict = ISO.`32000`.COS.Dictionary()
+        fontFileDict[.length1] = .integer(Int64(program.count))
+        let fontFileRef = stream(program, dictionary: fontFileDict, state: &state, into: &buffer)
 
         let descriptorObjNum = state.nextObjectNumber()
         let descriptorRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: descriptorObjNum)))
@@ -1009,94 +1041,102 @@ extension ISO.`32000`.Writer {
         descriptorDict[.fontFile2] = .reference(fontFileRef)
 
         state.objectOffsets[descriptorObjNum] = buffer.count - state.origin
-        writeIndirectObject(
-            descriptorObjNum,
-            object: .dictionary(descriptorDict),
+        writeIndirectObject(descriptorObjNum, object: .dictionary(descriptorDict), into: &buffer)
+
+        let glyphs = usedGlyphs.sorted()
+
+        var cidToGID: ISO.`32000`.COS.Object = .name(.identity)
+        if let renumbering {
+            var map = [Byte](repeating: Byte(bitPattern: 0), count: 2 * (Int(glyphs.last ?? 0) + 1))
+            for (old, new) in renumbering where Int(old) * 2 + 1 < map.count {
+                map[Int(old) * 2] = Byte(UInt8(truncatingIfNeeded: new >> 8))
+                map[Int(old) * 2 + 1] = Byte(UInt8(truncatingIfNeeded: new))
+            }
+            cidToGID = .reference(stream(map, state: &state, into: &buffer))
+        }
+
+        let unitsPerEm = max(Int64(embedded.fontFile.head.unitsPerEm), 1)
+        var widths: [ISO.`32000`.COS.Object] = []
+        widths.reserveCapacity(glyphs.count * 2)
+        for glyph in glyphs {
+            let advance = Int64(embedded.fontFile.hmtx.advanceWidth(for: glyph))
+            widths.append(.integer(Int64(glyph)))
+            widths.append(.array([.integer(advance * 1000 / unitsPerEm)]))
+        }
+
+        let cidFontObjNum = state.nextObjectNumber()
+        let cidFontRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: cidFontObjNum)))
+        var cidFontDict = ISO.`32000`.COS.Dictionary()
+        cidFontDict[.type] = .name(.font)
+        cidFontDict[.subtype] = .name(.cidFontType2)
+        cidFontDict[.baseFont] = .name(font.baseFontName)
+        var systemInfo = ISO.`32000`.COS.Dictionary()
+        systemInfo[.registry] = .string(ISO.`32000`.COS.StringValue("Adobe"))
+        systemInfo[.ordering] = .string(ISO.`32000`.COS.StringValue("Identity"))
+        systemInfo[.supplement] = .integer(0)
+        cidFontDict[.cidSystemInfo] = .dictionary(systemInfo)
+        cidFontDict[.fontDescriptor] = .reference(descriptorRef)
+        cidFontDict[.defaultWidth] = .integer(1000)
+        cidFontDict[.cidWidths] = .array(widths)
+        cidFontDict[.cidToGIDMap] = cidToGID
+        state.objectOffsets[cidFontObjNum] = buffer.count - state.origin
+        writeIndirectObject(cidFontObjNum, object: .dictionary(cidFontDict), into: &buffer)
+
+        let toUnicodeRef = stream(
+            toUnicodeCMap(glyphs: usedGlyphs, embedded: embedded),
+            state: &state,
             into: &buffer
         )
 
-        let toUnicodeObjNum = state.nextObjectNumber()
-        let toUnicodeRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: toUnicodeObjNum)))
-
-        var toUnicodeData = generateToUnicodeCMap()
-        var toUnicodeDict = ISO.`32000`.COS.Dictionary()
-
-        if let compress = compression {
-            var compressed: [Byte] = []
-            compress.compress(toUnicodeData, into: &compressed)
-            if compressed.count < toUnicodeData.count {
-                toUnicodeData = compressed
-                toUnicodeDict[.filter] = .name(.flateDecode)
-            }
-        }
-
-        let toUnicodeStream = ISO.`32000`.COS.Stream(dictionary: toUnicodeDict, data: toUnicodeData)
-        state.objectOffsets[toUnicodeObjNum] = buffer.count - state.origin
-        writeIndirectObject(toUnicodeObjNum, object: .stream(toUnicodeStream), into: &buffer)
-
         let fontObjNum = state.nextObjectNumber()
         let fontRef = ISO.`32000`.COS.IndirectReference(objectNumber: Ordinal(UInt(clamping: fontObjNum)))
-
         var fontDict = ISO.`32000`.COS.Dictionary()
         fontDict[.type] = .name(.font)
-        fontDict[.subtype] = .name(.trueType)
+        fontDict[.subtype] = .name(.type0)
         fontDict[.baseFont] = .name(font.baseFontName)
-        fontDict[.fontDescriptor] = .reference(descriptorRef)
-        fontDict[.encoding] = .name(.winAnsiEncoding)
+        fontDict[.encoding] = .name(.identityH)
+        fontDict[.descendantFonts] = .array([.reference(cidFontRef)])
         fontDict[.toUnicode] = .reference(toUnicodeRef)
-
-        let firstChar = 32
-        let lastChar = 255
-        fontDict[.firstChar] = .integer(Int64(firstChar))
-        fontDict[.lastChar] = .integer(Int64(lastChar))
-
-        let charCodes = firstChar...lastChar
-        var widthsArray: [ISO.`32000`.COS.Object] = []
-        widthsArray.reserveCapacity(charCodes.count)
-        let unitsPerEm = embedded.metrics.unitsPerEm
-        for charCode in charCodes {
-            let codePoint =
-                ISO.`32000`.WinAnsiEncoding.decode(Byte(UInt8(charCode)))?.value ?? UInt32(charCode)
-            let width = embedded.metrics.width(of: codePoint).underlying
-
-            let scaledWidth = (width * 1000) / unitsPerEm
-            widthsArray.append(.integer(Int64(scaledWidth)))
-        }
-        fontDict[.widths] = .array(widthsArray)
-
         state.objectOffsets[fontObjNum] = buffer.count - state.origin
         writeIndirectObject(fontObjNum, object: .dictionary(fontDict), into: &buffer)
 
         return fontRef
     }
 
-    private func generateToUnicodeCMap() -> [Byte] {
-        var cmap = ""
+    private func toUnicodeCMap(glyphs: Set<UInt16>, embedded: ISO.`32000`.Font.Embedded) -> [Byte] {
+        var scalarOfGlyph: [UInt16: UInt32] = [:]
+        for (scalar, glyph) in embedded.fontFile.cmap.unicodeMapping where glyphs.contains(glyph) {
+            if let known = scalarOfGlyph[glyph], known <= scalar { continue }
+            scalarOfGlyph[glyph] = scalar
+        }
 
+        func hex(_ value: UInt16) -> String {
+            let digits = String(value, radix: 16, uppercase: true)
+            return String(repeating: "0", count: 4 - digits.count) + digits
+        }
+
+        var cmap = ""
         cmap += "/CIDInit /ProcSet findresource begin\n"
         cmap += "12 dict begin\n"
         cmap += "begincmap\n"
         cmap += "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n"
         cmap += "/CMapName /Adobe-Identity-UCS def\n"
         cmap += "/CMapType 2 def\n"
-
         cmap += "1 begincodespacerange\n"
-        cmap += "<00> <FF>\n"
+        cmap += "<0000> <FFFF>\n"
         cmap += "endcodespacerange\n"
 
-        let mappings = Self.winAnsiToUnicode.sorted(by: { $0.key < $1.key })
-
+        let mappings = scalarOfGlyph.sorted(by: { $0.key < $1.key })
         for groupStart in stride(from: 0, to: mappings.count, by: Self.maxEntriesPerBFCharGroup) {
             let group = mappings[groupStart..<min(groupStart + Self.maxEntriesPerBFCharGroup, mappings.count)]
             cmap += "\(group.count) beginbfchar\n"
-            for (charCode, unicodeValue) in group {
-
-                var charCodeHex: [ASCII.Code] = []
-                IETF.RFC.`4648`.Base16.encode(UInt8(charCode), into: &charCodeHex, case: .upper)
-                var unicodeHex: [ASCII.Code] = []
-                IETF.RFC.`4648`.Base16.encode(UInt16(unicodeValue), into: &unicodeHex, case: .upper)
-                cmap +=
-                    "<\(String(decoding: charCodeHex.map(\.underlying), as: UTF8.self))> <\(String(decoding: unicodeHex.map(\.underlying), as: UTF8.self))>\n"
+            for (glyph, scalar) in group {
+                let units = Array(String(Unicode.Scalar(scalar) ?? "\u{FFFD}").utf16)
+                cmap += "<\(hex(glyph))> <"
+                for unit in units {
+                    cmap += hex(unit)
+                }
+                cmap += ">\n"
             }
             cmap += "endbfchar\n"
         }
@@ -1110,53 +1150,6 @@ extension ISO.`32000`.Writer {
     }
 
     private static let maxEntriesPerBFCharGroup = 100
-
-    private static let winAnsiToUnicode: [Int: Int] = {
-        var mapping: [Int: Int] = [:]
-
-        let asciiCodes = 32...127
-        for code in asciiCodes {
-            mapping[code] = code
-        }
-        let latinCodes = 160...255
-        for code in latinCodes {
-            mapping[code] = code
-        }
-
-        mapping[128] = 0x20AC
-
-        mapping[130] = 0x201A
-        mapping[131] = 0x0192
-        mapping[132] = 0x201E
-        mapping[133] = 0x2026
-        mapping[134] = 0x2020
-        mapping[135] = 0x2021
-        mapping[136] = 0x02C6
-        mapping[137] = 0x2030
-        mapping[138] = 0x0160
-        mapping[139] = 0x2039
-        mapping[140] = 0x0152
-
-        mapping[142] = 0x017D
-
-        mapping[145] = 0x2018
-        mapping[146] = 0x2019
-        mapping[147] = 0x201C
-        mapping[148] = 0x201D
-        mapping[149] = 0x2022
-        mapping[150] = 0x2013
-        mapping[151] = 0x2014
-        mapping[152] = 0x02DC
-        mapping[153] = 0x2122
-        mapping[154] = 0x0161
-        mapping[155] = 0x203A
-        mapping[156] = 0x0153
-
-        mapping[158] = 0x017E
-        mapping[159] = 0x0178
-
-        return mapping
-    }()
 }
 
 extension ISO.`32000`.Writer.State {

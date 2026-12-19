@@ -22,20 +22,25 @@ extension ISO.`32000`.Content {
 
         public var imagesUsed: Set<ISO.`32000`.Image>
 
+        public var glyphsUsed: [ISO.`32000`.COS.Name: Set<UInt16>]
+
         public init() {
             self.data = []
             self.fontsUsed = []
             self.imagesUsed = []
+            self.glyphsUsed = [:]
         }
 
         public init(
             data: [Byte],
             fontsUsed: Set<ISO.`32000`.Font> = [],
-            imagesUsed: Set<ISO.`32000`.Image> = []
+            imagesUsed: Set<ISO.`32000`.Image> = [],
+            glyphsUsed: [ISO.`32000`.COS.Name: Set<UInt16>] = [:]
         ) {
             self.data = data
             self.fontsUsed = fontsUsed
             self.imagesUsed = imagesUsed
+            self.glyphsUsed = glyphsUsed
         }
 
         public init<Failure: Swift.Error>(_ build: (inout Builder) throws(Failure) -> Void) throws(Failure) {
@@ -44,6 +49,7 @@ extension ISO.`32000`.Content {
             self.data = builder.data
             self.fontsUsed = builder.fontsUsed
             self.imagesUsed = builder.imagesUsed
+            self.glyphsUsed = builder.glyphsUsed
         }
     }
 }
@@ -182,6 +188,7 @@ extension ISO.`32000`.Content.Stream.Builder {
 
     public mutating func setFont(_ font: ISO.`32000`.Font, size: ISO.`32000`.UserSpace.Size<1>) {
         fontsUsed.insert(font)
+        currentFont = font
         emit(.setFont(name: font.resourceName, size: size))
     }
 
@@ -215,11 +222,24 @@ extension ISO.`32000`.Content.Stream.Builder {
     }
 
     public mutating func showText(_ bytes: [Byte]) {
+        if let font = currentFont, font.isEmbedded {
+            var index = bytes.startIndex
+            while index + 1 < bytes.endIndex {
+                glyphsUsed[font.resourceName, default: []].insert(
+                    UInt16(bytes[index].underlying) << 8 | UInt16(bytes[index + 1].underlying)
+                )
+                index += 2
+            }
+        }
         emit(.showText(bytes))
     }
 
     public mutating func showText(_ text: String) throws(ISO.`32000`.Unencodable) {
 
+        if let font = currentFont, let embedded = font.embeddedSource {
+            showText(try embedded.glyphCodes(of: text))
+            return
+        }
         let bytes = try [Byte](winAnsi: text, fallback: .enabled)
         emit(.showText(bytes))
     }

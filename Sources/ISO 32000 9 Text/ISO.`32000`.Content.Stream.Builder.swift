@@ -3,6 +3,7 @@ import Byte
 import Geometry
 public import ISO
 public import ISO_32000
+public import ISO_32000_7_Syntax
 public import ISO_32000_8_Graphics
 import ISO_32000_Annex_D
 import ISO_9899
@@ -17,6 +18,10 @@ extension ISO.`32000`.Content.Stream {
         public var fontsUsed: Set<ISO.`32000`.Font> = []
 
         public var imagesUsed: Set<ISO.`32000`.Image> = []
+
+        public var glyphsUsed: [ISO.`32000`.COS.Name: Set<UInt16>] = [:]
+
+        public var currentFont: ISO.`32000`.Font?
 
         public init() {}
     }

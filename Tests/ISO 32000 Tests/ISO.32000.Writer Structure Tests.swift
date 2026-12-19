@@ -11,6 +11,7 @@ import ISO_32000
 import ISO_32000_12_Interactive_features
 import ISO_32000_7_Syntax
 import ISO_32000_8_Graphics
+import ISO_32000_Annex_D
 import Ordinal
 import Tagged
 import Testing
@@ -293,32 +294,35 @@ extension `ISO.32000.Writer Tests` {
         }
 
         @Test
-        func `embedded TrueType widths for codes 128 to 159 follow WinAnsi`() throws {
+        func `an embedded font shows characters outside WinAnsi through their glyphs`() throws {
             let fontBytes = try `ISO.32000.Writer Tests`.latoRegular()
             let embedded = try ISO.`32000`.Font.Embedded(data: fontBytes)
             let font = try ISO.`32000`.Font(embedded: embedded, resourceName: try ISO.`32000`.COS.Name("CF1"))
+            let glyph = try #require(embedded.glyph(of: "\u{0141}"))
             let page = ISO.`32000`.Page(
                 mediaBox: .letter,
                 content: try ISO.`32000`.Content.Stream { builder in
                     builder.beginText()
                     builder.setFont(font, size: 12)
-                    try builder.showText("\u{20AC}")
+                    try builder.showText("\u{0141}")
                     builder.endText()
                 },
                 resources: ISO.`32000`.Resources(fonts: [font.resourceName: font])
             )
             let str = try Self.text(ISO.`32000`.Document(pages: [page]))
 
-            let start = try #require(str.range(of: "/Widths ["))
-            let end = try #require(str[start.upperBound...].firstIndex(of: "]"))
-            let widths = str[start.upperBound..<end].split(separator: " ").compactMap { Int($0) }
-            #expect(widths.count == 224)
+            let hex = String(glyph, radix: 16, uppercase: true)
+            let code = String(repeating: "0", count: 4 - hex.count) + hex
+            #expect(str.contains("<\(code)> <0141>"))
+            #expect(str.contains("/W [\(glyph) ["))
+            #expect(str.contains("/CIDToGIDMap "))
+        }
 
-            let metrics = embedded.metrics
-            for (code, scalar) in [(0x80, 0x20AC), (0x93, 0x201C), (0x96, 0x2013)] as [(Int, UInt32)] {
-                let expected = metrics.width(of: scalar).underlying * 1000 / metrics.unitsPerEm
-                #expect(metrics.width(of: scalar).underlying != metrics.missingWidth)
-                #expect(widths[code - 32] == expected, "code \(code)")
+        @Test
+        func `an embedded font refuses characters its glyphs do not cover`() throws {
+            let embedded = try ISO.`32000`.Font.Embedded(data: try `ISO.32000.Writer Tests`.latoRegular())
+            #expect(throws: ISO.`32000`.Unencodable(["\u{4E2D}"])) {
+                try embedded.glyphCodes(of: "a\u{4E2D}a\u{4E2D}")
             }
         }
     }

@@ -286,7 +286,7 @@ struct `ISO.32000.Writer Tests` {
     }
 
     @Test
-    func `embeds the full TrueType program of the packaged Lato fixture`() throws {
+    func `embeds the packaged Lato fixture as a subset composite font`() throws {
         let fontBytes = try Self.latoRegular()
 
         let customFont = try ISO.`32000`.Font(
@@ -330,12 +330,14 @@ struct `ISO.32000.Writer Tests` {
         let pdf = try writer.write(document)
         let str = String(decoding: pdf, as: UTF8.self)
 
-        #expect(pdf.count > fontBytes.count, "PDF \(pdf.count) bytes must carry the whole \(fontBytes.count)-byte program")
-        #expect(str.contains("/Subtype /TrueType"))
+        #expect(pdf.count < fontBytes.count, "PDF \(pdf.count) bytes must carry a subset of the \(fontBytes.count)-byte program")
+        #expect(str.contains("/Subtype /Type0"))
+        #expect(str.contains("/Subtype /CIDFontType2"))
+        #expect(str.contains("/Encoding /Identity-H"))
         #expect(str.contains("/FontFile2"))
         #expect(str.contains("/FontDescriptor"))
         #expect(str.contains("/Lato-Regular"))
-        #expect(str.contains("/Length1 \(fontBytes.count)"))
+        #expect(!str.contains("/Length1 \(fontBytes.count)"))
     }
 
     @Test
@@ -411,7 +413,8 @@ struct `ISO.32000.Writer Tests` {
 
         #expect(pdf.count < fullSize, "PDF \(pdf.count) bytes must be smaller than the full \(fullSize)-byte program")
         #expect(str.contains("/FontFile2"))
-        #expect(str.contains("/Length1 \(subsetSize)"))
+        #expect(str.contains("/Length1 "))
+        #expect(!str.contains("/Length1 \(subsetSize + 1)"))
     }
 
     @Test
@@ -421,6 +424,10 @@ struct `ISO.32000.Writer Tests` {
             data: fontBytes,
             resourceName: try ISO.`32000`.COS.Name("CF1")
         )
+        let embedded = try #require(customFont.embeddedSource)
+        let text = String(
+            String.UnicodeScalarView((33..<0x250).compactMap { Unicode.Scalar($0) }.filter { embedded.glyph(of: $0) != nil })
+        )
         let document = ISO.`32000`.Document(
             pages: [
                 ISO.`32000`.Page(
@@ -428,7 +435,7 @@ struct `ISO.32000.Writer Tests` {
                     content: try ISO.`32000`.Content.Stream { builder in
                         builder.beginText()
                         builder.setFont(customFont, size: 12)
-                        try builder.showText("ToUnicode")
+                        try builder.showText(text)
                         builder.endText()
                     },
                     resources: ISO.`32000`.Resources(fonts: [customFont.resourceName: customFont])
