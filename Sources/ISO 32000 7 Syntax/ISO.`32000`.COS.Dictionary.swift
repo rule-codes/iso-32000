@@ -44,9 +44,7 @@ extension ISO.`32000`.COS.Dictionary {
     }
 
     public var sortedEntries: [(key: ISO.`32000`.COS.Name, value: ISO.`32000`.COS.Object)] {
-        // swift-linter:disable:next raw value access
-        // REASON: Names sort by their spelling, so the dictionary's entries come out in one stable order; a name is its spelling.
-        storage.sorted { $0.key.rawValue < $1.key.rawValue }
+        storage.sorted { $0.key < $1.key }
     }
 }
 

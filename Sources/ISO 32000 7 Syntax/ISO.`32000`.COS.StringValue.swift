@@ -37,22 +37,8 @@ extension ISO.`32000`.COS.StringValue: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
         buffer.append(.ascii.leftParenthesis)
-        // swift-linter:disable:next string utf8 scanning
-        // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
-        let useDocEnc = str.value.unicodeScalars.allSatisfy {
-            ISO.`32000`.PDFDocEncoding.canEncode($0)
-        }
-        if useDocEnc {
-            // swift-linter:disable:next string utf8 scanning
-            // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
-            for scalar in str.value.unicodeScalars {
-                guard let byte = ISO.`32000`.PDFDocEncoding.encode(scalar) else { continue }
-                if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
-                    buffer.append(contentsOf: escaped)
-                } else {
-                    buffer.append(byte)
-                }
-            }
+        if str.canUsePDFDocEncoding {
+            buffer.append(contentsOf: str.escapedPDFDocLiteral)
         } else {
             buffer.append(Byte(bitPattern: 0xFE))
             buffer.append(Byte(bitPattern: 0xFF))

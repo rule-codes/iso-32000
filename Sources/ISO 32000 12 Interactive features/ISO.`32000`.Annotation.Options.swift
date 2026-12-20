@@ -38,3 +38,8 @@ extension ISO.`32000`.Annotation.Options {
 
     public static let lockedContents = ISO.`32000`.Annotation.Options(rawValue: 1 << 9)
 }
+
+extension ISO.`32000`.Annotation.Options {
+
+    public var integer: Int64 { Int64(rawValue) }
+}

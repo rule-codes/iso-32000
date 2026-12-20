@@ -7,14 +7,29 @@ public import ISO_32000_Annex_D
 
 extension ISO.`32000`.COS.StringValue {
 
-    private var scalars: Swift.String.UnicodeScalarView {
-        // swift-linter:disable:next string utf8 scanning
-        // REASON: The PDF encodings map Unicode scalars to bytes (ISO 32000 Annex D), so each scalar is encoded whole; the UTF-8 bytes are not what the encoding reads.
-        value.unicodeScalars
+    fileprivate var pdfDocEncoded: (bytes: [Byte], unencodable: [Unicode.Scalar]) {
+        [Byte].encoded(
+            value,
+            encoding: ISO.`32000`.PDFDocEncoding.self,
+            withFallback: false,
+            preservingControlChars: false
+        )
     }
 
     public var canUsePDFDocEncoding: Bool {
-        scalars.allSatisfy { ISO.`32000`.PDFDocEncoding.canEncode($0) }
+        pdfDocEncoded.unencodable.isEmpty
+    }
+
+    package var escapedPDFDocLiteral: [Byte] {
+        var result: [Byte] = []
+        for byte in pdfDocEncoded.bytes {
+            if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
+                result.append(contentsOf: escaped)
+            } else {
+                result.append(byte)
+            }
+        }
+        return result
     }
 }
 
@@ -24,16 +39,7 @@ extension ISO.`32000`.COS.StringValue {
         var result: [Byte] = [.ascii.leftParenthesis]
 
         if canUsePDFDocEncoding {
-
-            for scalar in scalars {
-                if let byte = ISO.`32000`.PDFDocEncoding.encode(scalar) {
-                    if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
-                        result.append(contentsOf: escaped)
-                    } else {
-                        result.append(byte)
-                    }
-                }
-            }
+            result.append(contentsOf: escapedPDFDocLiteral)
         } else {
 
             result.append(Byte(bitPattern: 0xFE))
@@ -67,12 +73,9 @@ extension ISO.`32000`.COS.StringValue {
 
         if canUsePDFDocEncoding {
 
-            for scalar in scalars {
-                if let byte = ISO.`32000`.PDFDocEncoding.encode(scalar) {
-
-                    result.append(Self.hexChar(byte.underlying >> 4).byte)
-                    result.append(Self.hexChar(byte.underlying & 0x0F).byte)
-                }
+            for byte in pdfDocEncoded.bytes {
+                result.append(Self.hexChar(byte.underlying >> 4).byte)
+                result.append(Self.hexChar(byte.underlying & 0x0F).byte)
             }
         } else {
 
@@ -109,15 +112,12 @@ extension ISO.`32000`.COS.StringValue {
         }
 
         var escapeCount = 0
-        for scalar in scalars {
-            if let byte = ISO.`32000`.PDFDocEncoding.encode(scalar),
-                ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] != nil
-            {
-                escapeCount += 1
-            }
+        let encodedBytes = pdfDocEncoded.bytes
+        for byte in encodedBytes where ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] != nil {
+            escapeCount += 1
         }
 
-        let total = scalars.count
+        let total = encodedBytes.count
         if total > 0 && Double(escapeCount) / Double(total) > 0.25 {
             return .hexadecimal
         }

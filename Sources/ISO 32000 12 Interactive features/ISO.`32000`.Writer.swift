@@ -214,9 +214,7 @@ extension ISO.`32000`.Writer {
                     annotDict[.m] = .string(ISO.`32000`.COS.StringValue(modificationDate.description))
                 }
                 if !annotation.flags.isEmpty {
-                    // swift-linter:disable:next raw value access
-                    // REASON: The PDF entry holds this option set's bits as an integer (ISO 32000 table entry /F or /Flags); the bits are the option set's own representation.
-                    annotDict[.f] = .integer(Int64(annotation.flags.rawValue))
+                    annotDict[.f] = .integer(annotation.flags.integer)
                 }
 
                 if let border = annotation.border {
@@ -684,9 +682,7 @@ extension ISO.`32000`.Writer {
             }
 
             if !fi.item.flags.isEmpty {
-                // swift-linter:disable:next raw value access
-                // REASON: The PDF entry holds this option set's bits as an integer (ISO 32000 table entry /F or /Flags); the bits are the option set's own representation.
-                itemDict[.f] = .integer(Int64(fi.item.flags.rawValue))
+                itemDict[.f] = .integer(fi.item.flags.integer)
             }
 
             state.objectOffsets[fi.objNum] = buffer.count - state.origin
@@ -861,9 +857,11 @@ extension ISO.`32000`.Writer {
 
     private static func name<Value: RawRepresentable>(_ value: Value) -> ISO.`32000`.COS.Name
     where Value.RawValue == String {
-        // swift-linter:disable:next raw value access
-        // REASON: Every enum this helper takes is a PDF name table whose raw value is the name as ISO 32000 spells it; the helper is where that spelling becomes a COS name.
-        name(value.rawValue)
+        do throws(ISO.`32000`.COS.Name.Error) {
+            return try ISO.`32000`.COS.Name(spellingOf: value)
+        } catch {
+            preconditionFailure("A viewer preference or named action raw value is a valid PDF name: \(error)")
+        }
     }
 
     private static func name(_ rawValue: String) -> ISO.`32000`.COS.Name {
@@ -1024,9 +1022,7 @@ extension ISO.`32000`.Writer {
         var descriptorDict = ISO.`32000`.COS.Dictionary()
         descriptorDict[.type] = .name(.fontDescriptor)
         descriptorDict[.fontName] = .name(font.baseFontName)
-        // swift-linter:disable:next raw value access
-        // REASON: The PDF entry holds this option set's bits as an integer (ISO 32000 table entry /F or /Flags); the bits are the option set's own representation.
-        descriptorDict[.fontFlags] = .integer(Int64(descriptor.flags.rawValue))
+        descriptorDict[.fontFlags] = .integer(descriptor.flags.integer)
         descriptorDict[.fontBBox] = .array([
             .integer(Int64(descriptor.fontBBox.llx)),
             .integer(Int64(descriptor.fontBBox.lly)),

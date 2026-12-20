@@ -22,3 +22,8 @@ extension ISO.`32000`.Outline.ItemOptions {
 
     public static let bold = ISO.`32000`.Outline.ItemOptions(rawValue: 1 << 1)
 }
+
+extension ISO.`32000`.Outline.ItemOptions {
+
+    public var integer: Int64 { Int64(rawValue) }
+}

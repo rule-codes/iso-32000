@@ -38,8 +38,6 @@ extension ISO.`32000`.CarouselObjectSystem {
                 }
             }
 
-            // swift-linter:disable:next unchecked call site
-            // REASON: This is the validating init: every check above has passed, and it is the one place that builds a name from its spelling.
             self.init(__unchecked: (), rawValue: rawValue)
         }
     }
@@ -368,6 +366,16 @@ extension ISO.`32000`.COS.Name {
     public static let form = Self(__unchecked: (), rawValue: "Form")
 }
 
+extension ISO.`32000`.COS.Name {
+
+    public init<Value: RawRepresentable>(spellingOf value: Value) throws(Error)
+    where Value.RawValue == String {
+        try self.init(value.rawValue)
+    }
+
+    public var utf8: String.UTF8View { rawValue.utf8 }
+}
+
 extension ISO.`32000`.COS.Name: Binary.Serializable {
 
     public static func serialize<Buffer: RangeReplaceableCollection>(
@@ -376,9 +384,7 @@ extension ISO.`32000`.COS.Name: Binary.Serializable {
     ) where Buffer.Element == Byte {
         buffer.append(.ascii.solidus)
 
-        // swift-linter:disable:next chained rawvalue access
-        // REASON: A name serializes byte by byte from its spelling (ISO 32000 7.3.5); the receiver is the name being serialized, of this type.
-        for byte in name.rawValue.utf8.lazy.map(Byte.init(bitPattern:)) {
+        for byte in name.utf8.lazy.map(Byte.init(bitPattern:)) {
             let raw = byte.underlying
             if shouldEscapeNameByte(raw) {
                 buffer.append(.ascii.numberSign)

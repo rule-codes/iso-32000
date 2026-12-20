@@ -33,3 +33,8 @@ extension ISO.`32000`.`9`.`8`.Descriptor.Options {
 
     public static let forceBold = Self(rawValue: 1 << 18)
 }
+
+extension ISO.`32000`.`9`.`8`.Descriptor.Options {
+
+    public var integer: Int64 { Int64(rawValue) }
+}
