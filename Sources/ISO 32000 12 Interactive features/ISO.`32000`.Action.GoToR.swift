@@ -1,21 +1,18 @@
 import IETF_RFC_3986
 public import ISO_32000_3_Terms_and_definitions
+public import ISO_32000_7_Syntax
 
 extension ISO.`32000`.Action {
 
     public struct GoToR: Sendable {
 
-        // swift-linter:disable:next raw concept
-        // REASON: A PDF file specification string (ISO 32000 7.11.2), in PDF's own platform-independent syntax, whatever machine reads the document; looked at Path and File.Path, which hold this platform's paths, and RFC_3986.URI, which it isn't; ISO 32000 has no file specification type of its own.
-        public var file: String
+        public var file: ISO.`32000`.File.Specification
 
         public var destination: ISO.`32000`.Destination
 
         public var newWindow: Bool?
 
-        // swift-linter:disable:next raw concept
-        // REASON: A PDF file specification string (ISO 32000 7.11.2), in PDF's own platform-independent syntax, whatever machine reads the document; looked at Path and File.Path, which hold this platform's paths, and RFC_3986.URI, which it isn't; ISO 32000 has no file specification type of its own.
-        public init(file: String, destination: ISO.`32000`.Destination, newWindow: Bool? = nil) {
+        public init(file: ISO.`32000`.File.Specification, destination: ISO.`32000`.Destination, newWindow: Bool? = nil) {
             self.file = file
             self.destination = destination
             self.newWindow = newWindow

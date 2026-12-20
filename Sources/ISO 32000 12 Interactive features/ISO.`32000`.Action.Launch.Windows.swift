@@ -5,25 +5,17 @@ extension ISO.`32000`.Action.Launch {
 
     public struct Windows: Sendable, Hashable {
 
-        // swift-linter:disable:next raw concept
-        // REASON: A Launch action's /F, a byte string in DOS syntax for a Windows viewer, whatever platform reads the PDF; looked at Path and File.Path, which hold this platform's paths.
-        public var file: String
+        public var file: Path
 
-        // swift-linter:disable:next raw concept
-        // REASON: A Launch action's /D, a byte string in DOS syntax for a Windows viewer, whatever platform reads the PDF; looked at Path and File.Directory, which hold this platform's paths.
-        public var directory: String?
+        public var directory: Path?
 
         public var operation: Operation?
 
         public var parameters: String?
 
         public init(
-            // swift-linter:disable:next raw concept
-            // REASON: A Launch action's /F, a byte string in DOS syntax for a Windows viewer, whatever platform reads the PDF; looked at Path and File.Path, which hold this platform's paths.
-            file: String,
-            // swift-linter:disable:next raw concept
-            // REASON: A Launch action's /D, a byte string in DOS syntax for a Windows viewer, whatever platform reads the PDF; looked at Path and File.Directory, which hold this platform's paths.
-            directory: String? = nil,
+            file: Path,
+            directory: Path? = nil,
             operation: Operation? = nil,
             parameters: String? = nil
         ) {
