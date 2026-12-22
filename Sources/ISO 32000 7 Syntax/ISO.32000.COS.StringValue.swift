@@ -7,76 +7,67 @@ public import ISO_32000_Annex_D
 
 extension ISO.`32000`.COS.StringValue {
 
-    fileprivate var pdfDocEncoded: (bytes: [Byte], unencodable: [Unicode.Scalar]) {
-        [Byte].encoded(
-            value,
-            encoding: ISO.`32000`.PDFDocEncoding.self,
-            withFallback: false,
-            preservingControlChars: false
-        )
-    }
-
     public var canUsePDFDocEncoding: Bool {
-        pdfDocEncoded.unencodable.isEmpty
+        forEachPDFDocByte { _ in }.isEmpty
     }
 
-    package var escapedPDFDocLiteral: [Byte] {
-        var result: [Byte] = []
-        for byte in pdfDocEncoded.bytes {
-            if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
-                result.append(contentsOf: escaped)
-            } else {
-                result.append(byte)
-            }
+    private func forEachPDFDocByte(_ body: (Byte) -> Void) -> [Unicode.Scalar] {
+        [Byte].encodeEach(value, encoding: ISO.`32000`.PDFDocEncoding.self, withFallback: false, into: body)
+    }
+
+    package func appendEscapedPDFDocLiteral<Buffer: RangeReplaceableCollection>(
+        to buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        _ = forEachPDFDocByte { Self.appendEscaped($0, to: &buffer) }
+    }
+
+    package static func appendEscaped<Buffer: RangeReplaceableCollection>(
+        _ byte: Byte,
+        to buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
+            buffer.append(contentsOf: escaped)
+        } else {
+            buffer.append(byte)
         }
-        return result
     }
 }
 
 extension ISO.`32000`.COS.StringValue {
 
     public func asLiteral() -> [Byte] {
-        var result: [Byte] = [.ascii.leftParenthesis]
-
-        if canUsePDFDocEncoding {
-            result.append(contentsOf: escapedPDFDocLiteral)
-        } else {
-
-            result.append(Byte(bitPattern: 0xFE))
-            result.append(Byte(bitPattern: 0xFF))
-            for codeUnit in value.utf16 {
-
-                for byte in codeUnit.bytes(endianness: .big) {
-
-                    if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
-                        result.append(contentsOf: escaped)
-                    } else {
-                        result.append(byte)
-                    }
-                }
-            }
-        }
-
-        result.append(.ascii.rightParenthesis)
+        var result: [Byte] = []
+        let isPDFDoc = canUsePDFDocEncoding
+        result.reserveCapacity(isPDFDoc ? 2 * value.utf8.count + 2 : 4 * value.utf16.count + 4)
+        Self.serialize(self, into: &result)
         return result
     }
 
     public func asLiteralWinAnsi() throws(ISO.`32000`.Unencodable) -> [Byte] {
-
-        let encodedBytes = try [Byte](winAnsi: value, fallback: .enabled)
-
-        return ISO.`32000`.`7`.`3`.Table.`3`.literalString(from: encodedBytes)
+        var result: [Byte] = []
+        result.reserveCapacity(4 * value.utf8.count + 2)
+        result.append(.ascii.leftParenthesis)
+        let unencodable = [Byte].encodeEach(value, encoding: ISO.`32000`.WinAnsiEncoding.self, withFallback: true) {
+            Self.appendEscaped($0, to: &result)
+        }
+        guard unencodable.isEmpty else { throw ISO.`32000`.Unencodable(unencodable) }
+        result.append(.ascii.rightParenthesis)
+        return result
     }
 
     public func asHexadecimal() -> [Byte] {
-        var result: [Byte] = [.ascii.lessThanSign]
+        var result: [Byte] = []
+        let isPDFDoc = canUsePDFDocEncoding
+        result.reserveCapacity(isPDFDoc ? 2 * value.utf8.count + 2 : 4 * value.utf16.count + 6)
+        result.append(.ascii.lessThanSign)
 
-        if canUsePDFDocEncoding {
+        func appendHexadecimal(_ byte: Byte) {
+            result.append(Self.hexChar(byte.underlying >> 4).byte)
+            result.append(Self.hexChar(byte.underlying & 0x0F).byte)
+        }
 
-            for byte in pdfDocEncoded.bytes {
-                result.append(Self.hexChar(byte.underlying >> 4).byte)
-                result.append(Self.hexChar(byte.underlying & 0x0F).byte)
-            }
+        if isPDFDoc {
+            _ = forEachPDFDocByte { appendHexadecimal($0) }
         } else {
 
             result.append(.ascii.F)
@@ -86,8 +77,7 @@ extension ISO.`32000`.COS.StringValue {
 
             for codeUnit in value.utf16 {
                 for byte in codeUnit.bytes(endianness: .big) {
-                    result.append(Self.hexChar(byte.underlying >> 4).byte)
-                    result.append(Self.hexChar(byte.underlying & 0x0F).byte)
+                    appendHexadecimal(byte)
                 }
             }
         }
@@ -112,12 +102,12 @@ extension ISO.`32000`.COS.StringValue {
         }
 
         var escapeCount = 0
-        let encodedBytes = pdfDocEncoded.bytes
-        for byte in encodedBytes where ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] != nil {
-            escapeCount += 1
+        var total = 0
+        _ = forEachPDFDocByte { byte in
+            total += 1
+            if ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] != nil { escapeCount += 1 }
         }
 
-        let total = encodedBytes.count
         if total > 0 && Double(escapeCount) / Double(total) > 0.25 {
             return .hexadecimal
         }

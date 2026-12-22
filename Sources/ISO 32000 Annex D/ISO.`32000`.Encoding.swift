@@ -196,22 +196,55 @@ extension Array where Element == Byte {
     ) -> (bytes: [Byte], unencodable: [Unicode.Scalar]) where Scalars.Element == Unicode.Scalar {
         var result: [Byte] = []
         result.reserveCapacity(scalars.underestimatedCount)
+        let unencodable = encodeEach(
+            scalars,
+            encoding: encoding,
+            withFallback: withFallback,
+            preservingControlChars: preservingControlChars
+        ) { result.append($0) }
+        return (result, unencodable)
+    }
+
+    @inlinable
+    package static func encodeEach<E: ISO.`32000`.Encoding>(
+        _ string: some StringProtocol,
+        encoding: E.Type,
+        withFallback: Bool,
+        into emit: (Byte) -> Void
+    ) -> [Unicode.Scalar] {
+        encodeEach(
+            string.unicodeScalars,
+            encoding: encoding,
+            withFallback: withFallback,
+            preservingControlChars: false,
+            into: emit
+        )
+    }
+
+    @inlinable
+    package static func encodeEach<E: ISO.`32000`.Encoding, Scalars: Swift.Sequence>(
+        _ scalars: Scalars,
+        encoding: E.Type,
+        withFallback: Bool,
+        preservingControlChars: Bool,
+        into emit: (Byte) -> Void
+    ) -> [Unicode.Scalar] where Scalars.Element == Unicode.Scalar {
         var unencodable: [Unicode.Scalar] = []
         for scalar in scalars {
             let value = scalar.value
 
             if preservingControlChars && value < 0x20 {
-                result.append(Byte(UInt8(value)))
+                emit(Byte(UInt8(value)))
             } else if let byte = E.encode(scalar) {
-                result.append(byte)
+                emit(byte)
             } else if withFallback, let fallback = ISO.`32000`.unicodeFallbackMap[value] {
-                result.append(contentsOf: fallback)
+                for byte in fallback { emit(byte) }
             } else if !unencodable.contains(scalar) {
                 if unencodable.isEmpty { unencodable.reserveCapacity(scalars.underestimatedCount) }
                 unencodable.append(scalar)
             }
         }
-        return (result, unencodable)
+        return unencodable
     }
 }
 

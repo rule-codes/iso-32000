@@ -38,18 +38,14 @@ extension ISO.`32000`.COS.StringValue: Binary.Serializable {
     ) where Buffer.Element == Byte {
         buffer.append(.ascii.leftParenthesis)
         if str.canUsePDFDocEncoding {
-            buffer.append(contentsOf: str.escapedPDFDocLiteral)
+            str.appendEscapedPDFDocLiteral(to: &buffer)
         } else {
             buffer.append(Byte(bitPattern: 0xFE))
             buffer.append(Byte(bitPattern: 0xFF))
             for codeUnit in str.value.utf16 {
 
                 for byte in codeUnit.bytes(endianness: .big) {
-                    if let escaped = ISO.`32000`.`7`.`3`.Table.`3`.escapeTable[byte] {
-                        buffer.append(contentsOf: escaped)
-                    } else {
-                        buffer.append(byte)
-                    }
+                    appendEscaped(byte, to: &buffer)
                 }
             }
         }

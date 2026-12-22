@@ -26,8 +26,8 @@ import ISO_32000
         }
 
         @Test
-        func `the width of a text encodes it once`() {
-            Self.record("ISO.`32000`.Font.Metrics.width(of:)", expected: 1) {
+        func `the width of a text makes no copy of it`() {
+            Self.record("ISO.`32000`.Font.Metrics.width(of: String)", expected: 0) {
                 do { Benchmark.consume(try ISO.`32000`.Font.Metrics.helvetica.width(of: "a")) } catch {}
             }
         }
@@ -39,5 +39,232 @@ import ISO_32000
             }
         }
 
+        @Test
+        func `a builder keeps what setFillColorGray(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setFillColorGray(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setFillColorGray(0.5)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setStrokeColorGray(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setStrokeColorGray(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setStrokeColorGray(0.5)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setFillColorRGB(r:g:b:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setFillColorRGB(r:g:b:)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setFillColorRGB(r: 0.5, g: 0.5, b: 0.5)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setStrokeColorRGB(r:g:b:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setStrokeColorRGB(r:g:b:)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setStrokeColorRGB(r: 0.5, g: 0.5, b: 0.5)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setFillColorCMYK(c:m:y:k:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setFillColorCMYK(c:m:y:k:)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setFillColorCMYK(c: 0.5, m: 0.5, y: 0.5, k: 0.5)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setStrokeColorCMYK(c:m:y:k:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setStrokeColorCMYK(c:m:y:k:)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setStrokeColorCMYK(c: 0.5, m: 0.5, y: 0.5, k: 0.5)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setTextLeading(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setTextLeading(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setTextLeading(.inch)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setCharacterSpacing(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setCharacterSpacing(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setCharacterSpacing(.inch)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setWordSpacing(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setWordSpacing(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setWordSpacing(.inch)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setMiterLimit(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setMiterLimit(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setMiterLimit(.inch)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what setLineWidth(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.setLineWidth(_:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.setLineWidth(.inch)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what rectangle(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.rectangle(_:)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.rectangle(.a4)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what paintXObject(name:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.paintXObject(name:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.paintXObject(name: .f1)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what beginMarkedContent(tag:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.beginMarkedContent(tag:)", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.beginMarkedContent(tag: .f1)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what beginMarkedContent(tag:properties:) writes`() {
+            let properties = ISO.`32000`.COS.Dictionary()
+            Self.record("ISO.`32000`.Content.Stream.Builder.beginMarkedContent(tag:properties:)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.beginMarkedContent(tag: .f1, properties: properties)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what showText(_: [Byte]) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.showText(_: [Byte])", expected: 1) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.showText([Byte(bitPattern: 1)])
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps the text it encodes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.showText(_: String)", expected: 2) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                do { try builder.showText("a") } catch {}
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps what beginActualTextSpan(_:) writes`() {
+            Self.record("ISO.`32000`.Content.Stream.Builder.beginActualTextSpan(_:)", expected: 5) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.beginActualTextSpan("a")
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `a builder keeps the image it draws`() {
+            let image = ISO.`32000`.Image(
+                pixelWidth: Cardinal.one,
+                pixelHeight: Cardinal.one,
+                colorSpace: .deviceGray,
+                bitsPerComponent: Cardinal.one,
+                filter: .dctDecode,
+                data: [Byte(bitPattern: 1)]
+            )
+            Self.record("ISO.`32000`.Content.Stream.Builder.drawImage(_:in:)", expected: 4) {
+                var builder = ISO.`32000`.Content.Stream.Builder()
+                builder.drawImage(image, in: .a4)
+                Benchmark.consume(builder)
+            }
+        }
+
+        @Test
+        func `the metrics of a font keep its widths`() {
+            let fontFile = ISO.`1449622`.FontFile(
+                data: [Byte(bitPattern: 1)],
+                head: ISO.`1449622`.HeadTable(),
+                hhea: ISO.`1449622`.HheaTable(ascender: 1, descender: 1, lineGap: 1, advanceWidthMax: 1, numberOfHMetrics: 1),
+                hmtx: ISO.`1449622`.HmtxTable(
+                    hMetrics: [ISO.`1449622`.LongHorMetric(advanceWidth: 1, leftSideBearing: 1)],
+                    leftSideBearings: [1],
+                    numberOfHMetrics: 1
+                ),
+                maxp: ISO.`1449622`.MaxpTable(numGlyphs: 1),
+                cmap: ISO.`1449622`.CmapTable(
+                    version: 1,
+                    encodingRecords: [ISO.`1449622`.EncodingRecord(platformID: .unicode, encodingID: 1, subtableOffset: 1)],
+                    unicodeMapping: [1: 1]
+                ),
+                name: ISO.`1449622`.NameTable(format: 1, nameRecords: [], strings: [:]),
+                post: ISO.`1449622`.PostTable(
+                    version: ISO.`1449622`.Fixed(integer: 1, fraction: 1),
+                    italicAngle: 1.5,
+                    underlinePosition: 1,
+                    underlineThickness: 1,
+                    isFixedPitch: true
+                )
+            )
+            Self.record("ISO.`32000`.Font.Metrics.init(fontFile:)", expected: 2) {
+                Benchmark.consume(ISO.`32000`.Font.Metrics(fontFile: fontFile))
+            }
+        }
+
+        @Test
+        func `a font keeps its parts in one box`() {
+            Self.record("ISO.`32000`.Font.init(baseFontName:resourceName:metrics:pitch:weight:style:family:embeddedSource:)", expected: 1) {
+                Benchmark.consume(
+                    ISO.`32000`.Font(
+                        baseFontName: .f1,
+                        resourceName: .f1,
+                        metrics: .helvetica,
+                        pitch: .fixed,
+                        weight: .regular,
+                        style: .normal,
+                        family: .helvetica
+                    )
+                )
+            }
+        }
     }
 #endif

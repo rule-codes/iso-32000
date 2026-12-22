@@ -164,7 +164,12 @@ extension ISO.`32000`.Font.Metrics {
     }
 
     public func width(of text: String) throws(ISO.`32000`.Unencodable) -> ISO.`32000`.FontDesign.Width {
-        width(of: try [Byte](winAnsi: text, fallback: .enabled))
+        var total = 0
+        let unencodable = [Byte].encodeEach(text, encoding: ISO.`32000`.WinAnsiEncoding.self, withFallback: true) {
+            total += winAnsiByteWidths[Int($0.underlying)].underlying
+        }
+        guard unencodable.isEmpty else { throw ISO.`32000`.Unencodable(unencodable) }
+        return ISO.`32000`.FontDesign.Width(total)
     }
 
     public func width(

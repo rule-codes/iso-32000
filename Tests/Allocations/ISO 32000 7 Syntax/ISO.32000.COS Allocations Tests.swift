@@ -61,5 +61,11 @@ import ISO_32000
             }
         }
 
+        @Test
+        func `a string value keeps its bytes`() {
+            Self.record("ISO.`32000`.COS.StringValue.init(pdfStringBytes:)", expected: 1) {
+                Benchmark.consume(ISO.`32000`.COS.StringValue(pdfStringBytes: [Byte(bitPattern: 1)]))
+            }
+        }
     }
 #endif

@@ -34,5 +34,11 @@ import ISO_32000
             }
         }
 
+        @Test
+        func `a rectangle's object keeps its four numbers`() {
+            Self.record("ISO.`32000`.COS.Object.init(_:)", expected: 1) {
+                Benchmark.consume(ISO.`32000`.COS.Object(ISO.`32000`.UserSpace.Rectangle.a4))
+            }
+        }
     }
 #endif
