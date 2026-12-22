@@ -14,12 +14,5 @@ extension ISO.`32000`.Action {
             self.annotation = Int(bitPattern: annotation)
             self.command = command
         }
-
-        @available(*, deprecated, message: "takes annotation: Ordinal")
-        @_disfavoredOverload
-        public init(annotation: some BinaryInteger, command: Command) {
-            self.annotation = Int(clamping: annotation)
-            self.command = command
-        }
     }
 }

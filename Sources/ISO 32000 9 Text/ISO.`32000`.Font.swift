@@ -35,32 +35,6 @@ extension ISO.`32000` {
                 )
             )
         }
-
-        @available(*, deprecated, message: "takes pitch: .fixed or .varied")
-        @_disfavoredOverload
-        public init(
-            baseFontName: ISO.`32000`.COS.Name,
-            resourceName: ISO.`32000`.COS.Name,
-            metrics: ISO.`32000`.Font.Metrics,
-            isMonospaced: Bool,
-            weight: Weight,
-            style: Style,
-            family: Family,
-            embeddedSource: Embedded? = nil
-        ) {
-            self._storage = Ownership.Immutable(
-                Storage(
-                    baseFontName: baseFontName,
-                    resourceName: resourceName,
-                    metrics: metrics,
-                    isMonospaced: isMonospaced,
-                    weight: weight,
-                    style: style,
-                    family: family,
-                    embeddedSource: embeddedSource
-                )
-            )
-        }
     }
 }
 

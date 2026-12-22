@@ -29,21 +29,5 @@ extension ISO.`32000`.Form.Field {
             self.defaultAppearance = defaultAppearance
             self.quadding = quadding
         }
-
-        @available(*, deprecated, message: "takes topIndex: Ordinal")
-        @_disfavoredOverload
-        public init(
-            flags: Options = [],
-            options: [Option] = [],
-            topIndex: (some BinaryInteger)? = Int?.none,
-            defaultAppearance: String? = nil,
-            quadding: ISO.`32000`.Form.Quadding = .left
-        ) {
-            self.flags = flags
-            self.options = options
-            self.topIndex = topIndex.map { Int(clamping: $0) }
-            self.defaultAppearance = defaultAppearance
-            self.quadding = quadding
-        }
     }
 }

@@ -7,9 +7,7 @@ import Ownership
 
 extension ISO.`32000`.Font {
 
-    public struct Times: Sendable {
-        private init() {}
-    }
+    public enum Times {}
 }
 
 extension ISO.`32000`.Font.Times {
@@ -54,6 +52,3 @@ extension ISO.`32000`.Font.Times {
         family: .times
     )
 }
-
-extension ISO.`32000`.Font.Times: Swift.Equatable {}
-extension ISO.`32000`.Font.Times: Swift.Hashable {}

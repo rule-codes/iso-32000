@@ -52,26 +52,6 @@ extension ISO.`32000`.Outline {
                 flags: flags
             )
         }
-
-        @available(*, deprecated, message: "use init(title:target:children:isOpen:color:flags:) with target: .destination(_:) to set isOpen")
-        @_disfavoredOverload
-        public init(
-            title: String,
-            destination: ISO.`32000`.Destination,
-            children: [Item] = [],
-            isOpen: Bool = true,
-            color: IEC.`61966`.`2`.`1`.SRGB? = nil,
-            flags: ItemOptions = []
-        ) {
-            self.init(
-                title: title,
-                target: .destination(destination),
-                children: children,
-                isOpen: isOpen,
-                color: color,
-                flags: flags
-            )
-        }
     }
 }
 

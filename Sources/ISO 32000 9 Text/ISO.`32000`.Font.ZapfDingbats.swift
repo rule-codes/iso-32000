@@ -7,9 +7,7 @@ import Ownership
 
 extension ISO.`32000`.Font {
 
-    public struct ZapfDingbats: Sendable {
-        private init() {}
-    }
+    public enum ZapfDingbats {}
 }
 
 extension ISO.`32000`.Font.ZapfDingbats {
@@ -24,6 +22,3 @@ extension ISO.`32000`.Font.ZapfDingbats {
         family: .zapfDingbats
     )
 }
-
-extension ISO.`32000`.Font.ZapfDingbats: Swift.Equatable {}
-extension ISO.`32000`.Font.ZapfDingbats: Swift.Hashable {}

@@ -15,13 +15,6 @@ extension ISO.`32000`.Article {
             self.pageIndex = Int(bitPattern: pageIndex)
             self.rect = rect
         }
-
-        @available(*, deprecated, message: "takes pageIndex: Ordinal")
-        @_disfavoredOverload
-        public init(pageIndex: some BinaryInteger, rect: ISO.`32000`.UserSpace.Rectangle) {
-            self.pageIndex = Int(clamping: pageIndex)
-            self.rect = rect
-        }
     }
 }
 

@@ -7,9 +7,7 @@ import Ownership
 
 extension ISO.`32000`.Font {
 
-    public struct Helvetica: Sendable {
-        private init() {}
-    }
+    public enum Helvetica {}
 }
 
 extension ISO.`32000`.Font.Helvetica {
@@ -54,6 +52,3 @@ extension ISO.`32000`.Font.Helvetica {
         family: .helvetica
     )
 }
-
-extension ISO.`32000`.Font.Helvetica: Swift.Equatable {}
-extension ISO.`32000`.Font.Helvetica: Swift.Hashable {}

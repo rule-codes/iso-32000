@@ -64,30 +64,6 @@ extension ISO.`32000`.Font {
 }
 
 extension ISO.`32000`.Font.Metrics {
-
-    @available(*, deprecated, message: "takes unitsPerEm: Cardinal")
-    @_disfavoredOverload
-    public init(
-        widths: [UInt32: Int],
-        defaultWidth: some BinaryInteger,
-        ascender: some BinaryInteger,
-        descender: some BinaryInteger,
-        capHeight: some BinaryInteger,
-        xHeight: some BinaryInteger,
-        leading: some BinaryInteger = Int.zero,
-        unitsPerEm: some BinaryInteger = Int(1000)
-    ) {
-        self.init(
-            widths: widths,
-            defaultWidth: defaultWidth,
-            ascender: ascender,
-            descender: descender,
-            capHeight: capHeight,
-            xHeight: xHeight,
-            leading: leading,
-            unitsPerEm: Cardinal(UInt(clamping: unitsPerEm))
-        )
-    }
 }
 
 extension ISO.`32000`.Font.Metrics {
@@ -129,11 +105,6 @@ extension ISO.`32000`.Font.Metrics {
 
     public func width(of codePoint: UInt32) -> ISO.`32000`.FontDesign.Width {
         widths[codePoint] ?? defaultWidth
-    }
-
-    @available(*, deprecated, message: "use width(of:), which returns ISO.`32000`.FontDesign.Width; its underlying value is this Int")
-    public func width(forCodePoint codePoint: UInt32) -> Int {
-        width(of: codePoint).underlying
     }
 
     public var missingWidth: Int { defaultWidth.underlying }

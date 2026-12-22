@@ -87,7 +87,10 @@ extension ISO.`32000`.COS.StringValue {
     }
 
     private static func hexChar(_ nibble: UInt8) -> ASCII.Code {
-        ASCII.Hexadecimal.code(nibble, case: .upper) ?? 0x30
+        guard let code = ASCII.Hexadecimal.code(nibble, case: .upper) else {
+            preconditionFailure("A nibble has a hexadecimal digit")
+        }
+        return code
     }
 
     public enum Format: Sendable {

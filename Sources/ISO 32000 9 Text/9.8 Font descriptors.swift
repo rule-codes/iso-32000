@@ -14,17 +14,6 @@ extension ISO.`32000`.FontDesign.Width {
         let scale = fontSize.length.underlying / Double(Int(clamping: unitsPerEm))
         return ISO.`32000`.UserSpace.Width.quantized(Double(self.underlying) * scale)
     }
-
-    @available(*, deprecated, message: "takes unitsPerEm: Cardinal")
-    @_disfavoredOverload
-    @inlinable
-    public func scaled(
-        by fontSize: ISO.`32000`.UserSpace.Size<1>,
-        unitsPerEm: some BinaryInteger = Int(1000)
-    ) -> ISO.`32000`.UserSpace.Width {
-        let scale = fontSize.length.underlying / Double(unitsPerEm)
-        return ISO.`32000`.UserSpace.Width.quantized(Double(self.underlying) * scale)
-    }
 }
 
 extension ISO.`32000`.FontDesign.Height {
@@ -35,17 +24,6 @@ extension ISO.`32000`.FontDesign.Height {
         unitsPerEm: Cardinal = 1000
     ) -> ISO.`32000`.UserSpace.Height {
         let scale = fontSize.length.underlying / Double(Int(clamping: unitsPerEm))
-        return ISO.`32000`.UserSpace.Height.quantized(Double(self.underlying) * scale)
-    }
-
-    @available(*, deprecated, message: "takes unitsPerEm: Cardinal")
-    @_disfavoredOverload
-    @inlinable
-    public func scaled(
-        by fontSize: ISO.`32000`.UserSpace.Size<1>,
-        unitsPerEm: some BinaryInteger = Int(1000)
-    ) -> ISO.`32000`.UserSpace.Height {
-        let scale = fontSize.length.underlying / Double(unitsPerEm)
         return ISO.`32000`.UserSpace.Height.quantized(Double(self.underlying) * scale)
     }
 }

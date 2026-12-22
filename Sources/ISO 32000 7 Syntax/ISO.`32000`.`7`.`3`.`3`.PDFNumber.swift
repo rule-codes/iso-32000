@@ -65,7 +65,10 @@ extension ISO.`32000`.`7`.`3`.`3`.PDFNumber {
 
             func digit(_ value: UInt64) -> ASCII.Code {
 
-                ASCII.Decimal.code(UInt8(value % 10)) ?? 0x30
+                guard let code = ASCII.Decimal.code(UInt8(value % 10)) else {
+                    preconditionFailure("A remainder of ten has a decimal digit")
+                }
+                return code
             }
 
             var digits = InlineArray<5, ASCII.Code>(repeating: zero)

@@ -29,21 +29,5 @@ extension ISO.`32000`.Action.GoTo.Embedded {
             self.annotationIndex = annotationIndex.map { Int(bitPattern: $0) }
             self.next = next.map { ISO.`32000`.Action.Box($0) }
         }
-
-        @available(*, deprecated, message: "takes pageNumber: Ordinal, annotationIndex: Ordinal")
-        @_disfavoredOverload
-        public init(
-            relation: Relation,
-            name: String? = nil,
-            pageNumber: (some BinaryInteger)? = Int?.none,
-            annotationIndex: (some BinaryInteger)? = Int?.none,
-            next: Target? = nil
-        ) {
-            self.relation = relation
-            self.name = name
-            self.pageNumber = pageNumber.map { Int(clamping: $0) }
-            self.annotationIndex = annotationIndex.map { Int(clamping: $0) }
-            self.next = next.map { ISO.`32000`.Action.Box($0) }
-        }
     }
 }

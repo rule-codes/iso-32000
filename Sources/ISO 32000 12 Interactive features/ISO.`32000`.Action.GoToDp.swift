@@ -11,11 +11,5 @@ extension ISO.`32000`.Action {
         public init(dpart: Ordinal) {
             self.dpart = Int(bitPattern: dpart)
         }
-
-        @available(*, deprecated, message: "takes dpart: Ordinal")
-        @_disfavoredOverload
-        public init(dpart: some BinaryInteger) {
-            self.dpart = Int(clamping: dpart)
-        }
     }
 }

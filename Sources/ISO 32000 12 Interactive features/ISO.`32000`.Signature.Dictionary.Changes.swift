@@ -15,13 +15,5 @@ extension ISO.`32000`.Signature.Dictionary {
             self.fieldsAltered = Int(clamping: fieldsAltered)
             self.fieldsFilled = Int(clamping: fieldsFilled)
         }
-
-        @available(*, deprecated, message: "takes pagesAltered: Cardinal, fieldsAltered: Cardinal, fieldsFilled: Cardinal")
-        @_disfavoredOverload
-        public init(pagesAltered: some BinaryInteger, fieldsAltered: some BinaryInteger, fieldsFilled: some BinaryInteger) {
-            self.pagesAltered = Int(clamping: pagesAltered)
-            self.fieldsAltered = Int(clamping: fieldsAltered)
-            self.fieldsFilled = Int(clamping: fieldsFilled)
-        }
     }
 }

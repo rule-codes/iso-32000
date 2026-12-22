@@ -50,31 +50,5 @@ extension ISO.`32000`.Measurement {
             self.suffixSeparator = suffixSeparator
             self.labelPosition = labelPosition
         }
-
-        @available(*, deprecated, message: "takes precision: Cardinal")
-        @_disfavoredOverload
-        public init(
-            unitLabel: String,
-            conversionFactor: Double,
-            fractionalMode: FractionalMode? = nil,
-            precision: (some BinaryInteger)? = Int?.none,
-            fixedDenominator: Bool? = nil,
-            thousandsSeparator: String? = nil,
-            decimalSeparator: String? = nil,
-            prefixSeparator: String? = nil,
-            suffixSeparator: String? = nil,
-            labelPosition: LabelPosition? = nil
-        ) {
-            self.unitLabel = unitLabel
-            self.conversionFactor = conversionFactor
-            self.fractionalMode = fractionalMode
-            self.precision = precision.map { Int(clamping: $0) }
-            self.fixedDenominator = fixedDenominator
-            self.thousandsSeparator = thousandsSeparator
-            self.decimalSeparator = decimalSeparator
-            self.prefixSeparator = prefixSeparator
-            self.suffixSeparator = suffixSeparator
-            self.labelPosition = labelPosition
-        }
     }
 }

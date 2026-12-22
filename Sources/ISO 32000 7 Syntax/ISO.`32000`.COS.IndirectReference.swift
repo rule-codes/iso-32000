@@ -19,13 +19,6 @@ extension ISO.`32000`.CarouselObjectSystem {
             self.objectNumber = Int(bitPattern: objectNumber)
             self.generation = Int(clamping: generation)
         }
-
-        @available(*, deprecated, message: "takes objectNumber: Ordinal, generation: Cardinal")
-        @_disfavoredOverload
-        public init(objectNumber: some BinaryInteger, generation: some BinaryInteger = Int.zero) {
-            self.objectNumber = Int(clamping: objectNumber)
-            self.generation = Int(clamping: generation)
-        }
     }
 }
 

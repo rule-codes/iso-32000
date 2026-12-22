@@ -88,25 +88,4 @@ extension ISO.`32000`.Outline {
 
         return Root(items: rootItems)
     }
-
-    @available(*, deprecated, message: "takes openToLevel: Cardinal")
-    @_disfavoredOverload
-    public static func build(
-        from headings: [(
-            level: Int,
-            title: String,
-            pageIndex: Int,
-            yPosition: ISO.`32000`.UserSpace.Y
-        )],
-        openToLevel: some BinaryInteger = Int(1),
-        color: IEC.`61966`.`2`.`1`.SRGB? = nil,
-        flags: ItemOptions = []
-    ) -> Root {
-        build(
-            from: headings,
-            openToLevel: Cardinal(UInt(clamping: openToLevel)),
-            color: color,
-            flags: flags
-        )
-    }
 }

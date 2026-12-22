@@ -18,15 +18,5 @@ extension ISO.`32000`.Signature {
             self.docMDP = docMDP.map { Int(bitPattern: $0) }
             self.ur3 = ur3.map { Int(bitPattern: $0) }
         }
-
-        @available(*, deprecated, message: "takes docMDP: Ordinal, ur3: Ordinal")
-        @_disfavoredOverload
-        public init(
-            docMDP: (some BinaryInteger)? = Int?.none,
-            ur3: (some BinaryInteger)? = Int?.none
-        ) {
-            self.docMDP = docMDP.map { Int(clamping: $0) }
-            self.ur3 = ur3.map { Int(clamping: $0) }
-        }
     }
 }

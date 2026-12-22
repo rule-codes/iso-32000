@@ -490,7 +490,8 @@ extension ISO.`32000`.Writer {
 
         let objectNumbers = 1...state.objectCount
         for i in objectNumbers {
-            let offset = state.objectOffsets[i] ?? 0
+            var offset = 0
+            if let written = state.objectOffsets[i] { offset = written }
             var offsetStr = Swift::String(offset)
             while offsetStr.count < 10 {
                 offsetStr = "0" + offsetStr
@@ -864,14 +865,6 @@ extension ISO.`32000`.Writer {
         }
     }
 
-    private static func name(_ rawValue: String) -> ISO.`32000`.COS.Name {
-        do throws(ISO.`32000`.COS.Name.Error) {
-            return try ISO.`32000`.COS.Name(rawValue)
-        } catch {
-            preconditionFailure("A viewer preference or named action raw value is a valid PDF name: \(error)")
-        }
-    }
-
     private func serializeDestination(
         _ dest: ISO.`32000`.Destination,
         pageRefs: [ISO.`32000`.COS.IndirectReference]
@@ -1100,8 +1093,9 @@ extension ISO.`32000`.Writer {
     }
 
     private func toUnicodeCMap(glyphs: Set<UInt16>, embedded: ISO.`32000`.Font.Embedded) -> [Byte] {
-        var scalarOfGlyph: [UInt16: UInt32] = [:]
-        for (scalar, glyph) in embedded.fontFile.cmap.unicodeMapping where glyphs.contains(glyph) {
+        var scalarOfGlyph: [UInt16: Unicode.Scalar] = [:]
+        for (value, glyph) in embedded.fontFile.cmap.unicodeMapping where glyphs.contains(glyph) {
+            guard let scalar = Unicode.Scalar(value) else { continue }
             if let known = scalarOfGlyph[glyph], known <= scalar { continue }
             scalarOfGlyph[glyph] = scalar
         }
@@ -1127,7 +1121,7 @@ extension ISO.`32000`.Writer {
             let group = mappings[groupStart..<min(groupStart + Self.maxEntriesPerBFCharGroup, mappings.count)]
             cmap += "\(group.count) beginbfchar\n"
             for (glyph, scalar) in group {
-                let units = Array(String(Unicode.Scalar(scalar) ?? "\u{FFFD}").utf16)
+                let units = Array(String(scalar).utf16)
                 cmap += "<\(hex(glyph))> <"
                 for unit in units {
                     cmap += hex(unit)

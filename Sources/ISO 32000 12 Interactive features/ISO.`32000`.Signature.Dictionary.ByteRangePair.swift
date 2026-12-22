@@ -13,12 +13,5 @@ extension ISO.`32000`.Signature.Dictionary {
             self.offset = Int(bitPattern: offset)
             self.length = Int(clamping: length)
         }
-
-        @available(*, deprecated, message: "takes offset: Ordinal, length: Cardinal")
-        @_disfavoredOverload
-        public init(offset: some BinaryInteger, length: some BinaryInteger) {
-            self.offset = Int(clamping: offset)
-            self.length = Int(clamping: length)
-        }
     }
 }

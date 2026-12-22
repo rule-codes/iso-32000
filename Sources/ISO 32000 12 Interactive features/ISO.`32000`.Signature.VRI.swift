@@ -30,21 +30,5 @@ extension ISO.`32000`.Signature {
             self.createdTime = createdTime
             self.timestamp = timestamp.map { Int(bitPattern: $0) }
         }
-
-        @available(*, deprecated, message: "takes timestamp: Ordinal")
-        @_disfavoredOverload
-        public init(
-            cert: [Int]? = nil,
-            crl: [Int]? = nil,
-            ocsp: [Int]? = nil,
-            createdTime: ISO.`32000`.Date? = nil,
-            timestamp: (some BinaryInteger)? = Int?.none
-        ) {
-            self.cert = cert
-            self.crl = crl
-            self.ocsp = ocsp
-            self.createdTime = createdTime
-            self.timestamp = timestamp.map { Int(clamping: $0) }
-        }
     }
 }

@@ -153,25 +153,6 @@ extension Array where Element == Byte {
         self = encoded.bytes
     }
 
-    @available(*, deprecated, message: "takes fallback: .enabled or .disabled, and controls: .preserved or .encoded")
-    @_disfavoredOverload
-    @inlinable
-    public init<E: ISO.`32000`.Encoding>(
-        _ string: some StringProtocol,
-        encoding: E.Type,
-        withFallback: Bool,
-        preservingControlChars: Bool = false
-    ) throws(ISO.`32000`.Unencodable) {
-        let encoded = Self.encoded(
-            string,
-            encoding: encoding,
-            withFallback: withFallback,
-            preservingControlChars: preservingControlChars
-        )
-        guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
-        self = encoded.bytes
-    }
-
     @inlinable
     package static func encoded<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,

@@ -7,9 +7,7 @@ import Ownership
 
 extension ISO.`32000`.Font {
 
-    public struct Symbol: Sendable {
-        private init() {}
-    }
+    public enum Symbol {}
 }
 
 extension ISO.`32000`.Font.Symbol {
@@ -24,6 +22,3 @@ extension ISO.`32000`.Font.Symbol {
         family: .symbol
     )
 }
-
-extension ISO.`32000`.Font.Symbol: Swift.Equatable {}
-extension ISO.`32000`.Font.Symbol: Swift.Hashable {}

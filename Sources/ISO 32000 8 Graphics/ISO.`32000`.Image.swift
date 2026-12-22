@@ -43,27 +43,6 @@ extension ISO.`32000` {
             self.softMask = softMask
             self.id = Self.nextID()
         }
-
-        @available(*, deprecated, message: "takes pixelWidth: Cardinal, pixelHeight: Cardinal, bitsPerComponent: Cardinal")
-        @_disfavoredOverload
-        public init(
-            pixelWidth: some BinaryInteger,
-            pixelHeight: some BinaryInteger,
-            colorSpace: Color.Space,
-            bitsPerComponent: some BinaryInteger,
-            filter: Filter,
-            data: [Byte],
-            softMask: [Byte]? = nil
-        ) {
-            self.pixelWidth = Int(clamping: pixelWidth)
-            self.pixelHeight = Int(clamping: pixelHeight)
-            self.colorSpace = colorSpace
-            self.bitsPerComponent = Int(clamping: bitsPerComponent)
-            self.filter = filter
-            self.data = data
-            self.softMask = softMask
-            self.id = Self.nextID()
-        }
     }
 }
 

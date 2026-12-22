@@ -22,17 +22,5 @@ extension ISO.`32000`.Label {
             self.prefix = prefix
             self.start = Int(clamping: start)
         }
-
-        @available(*, deprecated, message: "takes start: Cardinal")
-        @_disfavoredOverload
-        public init(
-            style: Style? = nil,
-            prefix: String? = nil,
-            start: some BinaryInteger = Int(1)
-        ) {
-            self.style = style
-            self.prefix = prefix
-            self.start = Int(clamping: start)
-        }
     }
 }

@@ -29,21 +29,5 @@ extension ISO.`32000`.Annotation {
             self.additionalActions = additionalActions.map { Int(bitPattern: $0) }
             self.borderStyle = borderStyle
         }
-
-        @available(*, deprecated, message: "takes action: Ordinal, additionalActions: Ordinal")
-        @_disfavoredOverload
-        public init(
-            highlightMode: HighlightMode = .invert,
-            appearanceCharacteristics: AppearanceCharacteristics? = nil,
-            action: (some BinaryInteger)? = Int?.none,
-            additionalActions: (some BinaryInteger)? = Int?.none,
-            borderStyle: ISO.`32000`.`12`.`5`.Border.Style? = nil
-        ) {
-            self.highlightMode = highlightMode
-            self.appearanceCharacteristics = appearanceCharacteristics
-            self.action = action.map { Int(clamping: $0) }
-            self.additionalActions = additionalActions.map { Int(clamping: $0) }
-            self.borderStyle = borderStyle
-        }
     }
 }

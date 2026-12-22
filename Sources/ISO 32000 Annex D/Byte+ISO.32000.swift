@@ -31,24 +31,6 @@ extension Array where Element == Byte {
         guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
         self = encoded.bytes
     }
-
-    @available(*, deprecated, message: "takes fallback: .enabled or .disabled, and controls: .preserved or .encoded")
-    @_disfavoredOverload
-    @inlinable
-    public init(
-        winAnsi string: some StringProtocol,
-        withFallback: Bool,
-        preservingControlChars: Bool = false
-    ) throws(ISO.`32000`.Unencodable) {
-        let encoded = Self.encoded(
-            string,
-            encoding: ISO.`32000`.WinAnsiEncoding.self,
-            withFallback: withFallback,
-            preservingControlChars: preservingControlChars
-        )
-        guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
-        self = encoded.bytes
-    }
 }
 
 extension String {

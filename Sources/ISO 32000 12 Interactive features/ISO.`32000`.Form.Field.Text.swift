@@ -33,23 +33,5 @@ extension ISO.`32000`.Form.Field {
             self.richText = richText
             self.defaultStyle = defaultStyle
         }
-
-        @available(*, deprecated, message: "takes maxLength: Cardinal")
-        @_disfavoredOverload
-        public init(
-            flags: Options = [],
-            maxLength: (some BinaryInteger)? = Int?.none,
-            defaultAppearance: String? = nil,
-            quadding: ISO.`32000`.Form.Quadding = .left,
-            richText: String? = nil,
-            defaultStyle: String? = nil
-        ) {
-            self.flags = flags
-            self.maxLength = maxLength.map { Int(clamping: $0) }
-            self.defaultAppearance = defaultAppearance
-            self.quadding = quadding
-            self.richText = richText
-            self.defaultStyle = defaultStyle
-        }
     }
 }

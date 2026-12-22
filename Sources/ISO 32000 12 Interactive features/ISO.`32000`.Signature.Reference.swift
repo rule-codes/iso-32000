@@ -26,19 +26,5 @@ extension ISO.`32000`.Signature {
             self.data = data.map { Int(bitPattern: $0) }
             self.digestMethod = digestMethod
         }
-
-        @available(*, deprecated, message: "takes data: Ordinal")
-        @_disfavoredOverload
-        public init(
-            transformMethod: TransformMethod,
-            transformParams: TransformParams? = nil,
-            data: (some BinaryInteger)? = Int?.none,
-            digestMethod: DigestMethod
-        ) {
-            self.transformMethod = transformMethod
-            self.transformParams = transformParams
-            self.data = data.map { Int(clamping: $0) }
-            self.digestMethod = digestMethod
-        }
     }
 }

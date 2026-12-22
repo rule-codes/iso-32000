@@ -14,11 +14,5 @@ extension ISO.`32000`.TH {
         public init(span: Cardinal = 1) {
             self.span = Int(clamping: span)
         }
-
-        @available(*, deprecated, message: "takes span: Cardinal")
-        @_disfavoredOverload
-        public init(span: some BinaryInteger = Int(1)) {
-            self.span = Int(clamping: span)
-        }
     }
 }

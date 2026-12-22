@@ -73,42 +73,6 @@ extension ISO.`32000` {
             self.appearance = appearance
             self.appearanceState = appearanceState
         }
-
-        @available(*, deprecated, message: "takes structParent: Ordinal")
-        @_disfavoredOverload
-        public init(
-            rect: ISO.`32000`.UserSpace.Rectangle,
-            content: Content,
-            contents: String? = nil,
-            name: String? = nil,
-            modificationDate: ISO.`32000`.Date? = nil,
-            border: ISO.`32000`.`12`.`5`.Border? = nil,
-            color: Color? = nil,
-            structParent: (some BinaryInteger)? = Int?.none,
-            fillOpacity: Double? = nil,
-            strokeOpacity: Double? = nil,
-            blendMode: ISO.`32000`.Graphics.State.Blend.Mode? = nil,
-            language: IETF.RFC.`5646`.Tag? = nil,
-            appearance: ISO.`32000`.`12`.`5`.Appearance? = nil,
-            appearanceState: String? = nil,
-            flags: Options = []
-        ) {
-            self.rect = rect
-            self.content = content
-            self.contents = contents
-            self.name = name
-            self.modificationDate = modificationDate
-            self.flags = flags
-            self.border = border
-            self.color = color
-            self.structParent = structParent.map { Int(clamping: $0) }
-            self.fillOpacity = fillOpacity
-            self.strokeOpacity = strokeOpacity
-            self.blendMode = blendMode
-            self.language = language
-            self.appearance = appearance
-            self.appearanceState = appearanceState
-        }
     }
 }
 
