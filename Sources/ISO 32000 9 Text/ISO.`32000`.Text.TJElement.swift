@@ -10,3 +10,6 @@ extension ISO.`32000`.Text {
         case adjustment(Double)
     }
 }
+
+extension ISO.`32000`.Text.TJElement: Swift.Equatable {}
+extension ISO.`32000`.Text.TJElement: Swift.Hashable {}

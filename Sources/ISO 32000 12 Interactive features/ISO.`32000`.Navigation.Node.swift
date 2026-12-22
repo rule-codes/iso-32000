@@ -23,3 +23,6 @@ extension ISO.`32000`.Navigation {
         }
     }
 }
+
+extension ISO.`32000`.Navigation.Node: Swift.Equatable {}
+extension ISO.`32000`.Navigation.Node: Swift.Hashable {}

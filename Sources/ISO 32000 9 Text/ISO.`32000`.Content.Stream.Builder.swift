@@ -26,3 +26,6 @@ extension ISO.`32000`.Content.Stream {
         public init() {}
     }
 }
+
+extension ISO.`32000`.Content.Stream.Builder: Swift.Equatable {}
+extension ISO.`32000`.Content.Stream.Builder: Swift.Hashable {}

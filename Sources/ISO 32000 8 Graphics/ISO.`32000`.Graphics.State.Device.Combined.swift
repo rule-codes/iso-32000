@@ -11,3 +11,6 @@ extension ISO.`32000`.Graphics.State.Device {
         public var dependent: Dependent
     }
 }
+
+extension ISO.`32000`.Graphics.State.Device.Combined: Swift.Equatable where TextState: Swift.Equatable {}
+extension ISO.`32000`.Graphics.State.Device.Combined: Swift.Hashable where TextState: Swift.Hashable {}

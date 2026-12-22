@@ -54,3 +54,6 @@ extension ISO.`32000`.Font.Times {
         family: .times
     )
 }
+
+extension ISO.`32000`.Font.Times: Swift.Equatable {}
+extension ISO.`32000`.Font.Times: Swift.Hashable {}

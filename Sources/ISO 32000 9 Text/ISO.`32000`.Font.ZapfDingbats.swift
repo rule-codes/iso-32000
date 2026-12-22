@@ -24,3 +24,6 @@ extension ISO.`32000`.Font.ZapfDingbats {
         family: .zapfDingbats
     )
 }
+
+extension ISO.`32000`.Font.ZapfDingbats: Swift.Equatable {}
+extension ISO.`32000`.Font.ZapfDingbats: Swift.Hashable {}

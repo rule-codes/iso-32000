@@ -31,3 +31,6 @@ extension ISO.`32000` {
         }
     }
 }
+
+extension ISO.`32000`.Document: Swift.Equatable {}
+extension ISO.`32000`.Document: Swift.Hashable {}

@@ -38,3 +38,5 @@ extension ISO.`32000`.`9`.`8`.Descriptor.Options {
 
     public var integer: Int64 { Int64(rawValue) }
 }
+
+extension ISO.`32000`.`9`.`8`.Descriptor.Options: Swift.Hashable {}

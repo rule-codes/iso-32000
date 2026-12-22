@@ -37,3 +37,6 @@ extension ISO.`32000`.MacRomanEncoding.Code {
 
     public static let fl: Byte = Byte(bitPattern: 0xDF)
 }
+
+extension ISO.`32000`.MacRomanEncoding.Code: Swift.Equatable {}
+extension ISO.`32000`.MacRomanEncoding.Code: Swift.Hashable {}

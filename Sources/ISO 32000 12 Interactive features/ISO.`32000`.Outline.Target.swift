@@ -18,3 +18,6 @@ extension ISO.`32000`.Outline {
         case javaScript(ISO.`32000`.Action.JavaScript)
     }
 }
+
+extension ISO.`32000`.Outline.Target: Swift.Equatable {}
+extension ISO.`32000`.Outline.Target: Swift.Hashable {}

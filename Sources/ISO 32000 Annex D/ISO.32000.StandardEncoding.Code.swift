@@ -43,3 +43,6 @@ extension ISO.`32000`.StandardEncoding.Code {
 
     public static let endash: Byte = Byte(bitPattern: 0xB1)
 }
+
+extension ISO.`32000`.StandardEncoding.Code: Swift.Equatable {}
+extension ISO.`32000`.StandardEncoding.Code: Swift.Hashable {}

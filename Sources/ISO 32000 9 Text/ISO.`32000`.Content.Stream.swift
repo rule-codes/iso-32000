@@ -460,3 +460,6 @@ extension ISO.`32000`.Content.Stream: Binary.Serializable {
         buffer.append(contentsOf: stream.data)
     }
 }
+
+extension ISO.`32000`.Content.Stream: Swift.Equatable {}
+extension ISO.`32000`.Content.Stream: Swift.Hashable {}

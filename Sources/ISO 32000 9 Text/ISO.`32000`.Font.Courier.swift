@@ -54,3 +54,6 @@ extension ISO.`32000`.Font.Courier {
         family: .courier
     )
 }
+
+extension ISO.`32000`.Font.Courier: Swift.Equatable {}
+extension ISO.`32000`.Font.Courier: Swift.Hashable {}

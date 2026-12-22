@@ -13,3 +13,6 @@ extension ISO.`32000`.Font.Metrics.Line {
         }
     }
 }
+
+extension ISO.`32000`.Font.Metrics.Line.Multiplier: Swift.Equatable {}
+extension ISO.`32000`.Font.Metrics.Line.Multiplier: Swift.Hashable {}

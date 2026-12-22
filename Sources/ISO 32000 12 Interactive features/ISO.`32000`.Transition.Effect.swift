@@ -39,3 +39,6 @@ extension ISO.`32000`.Transition {
         }
     }
 }
+
+extension ISO.`32000`.Transition.Effect: Swift.Equatable {}
+extension ISO.`32000`.Transition.Effect: Swift.Hashable {}

@@ -16,3 +16,7 @@ extension ISO.`32000`.Graphics.State {
         }
     }
 }
+
+extension ISO.`32000`.Graphics.State.Blend: Swift.Sendable {}
+extension ISO.`32000`.Graphics.State.Blend: Swift.Equatable {}
+extension ISO.`32000`.Graphics.State.Blend: Swift.Hashable {}

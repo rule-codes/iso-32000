@@ -21,3 +21,6 @@ extension ISO.`32000`.Font.WinAnsi {
         font.metrics.winAnsi.width(of: bytes, atSize: fontSize)
     }
 }
+
+extension ISO.`32000`.Font.WinAnsi: Swift.Equatable {}
+extension ISO.`32000`.Font.WinAnsi: Swift.Hashable {}

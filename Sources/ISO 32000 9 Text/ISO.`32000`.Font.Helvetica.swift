@@ -54,3 +54,6 @@ extension ISO.`32000`.Font.Helvetica {
         family: .helvetica
     )
 }
+
+extension ISO.`32000`.Font.Helvetica: Swift.Equatable {}
+extension ISO.`32000`.Font.Helvetica: Swift.Hashable {}

@@ -125,3 +125,6 @@ extension ISO.`32000`.WinAnsiEncoding.Code {
 
     public static let divide: Byte = Byte(bitPattern: 0xF7)
 }
+
+extension ISO.`32000`.WinAnsiEncoding.Code: Swift.Equatable {}
+extension ISO.`32000`.WinAnsiEncoding.Code: Swift.Hashable {}

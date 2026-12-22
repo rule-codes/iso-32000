@@ -25,3 +25,6 @@ extension ISO.`32000`.Outline.Root {
 
     public var isEmpty: Bool { items.isEmpty }
 }
+
+extension ISO.`32000`.Outline.Root: Swift.Equatable {}
+extension ISO.`32000`.Outline.Root: Swift.Hashable {}

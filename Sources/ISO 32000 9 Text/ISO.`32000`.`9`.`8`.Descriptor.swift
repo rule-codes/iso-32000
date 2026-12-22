@@ -119,3 +119,5 @@ extension ISO.`32000`.`9`.`8`.Descriptor {
         )
     }
 }
+
+extension ISO.`32000`.`9`.`8`.Descriptor: Swift.Hashable {}

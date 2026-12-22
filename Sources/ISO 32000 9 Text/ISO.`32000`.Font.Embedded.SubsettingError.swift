@@ -13,3 +13,6 @@ extension ISO.`32000`.Font.Embedded {
         case parsing(ISO.`1449622`.FontFile.ParsingError)
     }
 }
+
+extension ISO.`32000`.Font.Embedded.SubsettingError: Swift.Equatable {}
+extension ISO.`32000`.Font.Embedded.SubsettingError: Swift.Hashable {}

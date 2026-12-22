@@ -90,3 +90,6 @@ extension ISO.`32000`.`7`.`3`.`3`.PDFNumber {
         }
     }
 }
+
+extension ISO.`32000`.`7`.`3`.`3`.PDFNumber: Swift.Equatable {}
+extension ISO.`32000`.`7`.`3`.`3`.PDFNumber: Swift.Hashable {}

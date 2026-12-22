@@ -85,3 +85,6 @@ extension ISO.`32000`.Outline.Item {
         return 1 + children.reduce(0) { $0 + $1.visibleDescendantCount }
     }
 }
+
+extension ISO.`32000`.Outline.Item: Swift.Equatable {}
+extension ISO.`32000`.Outline.Item: Swift.Hashable {}

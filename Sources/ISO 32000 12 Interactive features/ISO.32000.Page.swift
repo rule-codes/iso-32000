@@ -119,3 +119,6 @@ extension ISO.`32000`.Resources {
         return name
     }
 }
+
+extension ISO.`32000`.Page: Swift.Equatable {}
+extension ISO.`32000`.Page: Swift.Hashable {}

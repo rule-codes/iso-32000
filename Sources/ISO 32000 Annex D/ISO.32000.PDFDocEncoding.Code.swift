@@ -99,3 +99,6 @@ extension ISO.`32000`.PDFDocEncoding.Code {
 
     public static let euro: Byte = Byte(bitPattern: 0xA0)
 }
+
+extension ISO.`32000`.PDFDocEncoding.Code: Swift.Equatable {}
+extension ISO.`32000`.PDFDocEncoding.Code: Swift.Hashable {}

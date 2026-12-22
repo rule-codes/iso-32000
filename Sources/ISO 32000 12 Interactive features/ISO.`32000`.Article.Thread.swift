@@ -16,3 +16,6 @@ extension ISO.`32000`.Article {
         }
     }
 }
+
+extension ISO.`32000`.Article.Thread: Swift.Equatable {}
+extension ISO.`32000`.Article.Thread: Swift.Hashable {}

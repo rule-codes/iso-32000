@@ -19,3 +19,6 @@ extension ISO.`32000`.`12`.`3` {
         }
     }
 }
+
+extension ISO.`32000`.`12`.`3`.CollectionSort: Swift.Equatable {}
+extension ISO.`32000`.`12`.`3`.CollectionSort: Swift.Hashable {}

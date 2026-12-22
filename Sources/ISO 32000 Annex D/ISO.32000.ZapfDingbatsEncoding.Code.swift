@@ -51,3 +51,6 @@ extension ISO.`32000`.ZapfDingbatsEncoding.Code {
 
     public static let arrowRight: Byte = Byte(bitPattern: 0xD5)
 }
+
+extension ISO.`32000`.ZapfDingbatsEncoding.Code: Swift.Equatable {}
+extension ISO.`32000`.ZapfDingbatsEncoding.Code: Swift.Hashable {}

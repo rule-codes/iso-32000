@@ -24,3 +24,6 @@ extension ISO.`32000`.Article {
         }
     }
 }
+
+extension ISO.`32000`.Article.Bead: Swift.Equatable {}
+extension ISO.`32000`.Article.Bead: Swift.Hashable {}

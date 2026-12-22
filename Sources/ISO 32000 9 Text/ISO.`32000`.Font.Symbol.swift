@@ -24,3 +24,6 @@ extension ISO.`32000`.Font.Symbol {
         family: .symbol
     )
 }
+
+extension ISO.`32000`.Font.Symbol: Swift.Equatable {}
+extension ISO.`32000`.Font.Symbol: Swift.Hashable {}

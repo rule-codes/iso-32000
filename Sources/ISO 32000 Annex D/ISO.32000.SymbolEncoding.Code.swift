@@ -73,3 +73,6 @@ extension ISO.`32000`.SymbolEncoding.Code {
 
     public static let notelement: Byte = Byte(bitPattern: 0xCF)
 }
+
+extension ISO.`32000`.SymbolEncoding.Code: Swift.Equatable {}
+extension ISO.`32000`.SymbolEncoding.Code: Swift.Hashable {}

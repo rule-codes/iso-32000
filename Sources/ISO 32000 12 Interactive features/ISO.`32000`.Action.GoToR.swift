@@ -19,3 +19,6 @@ extension ISO.`32000`.Action {
         }
     }
 }
+
+extension ISO.`32000`.Action.GoToR: Swift.Equatable {}
+extension ISO.`32000`.Action.GoToR: Swift.Hashable {}

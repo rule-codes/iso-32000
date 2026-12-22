@@ -34,3 +34,5 @@ extension ISO.`32000`.COS.Name.Error: CustomStringConvertible {
         }
     }
 }
+
+extension ISO.`32000`.COS.Name.Error: Swift.Hashable {}

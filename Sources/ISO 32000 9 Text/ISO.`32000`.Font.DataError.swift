@@ -13,3 +13,6 @@ extension ISO.`32000`.Font {
         case name(ISO.`32000`.COS.Name.Error)
     }
 }
+
+extension ISO.`32000`.Font.DataError: Swift.Equatable {}
+extension ISO.`32000`.Font.DataError: Swift.Hashable {}

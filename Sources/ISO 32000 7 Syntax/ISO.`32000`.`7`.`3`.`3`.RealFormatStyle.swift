@@ -30,3 +30,6 @@ extension ISO.`32000`.`7`.`3`.`3`.RealFormatStyle {
         }
     }
 }
+
+extension ISO.`32000`.`7`.`3`.`3`.RealFormatStyle: Swift.Equatable {}
+extension ISO.`32000`.`7`.`3`.`3`.RealFormatStyle: Swift.Hashable {}
