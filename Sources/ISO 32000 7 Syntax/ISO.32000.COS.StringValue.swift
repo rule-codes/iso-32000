@@ -5,7 +5,7 @@ import Formatter
 import IEEE_754
 public import ISO
 public import ISO_32000
-public import ISO_32000_3_Terms_and_definitions
+import ISO_32000_3_Terms_and_definitions
 public import ISO_32000_Annex_D
 import Standard_Library_Extensions
 
