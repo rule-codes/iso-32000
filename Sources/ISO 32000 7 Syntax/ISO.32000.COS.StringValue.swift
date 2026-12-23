@@ -144,11 +144,6 @@ extension ISO.`32000`.COS.StringValue {
         return code
     }
 
-    public enum Format: Sendable {
-        case literal
-        case hexadecimal
-    }
-
     public var preferredFormat: Format {
 
         guard canUsePDFDocEncoding else {
