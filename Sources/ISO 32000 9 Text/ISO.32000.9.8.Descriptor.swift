@@ -63,7 +63,7 @@ extension ISO.`32000`.`9`.`8` {
 extension ISO.`32000`.`9`.`8`.Descriptor {
 
     public init(
-        fontFile: ISO.`1449622`.FontFile,
+        fontFile: ISO.`14496-22`.FontFile,
         fontName: ISO.`32000`.COS.Name
     ) {
 

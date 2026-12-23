@@ -221,24 +221,24 @@ import ISO_32000
 
         @Test
         func `the metrics of a font keep its widths`() {
-            let fontFile = ISO.`1449622`.FontFile(
+            let fontFile = ISO.`14496-22`.FontFile(
                 data: [Byte(bitPattern: 1)],
-                head: ISO.`1449622`.HeadTable(),
-                hhea: ISO.`1449622`.HheaTable(ascender: 1, descender: 1, lineGap: 1, advanceWidthMax: 1, numberOfHMetrics: 1),
-                hmtx: ISO.`1449622`.HmtxTable(
-                    hMetrics: [ISO.`1449622`.LongHorMetric(advanceWidth: 1, leftSideBearing: 1)],
+                head: ISO.`14496-22`.HeadTable(),
+                hhea: ISO.`14496-22`.HheaTable(ascender: 1, descender: 1, lineGap: 1, advanceWidthMax: 1, numberOfHMetrics: 1),
+                hmtx: ISO.`14496-22`.HmtxTable(
+                    hMetrics: [ISO.`14496-22`.LongHorMetric(advanceWidth: 1, leftSideBearing: 1)],
                     leftSideBearings: [1],
                     numberOfHMetrics: 1
                 ),
-                maxp: ISO.`1449622`.MaxpTable(numGlyphs: 1),
-                cmap: ISO.`1449622`.CmapTable(
+                maxp: ISO.`14496-22`.MaxpTable(numGlyphs: 1),
+                cmap: ISO.`14496-22`.CmapTable(
                     version: 1,
-                    encodingRecords: [ISO.`1449622`.EncodingRecord(platformID: .unicode, encodingID: 1, subtableOffset: 1)],
+                    encodingRecords: [ISO.`14496-22`.EncodingRecord(platformID: .unicode, encodingID: 1, subtableOffset: 1)],
                     unicodeMapping: [1: 1]
                 ),
-                name: ISO.`1449622`.NameTable(format: 1, nameRecords: [], strings: [:]),
-                post: ISO.`1449622`.PostTable(
-                    version: ISO.`1449622`.Fixed(integer: 1, fraction: 1),
+                name: ISO.`14496-22`.NameTable(format: 1, nameRecords: [], strings: [:]),
+                post: ISO.`14496-22`.PostTable(
+                    version: ISO.`14496-22`.Fixed(integer: 1, fraction: 1),
                     italicAngle: 1.5,
                     underlinePosition: 1,
                     underlineThickness: 1,
