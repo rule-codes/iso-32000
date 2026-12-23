@@ -9,7 +9,7 @@ extension ISO.`32000`.Font {
 
     public struct Embedded: Sendable {
 
-        public let fontFile: ISO.`1449622`.FontFile
+        public let fontFile: ISO.`14496-22`.FontFile
 
         public let data: [Byte]
 
@@ -19,8 +19,8 @@ extension ISO.`32000`.Font {
 
         public let isMonospaced: Bool
 
-        public init(data: [Byte]) throws(ISO.`1449622`.FontFile.ParsingError) {
-            let fontFile = try ISO.`1449622`.FontFile(data: data)
+        public init(data: [Byte]) throws(ISO.`14496-22`.FontFile.ParsingError) {
+            let fontFile = try ISO.`14496-22`.FontFile(data: data)
 
             self.fontFile = fontFile
             self.data = data
@@ -39,15 +39,15 @@ extension ISO.`32000`.Font.Embedded {
     }
 
     public func subsetted(for characters: Set<Character>) throws(SubsettingError) -> Self {
-        let subsetter = ISO.`1449622`.FontSubsetter(fontFile: fontFile)
+        let subsetter = ISO.`14496-22`.FontSubsetter(fontFile: fontFile)
         let subsetData: [Byte]
-        do throws(ISO.`1449622`.FontSubsetter.SubsetError) {
+        do throws(ISO.`14496-22`.FontSubsetter.SubsetError) {
             subsetData = try subsetter.subset(characters: characters)
         } catch {
             throw .subset(error)
         }
 
-        do throws(ISO.`1449622`.FontFile.ParsingError) {
+        do throws(ISO.`14496-22`.FontFile.ParsingError) {
             return try Self(data: subsetData)
         } catch {
             throw .parsing(error)
