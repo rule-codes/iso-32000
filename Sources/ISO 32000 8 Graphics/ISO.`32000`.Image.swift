@@ -48,6 +48,8 @@ extension ISO.`32000` {
 
 extension ISO.`32000`.Image {
 
+    // SAFETY: every synchronous `Image` initializer takes the next identity from this one counter, on any
+    // thread; a relaxed atomic increment keeps identities unique without an actor or a lock.
     private static let idCounter = Atomic<UInt64>(0)
 
     private static func nextID() -> UInt64 {
