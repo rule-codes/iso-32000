@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/iso-32000", branch: "main")`
 - `.product(name: "ISO 32000", package: "iso-32000")`
-- `.product(name: "ISO 32000 Flate", package: "iso-32000")`
+- `.product(name: "ISO 32000 Flate", package: "iso-32000")`, which needs `traits: ["Flate"]` on the `.package` line
 - `.product(name: "ISO 32000 3 Terms and definitions", package: "iso-32000")`
 - `.product(name: "ISO 32000 7 Syntax", package: "iso-32000")`
 - `.product(name: "ISO 32000 8 Graphics", package: "iso-32000")`
@@ -435,12 +435,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ISO.32000.Content.Stream.LineCap` (enum)
 - `ISO.32000.Content.Stream.LineJoin` (enum)
 - `ISO.32000.Font` (struct)
-- `ISO.32000.Font.Courier` (struct)
+- `ISO.32000.Font.Courier` (enum)
 - `ISO.32000.Font.DataError` (enum)
 - `ISO.32000.Font.Embedded` (struct)
 - `ISO.32000.Font.Embedded.SubsettingError` (enum)
 - `ISO.32000.Font.Family` (enum)
-- `ISO.32000.Font.Helvetica` (struct)
+- `ISO.32000.Font.Helvetica` (enum)
 - `ISO.32000.Font.Metrics` (struct)
 - `ISO.32000.Font.Metrics.Glyph` (struct)
 - `ISO.32000.Font.Metrics.Line` (struct)
@@ -448,11 +448,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ISO.32000.Font.Metrics.WinAnsi` (struct)
 - `ISO.32000.Font.Pitch` (enum)
 - `ISO.32000.Font.Style` (enum)
-- `ISO.32000.Font.Symbol` (struct)
-- `ISO.32000.Font.Times` (struct)
+- `ISO.32000.Font.Symbol` (enum)
+- `ISO.32000.Font.Times` (enum)
 - `ISO.32000.Font.Weight` (enum)
 - `ISO.32000.Font.WinAnsi` (struct)
-- `ISO.32000.Font.ZapfDingbats` (struct)
+- `ISO.32000.Font.ZapfDingbats` (enum)
 - `ISO.32000.FontDesign` (typealias)
 - `ISO.32000.Graphics.State.DeviceDependent` (typealias)
 - `ISO.32000.Graphics.State.DeviceIndependent` (typealias)
