@@ -103,24 +103,13 @@ struct `ISO.32000.Encoding Tests` {
         }
 
         @Test
-        func `Fallback substitutes a look-alike, and a character neither holds throws`() throws {
-            let ascii: (String) -> [Byte] = { $0.utf8.map(Byte.init(bitPattern:)) }
-            #expect(try [Byte](winAnsi: "a\u{2192}b", fallback: .enabled) == ascii("a->b"))
+        func `A character the encoding lacks is refused, each once`() {
             #expect(throws: ISO.`32000`.Unencodable(["\u{2192}"])) {
-                try [Byte](winAnsi: "a\u{2192}b", fallback: .disabled)
+                try [Byte](winAnsi: "a\u{2192}b", controls: .encoded)
             }
             #expect(throws: ISO.`32000`.Unencodable(["\u{4E00}", "\u{0416}"])) {
-                try [Byte](winAnsi: "\u{4E00}a\u{0416}\u{4E00}", fallback: .enabled)
+                try [Byte](winAnsi: "\u{4E00}a\u{0416}\u{4E00}", controls: .encoded)
             }
-        }
-
-        @Test
-        func `encodeWithFallback substitutes like the fallback initializer`() throws {
-            let text = "x \u{2192} \u{2713}"
-            #expect(
-                try ISO.`32000`.WinAnsiEncoding.encodeWithFallback(text.unicodeScalars)
-                    == [Byte](winAnsi: text, fallback: .enabled)
-            )
         }
     }
 }

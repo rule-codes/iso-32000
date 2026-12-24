@@ -139,10 +139,6 @@ struct `ISO.32000.Graphics State Tests` {
         #expect(IEC.`61966`.`2`.`1`.SRGB(ISO.`32000`.Color.cmyk(c: 0, m: 0, y: 0, k: 1)).b == 0)
         let white = ISO.`32000`.Color(IEC.`61966`.`2`.`1`.SRGB(r: 1, g: 1, b: 1))
         #expect(white == .rgb(r: 1, g: 1, b: 1))
-        let hsl = try ISO.`32000`.Color(hue: .init(0), saturation: .init(0), lightness: .init(1))
-        #expect(hsl == white)
-        let hwb = try ISO.`32000`.Color(hue: .init(0), whiteness: .init(1), blackness: .init(0))
-        #expect(hwb == white)
     }
 
     @Test

@@ -19,13 +19,11 @@ extension Array where Element == Byte {
     @inlinable
     public init(
         winAnsi string: some StringProtocol,
-        fallback: ISO.`32000`.Fallback,
-        controls: ISO.`32000`.Controls = .encoded
+        controls: ISO.`32000`.Controls
     ) throws(ISO.`32000`.Unencodable) {
         let encoded = Self.encoded(
             string,
             encoding: ISO.`32000`.WinAnsiEncoding.self,
-            withFallback: fallback == .enabled,
             preservingControlChars: controls == .preserved
         )
         guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }

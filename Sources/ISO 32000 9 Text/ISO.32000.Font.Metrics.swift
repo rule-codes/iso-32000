@@ -136,7 +136,7 @@ extension ISO.`32000`.Font.Metrics {
 
     public func width(of text: String) throws(ISO.`32000`.Unencodable) -> ISO.`32000`.FontDesign.Width {
         var total = 0
-        let unencodable = [Byte].encodeEach(text, encoding: ISO.`32000`.WinAnsiEncoding.self, withFallback: true) {
+        let unencodable = [Byte].encodeEach(text, encoding: ISO.`32000`.WinAnsiEncoding.self) {
             total += winAnsiByteWidths[Int($0.underlying)].underlying
         }
         guard unencodable.isEmpty else { throw ISO.`32000`.Unencodable(unencodable) }
@@ -154,26 +154,6 @@ extension ISO.`32000`.Font.Metrics {
 }
 
 extension ISO.`32000`.Font.Metrics {
-
-    public var lineHeight: ISO.`32000`.FontDesign.Height {
-        ascender - descender
-    }
-
-    public var normalLineHeight: ISO.`32000`.FontDesign.Height {
-        ascender - descender + leading
-    }
-
-    public func lineHeight(
-        atSize fontSize: ISO.`32000`.UserSpace.Size<1>
-    ) -> ISO.`32000`.UserSpace.Height {
-        lineHeight.scaled(by: fontSize, unitsPerEm: Cardinal(UInt(clamping: unitsPerEm)))
-    }
-
-    public func normalLineHeight(
-        atSize fontSize: ISO.`32000`.UserSpace.Size<1>
-    ) -> ISO.`32000`.UserSpace.Height {
-        normalLineHeight.scaled(by: fontSize, unitsPerEm: Cardinal(UInt(clamping: unitsPerEm)))
-    }
 
     public func ascender(
         atSize fontSize: ISO.`32000`.UserSpace.Size<1>
@@ -197,15 +177,6 @@ extension ISO.`32000`.Font.Metrics {
         atSize fontSize: ISO.`32000`.UserSpace.Size<1>
     ) -> ISO.`32000`.UserSpace.Height {
         capHeight.scaled(by: fontSize, unitsPerEm: Cardinal(UInt(clamping: unitsPerEm)))
-    }
-
-    public var line: Line { Line(metrics: self) }
-}
-
-extension ISO.`32000`.Font.Metrics {
-
-    public var bullet: Glyph {
-        Glyph(scalar: "\u{2022}", metrics: self)
     }
 }
 

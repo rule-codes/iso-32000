@@ -118,20 +118,6 @@ struct `ISO.32000.Content Stream Tests` {
     }
 
     @Test
-    func `A circle is a move, four curves and a close`() throws {
-        let circle = try ISO.`32000`.UserSpace.Circle(
-            center: .init(x: .quantized(0), y: .quantized(0)),
-            radius: .quantized(10)
-        )
-        let written = Self.text { $0.circle(circle) }
-        let lines = written.split(separator: "\n")
-        #expect(lines.count == 6)
-        #expect(lines.first == "10 0 m")
-        #expect(lines.dropFirst().dropLast().allSatisfy { $0.hasSuffix(" c") })
-        #expect(lines.last == "h")
-    }
-
-    @Test
     func `The painting and clipping operators follow tables 59 and 60`() {
         #expect(
             Self.text {

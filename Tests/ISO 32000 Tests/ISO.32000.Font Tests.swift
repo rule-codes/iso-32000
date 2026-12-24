@@ -187,30 +187,6 @@ struct `ISO.32000.Font Tests` {
     }
 
     @Test
-    func `Bold variant of Helvetica`() {
-        let font = ISO.`32000`.Font.helvetica
-        let bold = font.bold
-        #expect(bold.weight == .bold)
-        #expect(bold.family == .helvetica)
-    }
-
-    @Test
-    func `Italic variant of Helvetica`() {
-        let font = ISO.`32000`.Font.helvetica
-        let italic = font.italic
-        #expect(italic.style == .oblique)
-        #expect(italic.family == .helvetica)
-    }
-
-    @Test
-    func `Italic variant of Times`() {
-        let font = ISO.`32000`.Font.times
-        let italic = font.italic
-        #expect(italic.style == .italic)
-        #expect(italic.family == .times)
-    }
-
-    @Test
     func `String width calculation`() throws {
         let font = ISO.`32000`.Font.helvetica
         let width = try font.width(of: "Hello", atSize: 12)

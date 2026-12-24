@@ -63,7 +63,7 @@ extension ISO.`32000`.COS.StringValue {
     }
 
     private func forEachPDFDocByte(_ body: (Byte) -> Void) -> [Unicode.Scalar] {
-        [Byte].encodeEach(value, encoding: ISO.`32000`.PDFDocEncoding.self, withFallback: false, into: body)
+        [Byte].encodeEach(value, encoding: ISO.`32000`.PDFDocEncoding.self, into: body)
     }
 
     package func appendEscapedPDFDocLiteral<Buffer: RangeReplaceableCollection>(
@@ -98,7 +98,7 @@ extension ISO.`32000`.COS.StringValue {
         var result: [Byte] = []
         result.reserveCapacity(4 * value.utf8.count + 2)
         result.append(.ascii.leftParenthesis)
-        let unencodable = [Byte].encodeEach(value, encoding: ISO.`32000`.WinAnsiEncoding.self, withFallback: true) {
+        let unencodable = [Byte].encodeEach(value, encoding: ISO.`32000`.WinAnsiEncoding.self) {
             Self.appendEscaped($0, to: &result)
         }
         guard unencodable.isEmpty else { throw ISO.`32000`.Unencodable(unencodable) }

@@ -85,12 +85,12 @@ struct `ISO.32000.Encoding Conveniences Tests` {
     }
 
     @Test
-    func `A fallback writes what WinAnsi can spell and a throw names the rest`() throws {
-        #expect(try [Byte](winAnsi: "A\n", fallback: .disabled, controls: .preserved) == [byte(0x41), byte(0x0A)])
+    func `A throwing encoder keeps controls on request and throws on a character it lacks`() throws {
+        #expect(try [Byte](winAnsi: "A\n", controls: .preserved) == [byte(0x41), byte(0x0A)])
         #expect(throws: ISO.`32000`.Unencodable.self) {
-            try [Byte](winAnsi: "\u{4E00}", fallback: .enabled)
+            try [Byte](winAnsi: "\u{4E00}", controls: .encoded)
         }
-        #expect(try [Byte]("A", encoding: ISO.`32000`.WinAnsiEncoding.self, fallback: .enabled) == [byte(0x41)])
+        #expect(try [Byte]("A", encoding: ISO.`32000`.WinAnsiEncoding.self, controls: .encoded) == [byte(0x41)])
     }
 
     @Test

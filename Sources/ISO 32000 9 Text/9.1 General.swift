@@ -16,7 +16,6 @@ extension ISO.`32000` {
             let encoded = [Byte].encoded(
                 string,
                 encoding: ISO.`32000`.WinAnsiEncoding.self,
-                withFallback: true,
                 preservingControlChars: false
             )
             self.content = encoded.bytes

@@ -40,83 +40,6 @@ extension ISO.`32000`.Encoding {
         return result
     }
 
-    @inlinable
-    public static func encodeWithFallback<Scalars: Swift.Sequence>(
-        _ scalars: Scalars
-    ) throws(ISO.`32000`.Unencodable) -> [Byte] where Scalars.Element == Unicode.Scalar {
-        let encoded = [Byte].encoded(scalars, encoding: Self.self, withFallback: true, preservingControlChars: false)
-        guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
-        return encoded.bytes
-    }
-}
-
-extension ISO.`32000` {
-
-    public static let unicodeFallbackMap: [UInt32: [Byte]] =
-        ([
-
-            0x2713: [0x2A],
-            0x2714: [0x2A],
-            0x2715: [0x78],
-            0x2716: [0x78],
-            0x2717: [0x78],
-            0x2718: [0x58],
-            0x2610: [0x5B, 0x20, 0x5D],
-            0x2611: [0x5B, 0x2A, 0x5D],
-            0x2612: [0x5B, 0x78, 0x5D],
-
-            0x2190: [0x3C, 0x2D],
-            0x2191: [0x5E],
-            0x2192: [0x2D, 0x3E],
-            0x2193: [0x76],
-            0x2194: [0x3C, 0x2D, 0x3E],
-            0x21D0: [0x3C, 0x3D],
-            0x21D2: [0x3D, 0x3E],
-            0x21D4: [0x3C, 0x3D, 0x3E],
-            0x27A1: [0x2D, 0x3E],
-
-            0x2260: [0x21, 0x3D],
-            0x2264: [0x3C, 0x3D],
-            0x2265: [0x3E, 0x3D],
-            0x2248: [0x7E, 0x3D],
-            0x221E: [0x69, 0x6E, 0x66],
-            0x2212: [0x2D],
-
-            0x2010: [0x2D],
-            0x2011: [0x2D],
-            0x2012: [0x2D],
-            0x2015: [0x2D, 0x2D],
-
-            0x2018: [0x27],
-            0x2019: [0x27],
-            0x201A: [0x2C],
-            0x201C: [0x22],
-            0x201D: [0x22],
-            0x201E: [0x2C, 0x2C],
-            0x2039: [0x3C],
-            0x203A: [0x3E],
-
-            0x2022: [0x2A],
-            0x25CF: [0x2A],
-            0x25CB: [0x6F],
-            0x25A0: [0x23],
-            0x25A1: [0x5B, 0x5D],
-            0x25AA: [0x2A],
-            0x25AB: [0x2D],
-            0x25B6: [0x3E],
-            0x25C0: [0x3C],
-            0x25B2: [0x5E],
-            0x25BC: [0x76],
-
-            0x2605: [0x2A],
-            0x2606: [0x2A],
-
-            0x00A0: [0x20],
-            0x200B: [],
-            0x200C: [],
-            0x200D: [],
-            0xFEFF: [],
-        ] as [UInt32: [UInt8]]).mapValues { $0.map(Byte.init(bitPattern:)) }
 }
 
 extension Array where Element == Byte {
@@ -129,7 +52,6 @@ extension Array where Element == Byte {
         let encoded = Self.encoded(
             string,
             encoding: encoding,
-            withFallback: false,
             preservingControlChars: false
         )
         guard encoded.unencodable.isEmpty else { return nil }
@@ -140,13 +62,11 @@ extension Array where Element == Byte {
     public init<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,
         encoding: E.Type,
-        fallback: ISO.`32000`.Fallback,
-        controls: ISO.`32000`.Controls = .encoded
+        controls: ISO.`32000`.Controls
     ) throws(ISO.`32000`.Unencodable) {
         let encoded = Self.encoded(
             string,
             encoding: encoding,
-            withFallback: fallback == .enabled,
             preservingControlChars: controls == .preserved
         )
         guard encoded.unencodable.isEmpty else { throw ISO.`32000`.Unencodable(encoded.unencodable) }
@@ -157,13 +77,11 @@ extension Array where Element == Byte {
     package static func encoded<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,
         encoding: E.Type,
-        withFallback: Bool,
         preservingControlChars: Bool
     ) -> (bytes: [Byte], unencodable: [Unicode.Scalar]) {
         encoded(
             string.unicodeScalars,
             encoding: encoding,
-            withFallback: withFallback,
             preservingControlChars: preservingControlChars
         )
     }
@@ -172,7 +90,6 @@ extension Array where Element == Byte {
     package static func encoded<E: ISO.`32000`.Encoding, Scalars: Swift.Sequence>(
         _ scalars: Scalars,
         encoding: E.Type,
-        withFallback: Bool,
         preservingControlChars: Bool
     ) -> (bytes: [Byte], unencodable: [Unicode.Scalar]) where Scalars.Element == Unicode.Scalar {
         var result: [Byte] = []
@@ -180,7 +97,6 @@ extension Array where Element == Byte {
         let unencodable = encodeEach(
             scalars,
             encoding: encoding,
-            withFallback: withFallback,
             preservingControlChars: preservingControlChars
         ) { result.append($0) }
         return (result, unencodable)
@@ -190,13 +106,11 @@ extension Array where Element == Byte {
     package static func encodeEach<E: ISO.`32000`.Encoding>(
         _ string: some StringProtocol,
         encoding: E.Type,
-        withFallback: Bool,
         into emit: (Byte) -> Void
     ) -> [Unicode.Scalar] {
         encodeEach(
             string.unicodeScalars,
             encoding: encoding,
-            withFallback: withFallback,
             preservingControlChars: false,
             into: emit
         )
@@ -206,7 +120,6 @@ extension Array where Element == Byte {
     package static func encodeEach<E: ISO.`32000`.Encoding, Scalars: Swift.Sequence>(
         _ scalars: Scalars,
         encoding: E.Type,
-        withFallback: Bool,
         preservingControlChars: Bool,
         into emit: (Byte) -> Void
     ) -> [Unicode.Scalar] where Scalars.Element == Unicode.Scalar {
@@ -218,8 +131,6 @@ extension Array where Element == Byte {
                 emit(Byte(UInt8(value)))
             } else if let byte = E.encode(scalar) {
                 emit(byte)
-            } else if withFallback, let fallback = ISO.`32000`.unicodeFallbackMap[value] {
-                for byte in fallback { emit(byte) }
             } else if !unencodable.contains(scalar) {
                 if unencodable.isEmpty { unencodable.reserveCapacity(scalars.underestimatedCount) }
                 unencodable.append(scalar)

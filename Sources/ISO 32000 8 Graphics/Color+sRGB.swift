@@ -8,32 +8,6 @@ extension ISO.`32000`.Color {
     public init(_ srgb: IEC.`61966`.`2`.`1`.SRGB) {
         self = .rgb(r: srgb.r, g: srgb.g, b: srgb.b)
     }
-
-    public init(
-        hue: IEC.`61966`.`2`.`1`.Hue,
-        saturation: IEC.`61966`.`2`.`1`.Saturation,
-        lightness: IEC.`61966`.`2`.`1`.Lightness
-    ) {
-        let srgb = IEC.`61966`.`2`.`1`.SRGB(
-            hue: hue,
-            saturation: saturation,
-            lightness: lightness
-        )
-        self.init(srgb)
-    }
-
-    public init(
-        hue: IEC.`61966`.`2`.`1`.Hue,
-        whiteness: IEC.`61966`.`2`.`1`.Whiteness,
-        blackness: IEC.`61966`.`2`.`1`.Blackness
-    ) {
-        let srgb = IEC.`61966`.`2`.`1`.SRGB(
-            hue: hue,
-            whiteness: whiteness,
-            blackness: blackness
-        )
-        self.init(srgb)
-    }
 }
 
 extension IEC.`61966`.`2`.`1`.SRGB {

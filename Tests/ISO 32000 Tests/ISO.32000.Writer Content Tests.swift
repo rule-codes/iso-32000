@@ -113,20 +113,6 @@ struct `ISO.32000.Writer Content Tests` {
         #expect(text.contains("/Type0"))
     }
 
-    @Test
-    func `A family without a regular face keeps its own`() throws {
-        let font = ISO.`32000`.Font(
-            baseFontName: try ISO.`32000`.COS.Name("Mine"),
-            resourceName: try ISO.`32000`.COS.Name("F98"),
-            metrics: .courier,
-            pitch: .fixed,
-            weight: .bold,
-            style: .normal,
-            family: .custom
-        )
-        #expect(font.regular.weight == .bold)
-    }
-
     #if Flate
         @Test
         func `The flate compression writes what zlib heads`() {

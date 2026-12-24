@@ -240,7 +240,7 @@ extension ISO.`32000`.Content.Stream.Builder {
             showText(try embedded.glyphCodes(of: text))
             return
         }
-        let bytes = try [Byte](winAnsi: text, fallback: .enabled)
+        let bytes = try [Byte](winAnsi: text, controls: .encoded)
         emit(.showText(bytes))
     }
 
@@ -407,26 +407,6 @@ extension ISO.`32000`.Content.Stream.Builder {
                 height: rect.height
             )
         )
-    }
-
-    public mutating func circle(_ circle: ISO.`32000`.UserSpace.Circle) {
-        let start = circle.point(at: .zero)
-        emit(.moveTo(x: start.x, y: start.y))
-
-        for segment in circle.bezierCurves {
-            emit(
-                .curveTo(
-                    x1: segment.controlPoints[1].x,
-                    y1: segment.controlPoints[1].y,
-                    x2: segment.controlPoints[2].x,
-                    y2: segment.controlPoints[2].y,
-                    x3: segment.end.x,
-                    y3: segment.end.y
-                )
-            )
-        }
-
-        emit(.closePath)
     }
 
     public mutating func moveText(_ displacement: ISO.`32000`.UserSpace.Vector<2>) {

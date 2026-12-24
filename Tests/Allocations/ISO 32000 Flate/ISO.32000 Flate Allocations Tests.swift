@@ -15,12 +15,5 @@ import ISO_32000
             }
         }
 
-        @Test
-        func `refusing a short png`() {
-            Self.record("ISO.`32000`.Image.init(png:compressionLevel:)", expected: 2) {
-                do { Benchmark.consume(try ISO.`32000`.Image(png: [Byte(bitPattern: 1)])) } catch {}
-            }
-        }
-
     }
 #endif

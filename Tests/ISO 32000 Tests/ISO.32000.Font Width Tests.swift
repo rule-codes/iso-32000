@@ -46,17 +46,13 @@ extension `ISO.32000.Font Tests` {
         }
 
         @Test
-        func `an arrow and a check mark measure the fallback bytes showText draws`() throws {
-            #expect(try ISO.`32000`.Font.helvetica.width(of: "\u{2192}", atSize: 1000).underlying == 917)
-            #expect(try ISO.`32000`.Font.helvetica.width(of: "\u{2713}", atSize: 1000).underlying == 389)
-            #expect(try ISO.`32000`.Font.helvetica.metrics.bullet.width.underlying == 350)
-
-            let drawn = try [Byte](winAnsi: "a\u{2192}\u{2713}", fallback: .enabled)
-            #expect(drawn == [0x61, 0x2D, 0x3E, 0x2A].map(Byte.init(bitPattern:)))
-            #expect(
-                try ISO.`32000`.Font.helvetica.winAnsi.width(of: drawn, atSize: 1000).underlying
-                    == ISO.`32000`.Font.helvetica.width(of: "a\u{2192}\u{2713}", atSize: 1000).underlying
-            )
+        func `an arrow and a check mark are refused where WinAnsi lacks them`() {
+            #expect(throws: ISO.`32000`.Unencodable(["\u{2192}"])) {
+                try ISO.`32000`.Font.helvetica.width(of: "\u{2192}", atSize: 1000)
+            }
+            #expect(throws: ISO.`32000`.Unencodable(["\u{2713}"])) {
+                try ISO.`32000`.Font.helvetica.width(of: "\u{2713}", atSize: 1000)
+            }
         }
 
         @Test

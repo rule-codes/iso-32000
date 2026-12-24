@@ -34,7 +34,7 @@ let package = Package(
     traits: [
         .trait(
             name: "Flate",
-            description: "ISO 32000 Flate: FlateDecode stream compression and PNG images, from ietf-rfc-1950 and w3c-png."
+            description: "ISO 32000 Flate: FlateDecode stream compression, from ietf-rfc-1950."
         )
     ],
     dependencies: [
@@ -91,7 +91,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2-1", branch: "main"),
-        .package(url: "https://github.com/rule-codes/w3c-png", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-14496-22", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
         .package(url: "https://github.com/rule-codes/interval", branch: "main"),
@@ -238,7 +237,6 @@ let package = Package(
                 .target(name: "ISO 32000 12 Interactive features"),
                 .target(name: "ISO 32000 3 Terms and definitions"),
                 .product(name: "IETF RFC 1950", package: "ietf-rfc-1950", condition: .when(traits: ["Flate"])),
-                .product(name: "W3C PNG", package: "w3c-png", condition: .when(traits: ["Flate"])),
             ]
         ),
         .testTarget(

@@ -107,39 +107,21 @@ struct `ISO.32000.Text Metrics Tests` {
         #expect(metrics.winAnsi.width(of: a).underlying == 700)
         #expect(metrics.winAnsi.width(of: [a]).underlying == 700)
         #expect(metrics.winAnsi.width(of: [a], atSize: Self.ten) == .quantized(7))
-        #expect(try metrics.bullet.width.underlying == 500)
-        #expect(try metrics.bullet.width(atSize: Self.ten) == .quantized(5))
     }
 
     @Test
-    func `A metric gives its heights at a size and as multiples of the size`() {
+    func `A metric gives its heights at a size`() {
         let metrics = Self.metrics
-        #expect(metrics.lineHeight.underlying == 1000)
-        #expect(metrics.normalLineHeight.underlying == 1100)
-        #expect(metrics.lineHeight(atSize: Self.ten) == .quantized(10))
-        #expect(metrics.normalLineHeight(atSize: Self.ten) == .quantized(11))
         #expect(metrics.ascender(atSize: Self.ten) == .quantized(8))
         #expect(metrics.descender(atSize: Self.ten) == .quantized(-2))
         #expect(metrics.xHeight(atSize: Self.ten) == .quantized(4))
         #expect(metrics.capHeight(atSize: Self.ten) == .quantized(7))
-        #expect(metrics.line.height.value == 1)
-        #expect(metrics.line.normal.value == 1.1)
-        #expect(Metrics.Line.Multiplier(1.5).value == 1.5)
     }
 
     @Test
-    func `The standard fonts are found by family, weight and style`() {
+    func `The standard fonts differ by name and pitch`() {
         #expect(Font.symbol.baseFontName != Font.zapfDingbats.baseFontName)
         #expect(Font.courier.isMonospaced && !Font.helvetica.isMonospaced)
-        #expect(Font.helvetica.bold.weight == .bold)
-        #expect(Font.times.italic.style == .italic)
-        #expect(Font.helvetica.italic.style == .oblique)
-        #expect(Font.helvetica.bold.regular == .helvetica)
-        #expect(Font.helvetica.bold.bold == Font.helvetica.bold)
-        #expect(Font.times.italic.italic == Font.times.italic)
-        #expect(Font.symbol.bold == .symbol)
-        #expect(Font.symbol.italic == .symbol)
-        #expect(Font.symbol.regular == .symbol)
     }
 
     @Test
