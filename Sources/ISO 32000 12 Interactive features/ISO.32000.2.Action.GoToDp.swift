@@ -1,0 +1,15 @@
+import IETF_RFC_3986
+public import ISO_32000_3_Terms_and_definitions
+public import Ordinal
+
+extension ISO.`32000`.`2`.Action {
+
+    public struct GoToDp: Sendable, Hashable {
+
+        public var dpart: Int
+
+        public init(dpart: Ordinal) {
+            self.dpart = Int(bitPattern: dpart)
+        }
+    }
+}

@@ -3,13 +3,13 @@ import ISO
 import ISO_32000
 import Testing
 
-extension ISO.`32000` {
+extension ISO.`32000`.`2` {
     @Suite struct License {
         @Suite struct `Edge Case` {}
     }
 }
 
-extension ISO.`32000`.License.`Edge Case` {
+extension ISO.`32000`.`2`.License.`Edge Case` {
     @Test
     func `no verbatim ISO purchase watermark remains anywhere in package sources`() throws {
         let sourcesRoot = try Self.packageSourcesRoot()
