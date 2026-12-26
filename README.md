@@ -1,6 +1,6 @@
 # iso-32000
 
-Use this package when you write a Swift package for a part of ISO 32000, the PDF format, and need the shared namespace to put it in.
+Use this package when you need to write PDF files from Swift at the level of the format itself: pages, content streams of drawing and text operators, fonts, images, links and outlines.
 
 Class: standard.
 
