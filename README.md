@@ -1,10 +1,12 @@
 # iso-32000
 
+An independent implementation of ISO 32000. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need to write PDF files from Swift at the level of the format itself: pages, content streams of drawing and text operators, fonts, images, links and outlines.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
